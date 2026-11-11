@@ -20,6 +20,8 @@ Outputs (existing files are never touched):
   data/interim/markets_pre.csv       the pre-period markets
   data/interim/sample_log_pre.md     filter funnel
   data/raw/trades/<cid>__*.jsonl     trades (same folder as s02; restartable)
+  data/raw/prices_pre.csv            10-minute price history (added for WP3 R1;
+                                     markets already in the file are skipped)
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ import pandas as pd
 from common import load_config, write_table
 from s01_collect_markets import apply_filters, fetch_closed_markets, to_row
 from s02_collect_trades import pull
+from s03_collect_prices import fetch_window
 
 PRE_MIN, PRE_MAX = "2026-01-01T00:00:00Z", "2026-04-30T23:59:59Z"
 
@@ -92,7 +95,36 @@ def main():
             continue
         done.touch()
         print(f"[{i}/{len(kept)}] {cid[:10]}...  taker rows={nt:,}  all rows={na:,}")
+    fetch_pre_prices(cfg)
+
+
+def fetch_pre_prices(cfg):
+    """Price history for the pre-period markets (WP3 R1), skipping markets already saved."""
+    P, C = cfg["paths"], cfg["collection"]
+    mp = pd.read_csv(P["interim"] / "markets_pre.csv", dtype={"token_0": str})
+    path = P["raw"] / "prices_pre.csv"
+    have = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=["condition_id", "t", "p"])
+    chunk = int(C.get("price_chunk_days", 7) * 86400)
+    new = []
+    for m in mp[~mp["condition_id"].isin(have["condition_id"])].itertuples():
+        end = int(m.resolution_ts) + 3600
+        try:
+            h = []
+            for a in range(int(m.start_ts), end, chunk):
+                h += fetch_window(m.token_0, a, min(a + chunk, end), C["price_fidelity_min"], C["sleep"])
+        except Exception as e:
+            print(f"{m.condition_id[:10]} prices FAILED: {e} (rerun to retry)", file=sys.stderr)
+            continue
+        h = pd.DataFrame(h)
+        if len(h):
+            new.append(h.assign(condition_id=m.condition_id)[["condition_id", "t", "p"]].drop_duplicates("t"))
+    allp = pd.concat([have] + new, ignore_index=True).sort_values(["condition_id", "t"])
+    write_table(allp, path)
+    print(f"pre-period prices: {allp['condition_id'].nunique()} of {len(mp)} markets")
 
 
 if __name__ == "__main__":
-    main()
+    if "--prices-only" in sys.argv:
+        fetch_pre_prices(load_config())
+    else:
+        main()
