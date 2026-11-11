@@ -40,4 +40,5 @@ fi
 python src/s20_wp4_events.py
 python src/s24_wp4_sensitivity.py   # post hoc: official event times only
 python src/s21_wp5_impact.py
+python src/s22_influence.py          # post hoc: leave-one-event-out and event bootstrap
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"

@@ -1,0 +1,22 @@
+result,rank,event dropped,rho without,change in rho,gap without
+Design 1 Q1 (US split-half),1,wisconsin-governor-democratic-primary-winner,0.49898190129797876,0.40601379609355426,0.07535054691854985
+Design 1 Q1 (US split-half),2,colorado-democratic-senate-primary-winner,0.2843979064330313,0.19142980122860684,0.0875372306270065
+Design 1 Q1 (US split-half),3,ut-01-democratic-primary-winner,0.27453822809160816,0.1815701228871837,0.08739715011441325
+Design 2 Q1 (US pre-period),1,tx-02-republican-primary-winner,0.22255891032016945,0.09206427505463194,-0.17069540518942683
+Design 2 Q1 (US pre-period),2,march-inflation-us-annual-higher-brackets,0.06199024522422434,-0.06850439004131317,-0.22561461622435391
+Design 2 Q1 (US pre-period),3,march-inflation-us-annual,0.06531541842153452,-0.06517921684400299,-0.2217741850865369
+Extension A Q1 (non-US),1,bank-of-korea-decision-in-april-586,0.39049650803092745,-0.026735224667401913,0.1487377982938426
+Extension A Q1 (non-US),2,reserve-bank-of-australia-decision-in-february,0.44110993337594107,0.023878200677611705,0.16271335392308084
+Extension A Q1 (non-US),3,bank-of-england-decision-in-april,0.3991760573725816,-0.018055675325747755,0.16802123621755632
+WP2 H2.4a taker skill (US),1,wisconsin-governor-democratic-primary-winner,0.42625360359724407,0.604427567479046,0.03623966402157386
+WP2 H2.4a taker skill (US),2,colorado-democratic-senate-primary-winner,0.08365274890184615,0.2618267127836481,0.03245953930146641
+WP2 H2.4a taker skill (US),3,who-will-be-the-democratic-nominee-for-ny-17,0.06273560359262616,0.24090956747442815,0.023930439225011313
+WP2 H2.4b maker skill (US),1,wisconsin-governor-democratic-primary-winner,0.11870888201596362,0.052947195564622004,0.13378058250832214
+WP2 H2.4b maker skill (US),2,june-inflation-us-annual-20260610151727862,0.10700117126988325,0.04123948481854163,0.05252333578103569
+WP2 H2.4b maker skill (US),3,michigan-governor-republican-primary-winner,0.034690341814636344,-0.031071344636705273,0.08549891054610803
+WP2 H2.4a taker skill (Non-US),1,bangladesh-parliamentary-election-winner-154,0.4617563482226019,-0.036681924949107936,0.19585060328981393
+WP2 H2.4a taker skill (Non-US),2,bank-of-korea-decision-in-april-586,0.4678162815326654,-0.030621991639044444,0.18798102550776286
+WP2 H2.4a taker skill (Non-US),3,incheon-mayoral-election-winner,0.46821156334788966,-0.030226709823820197,0.15669462514614885
+WP2 H2.4b maker skill (Non-US),1,santa-cruz-governor-election-winner-bolivia,0.4447268120574922,0.06776280751628855,0.2669646142705763
+WP2 H2.4b maker skill (Non-US),2,thailand-legislative-election-3rd-place,0.339260173733474,-0.037703830807729655,0.147021459310888
+WP2 H2.4b maker skill (Non-US),3,berlin-state-election-winner,0.4134178467008418,0.03645384215963815,0.2589757346767212
