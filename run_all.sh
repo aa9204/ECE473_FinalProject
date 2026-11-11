@@ -22,6 +22,9 @@ python src/s05_build_fills.py
 python src/s06_build_positions.py
 python src/s07_build_measures.py
 python src/s08_validate.py
+if [[ "${1:-}" != "sim" ]]; then
+  python src/s15_onchain_verify.py   # WP1: needs a Polygon RPC; simulated tx do not exist on-chain
+fi
 python src/s09_descriptives.py
 python src/s10_skill_and_informativeness.py
 python src/s11_milestone2.py

@@ -109,3 +109,12 @@ paths:
   interim: data/interim
   processed: data/processed
   output: output
+# WP1: on-chain verification of fills (src/s15_onchain_verify.py).
+onchain:
+  # Public Polygon JSON-RPC endpoints, tried in order. polygon-rpc.com and
+  # publicnode refused receipt requests without an API key when tested.
+  rpc_urls: ["https://polygon.drpc.org"]
+  sample_tx: 500
+  seed: 42
+  sleep: 0.15        # pause between RPC calls, seconds
+  retries: 6         # exponential backoff on errors / rate limits
