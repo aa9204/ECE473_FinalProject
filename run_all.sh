@@ -9,11 +9,13 @@ if [[ "${1:-}" == "sim" ]]; then
   export PM_DATA_ROOT="$PWD/sim"
   python src/simulate.py
   python src/simulate_pre.py
+  python src/simulate_nonus.py
 else
   python src/s01_collect_markets.py
   python src/s02_collect_trades.py
   python src/s03_collect_prices.py
   python src/s13_collect_pre.py
+  python src/s17_nonus.py --collect
 fi
 
 python src/s05_build_fills.py
@@ -25,4 +27,6 @@ python src/s10_skill_and_informativeness.py
 python src/s11_milestone2.py
 python src/s12_exploratory_skill_measure.py
 python src/s14_design2.py
+python src/s17_nonus.py
+python src/s16_power.py
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"

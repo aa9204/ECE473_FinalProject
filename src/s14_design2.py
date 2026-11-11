@@ -278,8 +278,9 @@ def persistence(pos_s, sk_pre, lab, col):
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
-def main():
-    cfg = load_config()
+def build_design2(cfg):
+    """Design 2 analysis data (also used by s16/s17): pre-period labels and
+    restricted position / trade samples on the 134 sample markets."""
     P, M = cfg["paths"], cfg["measures"]
     O = P["output"]
     late_cut = M["life_bins"][-3]
@@ -330,6 +331,60 @@ def main():
     PD = {k: label(pp, "sample", lab[k]) for k in lab}
     TD = {k: trade_sample(tr, "sample", lab[k], late_cut) for k in lab}
     pctrl, tctrl = POS_CTRL + ["first_active"], TRADE_CTRL + ["first_active"]
+
+    return dict(P=P, M=M, O=O, late_cut=late_cut, mp=mp, blog=blog, sk_pre=sk_pre, lab=lab, markets=markets,
+                pos=pos, n_pos_before=n_pos_before, PD=PD, TD=TD, pctrl=pctrl, tctrl=tctrl)
+
+
+def design2_tests(PD, TD, pctrl, tctrl):
+    """The A1-C test list shared by Design 2 and the non-US extension."""
+    tests = [("A1", "A1 timing", PD, "log_hours", ["high"], "high", -1, pctrl, None,
+              "high-skill wallets enter closer to resolution"),
+             ("A1b", "A1 secondary (entry_life)", PD, "entry_life", ["high"], "high", +1, pctrl, None,
+              "high-skill wallets enter later in market life"),
+             ("A2", "A2 late informativeness", TD, "z_res", ["high", "late", "hxl"], "hxl", +1, tctrl, "cell_w",
+              "high-skill wallets' late trades are more informative"),
+             ("B", "B splitting", PD, "build_hhi", ["high"], "high", -1, pctrl, None,
+              "high-skill wallets build positions in more, smaller slices"),
+             ("C", "C short horizon (24h)", TD, "z_24h", ["high", "late"], "high", +1, tctrl, "cell_w",
+              "high-skill trades predict 24h price moves"),
+             ("C1h", "C short horizon (1h), secondary", TD, "z_1h", ["high", "late"], "high", +1, tctrl, "cell_w",
+              "high-skill trades predict 1h price moves")]
+    return tests
+
+
+def run_tests(tests, TD):
+    """Run each test across SPECS; returns verdicts, tables, markdown, flags."""
+    L = []
+    V, tabs, flags = {}, [], []
+    for key, title, data, y, xs, coef, sign, ctrl, bw, what in tests:
+        tab, prim = run_test(data, y, xs, coef, sign, ctrl, bw)
+        v = verdicts(tab, sign)
+        loo = leave_one_event_out(prim, y, coef)
+        V[key] = v
+        tabs.append(tab.assign(test=title))
+        L += [f"## {title}", "",
+              f"y = {y}; coefficient {coef}, predicted {'> 0' if sign > 0 else '< 0'}"
+              + (" ; cell-weighted taker trades at p0 in [0.02, 0.98], Late = last 10% of life." if data is TD else
+                 " ; positions (incomplete positions dropped)."), "",
+              fmt_tab(tab), ""] + verdict_block(v, what, loo)
+        sm = tab[(tab["note"] != "") & (tab["role"] != "baseline")]
+        if len(sm):
+            flags.append(f"{title}: small cells in " + ", ".join(sm["specification"]) + ".")
+        if loo["same sign"] < 1 or abs(loo["coef without"] - loo["full"]) > 0.5 * abs(loo["full"]):
+            flags.append(f"{title}: dropping event *{loo['event']}* moves the primary estimate "
+                         f"{loo['full']:+.4f} -> {loo['coef without']:+.4f}.")
+        if v["verdict"] != v["verdict_date"]:
+            flags.append(f"{title}: verdict changes with date clustering ({v['verdict']} -> {v['verdict_date']}).")
+    return V, tabs, L, flags
+
+
+def main():
+    cfg = load_config()
+    D = build_design2(cfg)
+    P, M, O, late_cut = D["P"], D["M"], D["O"], D["late_cut"]
+    mp, blog, sk_pre, lab, markets, pos = D["mp"], D["blog"], D["sk_pre"], D["lab"], D["markets"], D["pos"]
+    n_pos_before, PD, TD, pctrl, tctrl = D["n_pos_before"], D["PD"], D["TD"], D["pctrl"], D["tctrl"]
 
     n_lab = {k: int(lab[k].isin(["high", "low"]).sum()) for k in lab}
     act = set(pos["wallet"])
@@ -389,38 +444,8 @@ def main():
           f"{'identified' if q_roi['found'] else 'not identified'}).", ""]
 
     # ---- tests ---------------------------------------------------------------
-    tests = [("A1", "A1 timing", PD, "log_hours", ["high"], "high", -1, pctrl, None,
-              "high-skill wallets enter closer to resolution"),
-             ("A1b", "A1 secondary (entry_life)", PD, "entry_life", ["high"], "high", +1, pctrl, None,
-              "high-skill wallets enter later in market life"),
-             ("A2", "A2 late informativeness", TD, "z_res", ["high", "late", "hxl"], "hxl", +1, tctrl, "cell_w",
-              "high-skill wallets' late trades are more informative"),
-             ("B", "B splitting", PD, "build_hhi", ["high"], "high", -1, pctrl, None,
-              "high-skill wallets build positions in more, smaller slices"),
-             ("C", "C short horizon (24h)", TD, "z_24h", ["high", "late"], "high", +1, tctrl, "cell_w",
-              "high-skill trades predict 24h price moves"),
-             ("C1h", "C short horizon (1h), secondary", TD, "z_1h", ["high", "late"], "high", +1, tctrl, "cell_w",
-              "high-skill trades predict 1h price moves")]
-    V, tabs, flags = {}, [], []
-    for key, title, data, y, xs, coef, sign, ctrl, bw, what in tests:
-        tab, prim = run_test(data, y, xs, coef, sign, ctrl, bw)
-        v = verdicts(tab, sign)
-        loo = leave_one_event_out(prim, y, coef)
-        V[key] = v
-        tabs.append(tab.assign(test=title))
-        L += [f"## {title}", "",
-              f"y = {y}; coefficient {coef}, predicted {'> 0' if sign > 0 else '< 0'}"
-              + (" ; cell-weighted taker trades at p0 in [0.02, 0.98], Late = last 10% of life." if data is TD else
-                 " ; positions (incomplete positions dropped)."), "",
-              fmt_tab(tab), ""] + verdict_block(v, what, loo)
-        sm = tab[(tab["note"] != "") & (tab["role"] != "baseline")]
-        if len(sm):
-            flags.append(f"{title}: small cells in " + ", ".join(sm["specification"]) + ".")
-        if loo["same sign"] < 1 or abs(loo["coef without"] - loo["full"]) > 0.5 * abs(loo["full"]):
-            flags.append(f"{title}: dropping event *{loo['event']}* moves the primary estimate "
-                         f"{loo['full']:+.4f} -> {loo['coef without']:+.4f}.")
-        if v["verdict"] != v["verdict_date"]:
-            flags.append(f"{title}: verdict changes with date clustering ({v['verdict']} -> {v['verdict_date']}).")
+    V, tabs, Lt, flags = run_tests(design2_tests(PD, TD, pctrl, tctrl), TD)
+    L += Lt
     allt = pd.concat(tabs, ignore_index=True)
     allt.to_csv(O / "table_16b_design2_tests.csv", index=False)
     n_dates = markets["res_date"].nunique()

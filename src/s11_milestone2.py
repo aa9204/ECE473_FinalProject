@@ -427,8 +427,9 @@ def price_figure(t13, path):
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
-def main():
-    cfg = load_config()
+def build_design1(cfg):
+    """Design 1 analysis data (also used by s16_power): labels, controls,
+    position and trade samples for the fwd / alt / rev designs."""
     P, M = cfg["paths"], cfg["measures"]
     O = P["output"]
     late_cut = M["life_bins"][-3]
@@ -455,7 +456,6 @@ def main():
 
     # ---- controls --------------------------------------------------------
     mc = market_controls(P, markets, ex)
-    mc.to_csv(O / "table_8_market_controls.csv", index=False)
     mcols = ["condition_id", "liq", "half", "topic"] + MKT_CTRL
     tr = build_trades(cfg, markets, ex, prices).merge(markets[["condition_id", "set"]], on="condition_id")
     tr = tr.merge(mc[mcols], on="condition_id")
@@ -472,6 +472,18 @@ def main():
     pos = pos.merge(mc[mcols], on="condition_id")
     PD = {k: label(pos, test_set[k], lab[k]) for k in lab}
     TD = {k: trade_sample(tr, test_set[k], lab[k], late_cut) for k in lab}
+
+    return dict(P=P, M=M, O=O, late_cut=late_cut, markets=markets, ex=ex, pos=pos, mc=mc, tr=tr, lab=lab,
+                test_set=test_set, PD=PD, TD=TD)
+
+
+def main():
+    cfg = load_config()
+    D = build_design1(cfg)
+    P, M, O, late_cut = D["P"], D["M"], D["O"], D["late_cut"]
+    markets, ex, pos, mc, tr, lab = D["markets"], D["ex"], D["pos"], D["mc"], D["tr"], D["lab"]
+    PD, TD = D["PD"], D["TD"]
+    mc.to_csv(O / "table_8_market_controls.csv", index=False)
 
     ev = mc[mc["set"] == "evaluation"]
     n_lab = {k: int(lab[k].isin(["high", "low"]).sum()) for k in lab}

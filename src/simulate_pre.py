@@ -37,7 +37,9 @@ def price_path(start, end, outcome):
     return t, np.clip(drift + noise, 0.02, 0.98)
 
 
-def main():
+def main(out_name="markets_pre.csv", n_mkt=N_MKT, t0=T0, span_days=70, cid_offset=CID_OFFSET,
+         token_base=2 * 10**20, prices_name=None, check_pre=True, slug_prefix="sim-pre"):
+    """Defaults reproduce the Design 2 pre-period sim; simulate_nonus.py passes others."""
     cfg = load_config()
     P = cfg["paths"]
     tdir = P["raw"] / "trades"
@@ -46,21 +48,22 @@ def main():
     noise = [wallet(i, "b") for i in range(N_NOISE)]
     makers = [wallet(i, "c") for i in range(N_MAKERS)]
 
-    mrows = []
-    for k in range(N_MKT):
-        cid = f"0x{k + CID_OFFSET:064x}"
-        start = T0 + rng.uniform(0, 70) * 86400
+    mrows, prow = [], []
+    for k in range(n_mkt):
+        cid = f"0x{k + cid_offset:064x}"
+        start = t0 + rng.uniform(0, span_days) * 86400
         end = start + rng.uniform(10, 40) * 86400
         outcome0 = int(rng.random() < 0.5)
-        tok = (str(2 * 10**20 + 2 * k), str(2 * 10**20 + 2 * k + 1))
+        tok = (str(token_base + 2 * k), str(token_base + 2 * k + 1))
         t, p = price_path(start, end, outcome0)
+        prow.append(pd.DataFrame({"condition_id": cid, "t": t.astype(int), "p": p.round(4)}))
         taker_rows, maker_rows = [], []
         tx_n = 0
 
         def emit(w, ts, direction, usdc_target, reduce=False):
             nonlocal tx_n
             tx_n += 1
-            tx = f"0x{k + CID_OFFSET:08x}{tx_n:056x}"
+            tx = f"0x{k + cid_offset:08x}{tx_n:056x}"
             p0 = float(np.clip(np.interp(ts, t, p) + direction * rng.uniform(0.002, 0.01), 0.01, 0.99))
             held_dir = -direction if reduce else direction
             token, oi, price = (tok[0], 0, p0) if held_dir > 0 else (tok[1], 1, 1 - p0)
@@ -100,7 +103,7 @@ def main():
         rng.shuffle(allr)
         append_jsonl(allr, tdir / f"{cid}__all.jsonl")
         (tdir / f"{cid}.done").touch()
-        mrows.append(dict(condition_id=cid, market_id=k + CID_OFFSET, slug=f"sim-pre-{k}",
+        mrows.append(dict(condition_id=cid, market_id=k + cid_offset, slug=f"{slug_prefix}-{k}",
                           question=f"Sim pre-period market {k}?", category="sim", event_slug=None,
                           neg_risk=False, version="v1", n_outcomes=2, outcome_0="Yes", outcome_1="No",
                           token_0=tok[0], token_1=tok[1], winning_index=0 if outcome0 else 1,
@@ -108,9 +111,12 @@ def main():
                           liquidity_gamma=np.nan, resolution_ts=end))
 
     markets = pd.DataFrame(mrows).sort_values("resolution_ts")
-    assert markets["resolution_ts"].max() < pd.Timestamp("2026-05-01", tz="UTC").timestamp()
-    write_table(markets, P["interim"] / "markets_pre.csv")
-    print(f"simulated {len(markets)} pre-period markets under {os.environ['PM_DATA_ROOT']}")
+    if check_pre:
+        assert markets["resolution_ts"].max() < pd.Timestamp("2026-05-01", tz="UTC").timestamp()
+    write_table(markets, P["interim"] / out_name)
+    if prices_name:
+        write_table(pd.concat(prow), P["raw"] / prices_name)
+    print(f"simulated {len(markets)} {out_name} markets under {os.environ['PM_DATA_ROOT']}")
 
 
 if __name__ == "__main__":
