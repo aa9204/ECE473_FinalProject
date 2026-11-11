@@ -80,7 +80,10 @@ def reg_stat(d, y, xs, coef, w=None, fe=False):
     d = d.dropna(subset=[y] + xs)
     if len(d) < 10:
         return None
-    r = fe_wls(d, y, xs, w, fe, clusters=("event", "res_date"))
+    try:
+        r = fe_wls(d, y, xs, w, fe, clusters=("event", "res_date"))
+    except ValueError:  # no regressor left with (within-market) variation
+        return None
     if not r or "event" not in r or coef not in r["event"].index:
         return None
     e, t = r["event"].loc[coef], r["res_date"].loc[coef] if "res_date" in r else None
