@@ -50,3 +50,22 @@ Design 2, event- vs date-clustered MDE:
 | C 1h markout | 0.020 | 0.017 | 26 |
 
 Simulated detection at the MDE ranges 77%-82% (target 80%).
+
+## Addendum: power on the non-US sample (Extension A)
+
+Same rules as above, applied to the 197-market non-US sample (s17: skill from the earliest 40% of markets,
+tests on the rest; event-clustered, date-clustered MDE alongside). Check: the 6 regression estimates
+and SEs reproduce `extension_nonus.md` (max absolute difference 2.2e-16).
+
+| test | predicted | estimate | SE | MDE | MDE (units) | MDE / SD(y) | |estimate| / MDE | detection at MDE | MDE (date-clustered) | clusters |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 timing | - | -0.683 | 0.078 | 0.194 | 0.194 log points = 18% fewer hours before resolution | 0.116 | 3.514 | 0.785 | 0.229 | 61 |
+| A1 timing (entry_life) | + | 0.175 | 0.018 | 0.044 | 4.4 points of market life | 0.129 | 3.958 | 0.805 | 0.047 | 61 |
+| A2 late informativeness | + | 0.104 | 0.147 | 0.366 | 0.366 z units | 0.394 | 0.285 | 0.775 | 0.343 | 60 |
+| B splitting | - | 0.076 | 0.013 | 0.032 | 0.032 HHI (6% of the mean HHI 0.50) | 0.088 | 2.409 | 0.800 | 0.044 | 61 |
+| C 24h markout | + | 0.036 | 0.019 | 0.046 | 0.046 z units | 0.138 | 0.781 | 0.814 | 0.055 | 60 |
+| C 1h markout | + | 0.013 | 0.008 | 0.019 | 0.019 z units | 0.141 | 0.660 | 0.800 | 0.017 | 60 |
+| Q1 persistence (Spearman) | + | 0.417 | 0.050 | 0.125 | rho = 0.125 |  | 3.348 | 0.801 |  |  |
+| Q1 High - Low ROI | + | 0.161 | 0.039 | 0.097 | 9.7 points of ROI |  | 1.656 | 0.765 |  |  |
+
+Simulated detection at the MDE ranges 76%-81% (target 80%).

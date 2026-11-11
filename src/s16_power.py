@@ -150,6 +150,52 @@ def units(test, outcome, mde, extra=None):
 
 
 # --------------------------------------------------------------------------
+def power_rows(specs, rng):
+    """MDE and simulated detection for each regression test in `specs`."""
+    rows = []
+    for design, test, d, y, xs, coef, sign, ctrl, w, cls in specs:
+        mods = {c: FEModel(d, y, xs + ctrl, w, c) for c in cls}
+        m0 = mods[cls[0]]
+        b, se = m0.fit()
+        j = m0.names.index(coef)
+        mde = K * se[j]
+        row = {"design": design, "test": test, "outcome": y, "coefficient": coef,
+               "predicted": "+" if sign > 0 else "-", "clusters": m0.G, "obs": m0.n,
+               "estimate": b[j], "SE": se[j], "MDE": mde,
+               "MDE (units)": units(test, y, mde, d["build_hhi"].mean() if y == "build_hhi" else None),
+               "MDE / SD(y)": mde / m0.sd_y, "|estimate| / MDE": abs(b[j]) / mde,
+               "detection at MDE": m0.power(coef, sign, mde, rng)}
+        if len(cls) > 1:
+            m1 = mods[cls[1]]
+            row["MDE (date-clustered)"] = K * m1.fit()[1][m1.names.index(coef)]
+            row["date clusters"] = m1.G
+        rows.append(row)
+
+    return rows
+
+
+def q1_rows(q1_sets, rng):
+    """MDE and simulated detection for Q1 (Spearman and ROI gap)."""
+    rows = []
+    for design, pt, sk, lab in q1_sets:
+        both, hi, lo = q1_inputs(pt, sk, lab)
+        n = len(both)
+        r, _ = spearman(both["skill_t"], both["skill_t_t"])
+        mde_r = K / math.sqrt(n - 2)
+        rows.append({"design": design, "test": "Q1 persistence (Spearman)", "outcome": "spearman",
+                     "coefficient": "rho", "predicted": "+", "obs": n, "estimate": r, "SE": 1 / math.sqrt(n - 2),
+                     "MDE": mde_r, "MDE (units)": units("", "spearman", mde_r), "|estimate| / MDE": abs(r) / mde_r,
+                     "detection at MDE": spearman_power(both["skill_t"].to_numpy(), mde_r, rng)})
+        se_g = math.sqrt(hi.var(ddof=1) / len(hi) + lo.var(ddof=1) / len(lo))
+        gap = hi.mean() - lo.mean()
+        rows.append({"design": design, "test": "Q1 High - Low ROI", "outcome": "roi_gap", "coefficient": "gap",
+                     "predicted": "+", "obs": len(hi) + len(lo), "estimate": gap, "SE": se_g, "MDE": K * se_g,
+                     "MDE (units)": units("", "roi_gap", K * se_g), "|estimate| / MDE": abs(gap) / (K * se_g),
+                     "detection at MDE": gap_power(hi, lo, K * se_g, rng)})
+
+    return rows
+
+
 def main():
     cfg = load_config()
     P, M = cfg["paths"], cfg["measures"]
@@ -186,24 +232,7 @@ def main():
         ("Design 2", "C 24h markout", D2["TD"]["pri"], "z_24h", ["high", "late"], "high", +1, D2["tctrl"], "cell_w", ["event", "res_date"]),
         ("Design 2", "C 1h markout", D2["TD"]["pri"], "z_1h", ["high", "late"], "high", +1, D2["tctrl"], "cell_w", ["event", "res_date"]),
     ]
-    rows = []
-    for design, test, d, y, xs, coef, sign, ctrl, w, cls in specs:
-        mods = {c: FEModel(d, y, xs + ctrl, w, c) for c in cls}
-        m0 = mods[cls[0]]
-        b, se = m0.fit()
-        j = m0.names.index(coef)
-        mde = K * se[j]
-        row = {"design": design, "test": test, "outcome": y, "coefficient": coef,
-               "predicted": "+" if sign > 0 else "-", "clusters": m0.G, "obs": m0.n,
-               "estimate": b[j], "SE": se[j], "MDE": mde,
-               "MDE (units)": units(test, y, mde, d["build_hhi"].mean() if y == "build_hhi" else None),
-               "MDE / SD(y)": mde / m0.sd_y, "|estimate| / MDE": abs(b[j]) / mde,
-               "detection at MDE": m0.power(coef, sign, mde, rng)}
-        if len(cls) > 1:
-            m1 = mods[cls[1]]
-            row["MDE (date-clustered)"] = K * m1.fit()[1][m1.names.index(coef)]
-            row["date clusters"] = m1.G
-        rows.append(row)
+    rows = power_rows(specs, rng)
 
     # Q1
     mk = D1["markets"]
@@ -212,21 +241,7 @@ def main():
     q1_sets = [("Design 1", pos_all[pos_all["condition_id"].isin(mk.loc[mk["resolution_ts"] > cut, "condition_id"])],
                 pd.read_csv(P["processed"] / "wallet_skill.csv"), D1["lab"]["fwd"]),
                ("Design 2", pos_all, D2["sk_pre"], D2["lab"]["pri"])]
-    for design, pt, sk, lab in q1_sets:
-        both, hi, lo = q1_inputs(pt, sk, lab)
-        n = len(both)
-        r, _ = spearman(both["skill_t"], both["skill_t_t"])
-        mde_r = K / math.sqrt(n - 2)
-        rows.append({"design": design, "test": "Q1 persistence (Spearman)", "outcome": "spearman",
-                     "coefficient": "rho", "predicted": "+", "obs": n, "estimate": r, "SE": 1 / math.sqrt(n - 2),
-                     "MDE": mde_r, "MDE (units)": units("", "spearman", mde_r), "|estimate| / MDE": abs(r) / mde_r,
-                     "detection at MDE": spearman_power(both["skill_t"].to_numpy(), mde_r, rng)})
-        se_g = math.sqrt(hi.var(ddof=1) / len(hi) + lo.var(ddof=1) / len(lo))
-        gap = hi.mean() - lo.mean()
-        rows.append({"design": design, "test": "Q1 High - Low ROI", "outcome": "roi_gap", "coefficient": "gap",
-                     "predicted": "+", "obs": len(hi) + len(lo), "estimate": gap, "SE": se_g, "MDE": K * se_g,
-                     "MDE (units)": units("", "roi_gap", K * se_g), "|estimate| / MDE": abs(gap) / (K * se_g),
-                     "detection at MDE": gap_power(hi, lo, K * se_g, rng)})
+    rows += q1_rows(q1_sets, rng)
 
     t = pd.DataFrame(rows)
     # Check: the primary estimates reproduce the published s11 / s14 tables.
@@ -259,8 +274,52 @@ def main():
         L += ["Tests where detection is more than 5 points from 80% (the clustered SE is then too small or too",
               "large for that data structure, so its MDE is optimistic or conservative):", ""]
         L += [f"- {r['design']}, {r['test']}: {r['detection at MDE']:.0%}" for _, r in off.iterrows()] + [""]
+    L += nonus_power(cfg, rng)
     (O / "power.md").write_text("\n".join(L))
     print("\n".join(L))
+
+
+def nonus_power(cfg, rng):
+    """Extension B on the non-US sample (s17); appended to power.md and extension_nonus.md."""
+    from s17_nonus import build_nonus
+    O = cfg["paths"]["output"]
+    if not (cfg["paths"]["interim"] / "markets_nonus.csv").exists():
+        return []
+    D = build_nonus(cfg)
+    PD, TD, pc, tc = D["PD"]["pri"], D["TD"]["pri"], D["pctrl"], D["tctrl"]
+    specs = [
+        ("Non-US", "A1 timing", PD, "log_hours", ["high"], "high", -1, pc, None, ["event", "res_date"]),
+        ("Non-US", "A1 timing (entry_life)", PD, "entry_life", ["high"], "high", +1, pc, None, ["event", "res_date"]),
+        ("Non-US", "A2 late informativeness", TD, "z_res", ["high", "late", "hxl"], "hxl", +1, tc, "cell_w", ["event", "res_date"]),
+        ("Non-US", "B splitting", PD, "build_hhi", ["high"], "high", -1, pc, None, ["event", "res_date"]),
+        ("Non-US", "C 24h markout", TD, "z_24h", ["high", "late"], "high", +1, tc, "cell_w", ["event", "res_date"]),
+        ("Non-US", "C 1h markout", TD, "z_1h", ["high", "late"], "high", +1, tc, "cell_w", ["event", "res_date"]),
+    ]
+    rows = power_rows(specs, rng) + q1_rows([("Non-US", D["pos_test"], D["sk"], D["lab"]["pri"])], rng)
+    t = pd.DataFrame(rows)
+    chk, max_diff = [], float("nan")
+    if (O / "table_17b_nonus_tests.csv").exists():  # only written when the Q1 gate passed
+        pub = pd.read_csv(O / "table_17b_nonus_tests.csv")
+        pub = pub[pub["role"] == "primary"][["outcome", "coefficient", "coef", "se"]].drop_duplicates(["outcome", "coefficient"])
+        chk = t.merge(pub, on=["outcome", "coefficient"])
+        max_diff = float(np.max(np.abs(np.r_[chk["estimate"] - chk["coef"], chk["SE"] - chk["se"]])))
+    t.to_csv(O / "table_18b_power_nonus.csv", index=False)
+    show = t.set_index("test")[["predicted", "estimate", "SE", "MDE", "MDE (units)", "MDE / SD(y)",
+                                "|estimate| / MDE", "detection at MDE", "MDE (date-clustered)", "clusters"]].copy()
+    show["clusters"] = show["clusters"].map(lambda v: "" if pd.isna(v) else f"{int(v)}")
+    det = t["detection at MDE"]
+    S = ["## Addendum: power on the non-US sample (Extension A)", "",
+         "Same rules as above, applied to the 197-market non-US sample (s17: skill from the earliest 40% of markets,",
+         f"tests on the rest; event-clustered, date-clustered MDE alongside). Check: the {len(chk)} regression estimates",
+         f"and SEs reproduce `extension_nonus.md` (max absolute difference {max_diff:.1e}).", "",
+         md_table(show), "",
+         f"Simulated detection at the MDE ranges {det.min():.0%}-{det.max():.0%} (target 80%).", ""]
+    ext = O / "extension_nonus.md"
+    if ext.exists():
+        txt = ext.read_text().split("\n## Addendum: power")[0].rstrip("\n")
+        ext.write_text(txt + "\n\n" + "\n".join(S).replace("## Addendum: power on the non-US sample (Extension A)",
+                                                          "## Addendum: power (from s16_power.py)") + "\n")
+    return S
 
 
 if __name__ == "__main__":
