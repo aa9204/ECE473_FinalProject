@@ -32,4 +32,5 @@ python src/s12_exploratory_skill_measure.py
 python src/s14_design2.py
 python src/s17_nonus.py
 python src/s16_power.py
+python src/s18_wp2_makers.py
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"
