@@ -211,3 +211,42 @@ predicts, which validates the fills-based liquidity controls used in Milestone I
   *Journal of Finance*, 47(1).
 - Kyle, A. S. (1985). Continuous auctions and insider trading. *Econometrica*, 53(6).
 - Nechepurenko (2026), as cited in the project proposal.
+
+---
+
+## Addendum 1: non-US sample (2026-11-10)
+
+Committed before any WP2-WP5 analysis code was written or run.
+
+**What was known when this was written.** The Extension A results on the 197-market non-US sample
+(`extension_nonus.md`): skill persists there (Spearman 0.42 between estimation- and test-period skill_t;
+High - Low test ROI +0.16), high-skill wallets enter later, split less, and their trades predict 24-hour
+price moves (event-clustered only). The WP1 on-chain verification (`onchain_verification.md`). No WP2-WP5
+quantity has been computed on either sample.
+
+**Scope.** Every WP2-WP5 hypothesis, measure, specification, robustness spec and decision rule above is also
+run on the non-US sample built by `s17_nonus.py`: 197 markets (non-US elections and non-US central-bank
+decisions), with its fills, executions, positions and 10-minute price history. Where a rule needs a skill split,
+the non-US split is used: estimation = the earliest-resolving 40% of markets, test = the rest. "Politics /
+economics" become non-US elections / non-US central banks.
+
+**Substitutes where a US spec uses US-only data** (fixed now):
+- WP2 H2.4 R3 (Design 2 pre-period split): non-US uses an estimation share of 50% instead of 40%.
+- WP3 R1 (adds the 22 US pre-period markets): non-US uses election markets only (central banks dropped).
+- WP4 event times for the non-US sample, recorded in `data/interim/event_times.csv` with a source per row
+  before any WP4 result is computed:
+  - central-bank decisions: the bank's official policy-announcement time on the decision date;
+  - elections and referendums: the official time polls close on election day in the relevant jurisdiction
+    (the latest closing time if the jurisdiction spans time zones);
+  - events without a single documented public event time (party-internal votes, leadership contests,
+    "snap election called" markets, voting spread over more than one day) are excluded from WP4.
+  - WP4 R1 (primaries' first poll closing): for non-US elections spanning time zones, the earliest closing
+    time; all other non-US events unchanged.
+- WP5 H5.2: the "economics" dummy is the central-bank dummy.
+
+**US vs non-US comparison (secondary).** For each WP's primary coefficient: difference = b_US - b_nonUS,
+z = difference / sqrt(SE_US^2 + SE_nonUS^2) using each sample's primary event-clustered SE (independent
+samples), two-sided p reported. It is descriptive and does not affect any verdict.
+
+**Reporting.** Each WP output shows US and non-US side by side, the leave-one-event-out range of the primary
+estimate, and the minimum detectable effect (2.487 x primary SE; for Spearman 2.487 / sqrt(n - 2)).
