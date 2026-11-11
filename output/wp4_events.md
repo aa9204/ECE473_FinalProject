@@ -133,3 +133,32 @@ Verdict (Non-US): **SUPPORTED** (date-clustered: SUPPORTED).
 Coverage caveat: the non-US sample has an event time for only 24 of 99 events (Addendum 1: only times read
 on a fetched page), dominated by the June 3 Korean local elections; US poll-closing hours come from a 2014
 compilation of state statutes (see `event_times.csv`).
+
+## Post hoc diagnostic: officially sourced event times only
+
+**Post hoc diagnostic, not pre-registered.** The WP4 verdicts above are unchanged. Same measures, specs and
+rule, restricted to events whose time in `event_times.csv` comes from an official source (`source_type` =
+official): BLS CPI releases (08:30 ET) and FOMC statements (14:00 ET) in the US; Bank of Russia and Bank of
+Canada decisions in the non-US sample. US primaries (official date, poll-closing time from a secondary
+compilation) and non-US elections (reference pages) are excluded.
+
+Counts:
+
+| sample | official events in table | markets used | events used | dates | event types |
+|---|---|---|---|---|---|
+| US | 8 | 17 | 8 | 6 | CPI release, FOMC statement |
+| Non-US | 5 | 13 | 5 | 5 | central bank |
+
+Results (primary statistic, event- and date-clustered t, robustness, MDE, leave-one-event-out, verdict):
+
+| sample | hypothesis | primary | t (event) | t (date) | robust same sign | MDE | leave-one-event-out range | verdict |
+|---|---|---|---|---|---|---|---|---|
+| US | H4.1 most of the information arrives at the event | 0.1398 | 1.0836 | 1.1118 | 3/4 | 0.3207 | +0.0238 to +0.1982 | NOT SUPPORTED / NOT SUPPORTED |
+| US | H4.2 information leaks before the event | 0.0163 | 1.0580 | 0.9637 | 3/4 | 0.0383 | +0.0028 to +0.0234 | NOT SUPPORTED / NOT SUPPORTED |
+| US | H4.3 trading jumps at the event | 2.1641 | 4.6013 | 4.8693 | 3/4 | 1.1695 | +1.9016 to +2.4031 | SUPPORTED / SUPPORTED |
+| Non-US | H4.1 most of the information arrives at the event | -0.3840 | -4.0215 | -4.0215 | 0/4 | 0.2374 | -0.4819 to -0.3522 | OPPOSITE / OPPOSITE |
+| Non-US | H4.2 information leaks before the event | 0.0052 | 1.8343 | 1.8343 | 3/4 | 0.0071 | +0.0027 to +0.0072 | SUPPORTED / SUPPORTED |
+| Non-US | H4.3 trading jumps at the event | 3.1593 | 3.5752 | 3.5752 | 3/4 | 2.1972 | +2.3326 to +3.6063 | SUPPORTED / SUPPORTED |
+
+With so few events these estimates rest on a handful of clusters; read them as a check on direction, not
+as tests with the power of the main WP4 sample.

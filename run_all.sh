@@ -38,5 +38,6 @@ if [[ "${1:-}" != "sim" ]]; then
   python src/event_times_table.py   # WP4 event times (sourced; real markets only)
 fi
 python src/s20_wp4_events.py
+python src/s24_wp4_sensitivity.py   # post hoc: official event times only
 python src/s21_wp5_impact.py
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"
