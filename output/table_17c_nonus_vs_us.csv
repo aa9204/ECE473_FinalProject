@@ -1,0 +1,8 @@
+test,Design 1,Design 1 verdict,Design 2,Design 2 verdict,Non-US,Non-US verdict
+Q1 persistence (Spearman; ROI gap),0.093; -0.000,not identified,0.130; -0.159,not identified,0.417; +0.161,identified
+A1 timing: entry_life (High > Low),+0.0766 (t 8.49),SUPPORTED,-0.0777 (t -3.38; date-cl. -3.11),OPPOSITE / OPPOSITE,+0.1746 (t 9.84; date-cl. 9.32),SUPPORTED / SUPPORTED
+"A1 timing: log hours to resolution (High < Low), D2 only",,,+0.3705 (t 2.86; date-cl. 2.63),OPPOSITE / OPPOSITE,-0.6833 (t -8.74; date-cl. -7.41),SUPPORTED / SUPPORTED
+A2 late informativeness (High x Late > 0),-0.3510 (t -1.56),NOT SUPPORTED,-0.0081 (t -0.08; date-cl. -0.09),NOT SUPPORTED / NOT SUPPORTED,+0.1043 (t 0.71; date-cl. 0.76),NOT SUPPORTED / NOT SUPPORTED
+B splitting: build_hhi (High < Low),+0.0448 (t 3.54),OPPOSITE,+0.0521 (t 2.95; date-cl. 2.86),OPPOSITE / OPPOSITE,+0.0761 (t 5.99; date-cl. 4.26),OPPOSITE / OPPOSITE
+C short horizon 24h (High > Low),+0.0152 (t 0.73),NOT SUPPORTED,-0.0099 (t -0.60; date-cl. -0.86),NOT SUPPORTED / NOT SUPPORTED,+0.0360 (t 1.94; date-cl. 1.63),SUPPORTED / NOT SUPPORTED
+C short horizon 1h (High > Low),+0.0037 (t 0.51),NOT SUPPORTED,+0.0070 (t 0.88; date-cl. 1.01),NOT SUPPORTED / NOT SUPPORTED,+0.0125 (t 1.64; date-cl. 1.88),NOT SUPPORTED / SUPPORTED
