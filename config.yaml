@@ -58,6 +58,10 @@ sample:
     - '\bReserve Bank\b'
     - '\bnet worth\b'
     - '\bpress conference\b'
+    # Pre-period (Design 2) markets that are not US CPI or single-meeting Fed:
+    - '\beggs?\b'
+    - '\bChair of the Federal Reserve\b'
+    - '\bNothing Ever Happens\b'
   exclude_tags: []
   # Keep only markets carrying at least one of these tags (empty = no
   # restriction). Use it to restrict to US markets: after a --from-raw run,
