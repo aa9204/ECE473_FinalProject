@@ -1,0 +1,9 @@
+outcome,markets
+lifetime < 3d,90342
+no topic match,48238
+not cleanly resolved,452
+not scheduled,409
+KEPT,197
+in old 229-market run,118
+not drawn (over 3 per event),59
+excluded keyword/tag,12
