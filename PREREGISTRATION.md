@@ -250,3 +250,52 @@ samples), two-sided p reported. It is descriptive and does not affect any verdic
 
 **Reporting.** Each WP output shows US and non-US side by side, the leave-one-event-out range of the primary
 estimate, and the minimum detectable effect (2.487 x primary SE; for Spearman 2.487 / sqrt(n - 2)).
+
+---
+
+## Addendum 2: WP6, the November 3, 2026 general election (2026-11-11)
+
+Committed before any general-election market list, trade or price was downloaded.
+
+**What was known when this was written.** Everything in Addendum 1, plus the WP2-WP5 results and the post hoc
+diagnostics (`diagnostics_influence.md`; WP2 rewards and WP4 official-source sensitivities): US skill
+persistence is weak and dominated by single events, non-US persistence is stable. No general-election data
+had been looked at.
+
+**Hypothesis (from the US / non-US contrast).** Information in a US general election is public (polls,
+forecasts, early returns), so skill estimated on the May-Sep US markets does NOT persist into the general
+election. Because the decision rule is one-sided, "does not persist" is read as: Q1 NOT SUPPORTED together
+with a minimum detectable effect small enough that a persistence of the size seen in the non-US sample
+(rho ~ 0.4) would have been detected. A1-C and WP2 tests are run regardless of Q1 (no gate).
+
+**Sample.** s01 filters and code, applied to a new Gamma query: closed markets with end date 2026-11-01 to
+2026-11-30, volume $50,000-$50,000,000 (the only change: volume_max raised from $3M), binary, clean 1/0
+resolution, lifetime >= 3 days, scheduled resolution (closed within 48h of the end date; races called later
+fail this filter and are reported in the funnel), the same exclusions. Topic: race-level US general-election
+markets for a House seat, a Senate seat or a governorship in a named state or district (US-election tags or a
+state / district name with House, Senate or governor; primaries, nominations, chamber-control and national
+aggregate markets excluded). Same seeded draw and caps as s01 (3 per event; a single topic, so the per-topic cap
+of 150 binds if more qualify). Trades via s02's `pull()`, prices via s03's `fetch_window()`, in new files.
+
+**Skill labels (estimated only on the 134 May-Sep US markets).**
+- Overall: skill_t terciles from all 134 markets (complete positions, >= 5 markets), as s07.
+- Taker-side and maker-side: WP2's role skill_t (ROI = PnL / USDC traded per role, >= 5 markets).
+
+**Tests on the general-election markets** (Design 2 structure: wallets' positions / trades restricted to markets
+that opened after the wallet's first trade in our data; first-active-date control; market FE):
+- Q1 (s10 rule): Spearman(May-Sep skill_t, general-election skill_t over >= 3 GE markets) > 0 with one-sided
+  p < 0.05 AND High - Low GE ROI > 0.
+- A1 (log hours before resolution at entry, High < 0; entry_life secondary), A2 (High x Late on z_res > 0),
+  B (build_hhi, High < 0), C (z_24h, High > 0; z_1h secondary): s14 specifications and rule. R1 market controls
+  without FE, R2 |skill_t| >= 1.645, R3 pooled-ROI terciles, R4 markets weighted equally. Subsamples: H1 / H2
+  statewide (Senate, governor) vs House races; H3-H5 liquidity terciles; H6 / H7 markets resolved within 24h of
+  the state's last poll closing vs later.
+- WP2 H2.1 (mean AS_24h on GE maker fills > 0; WP2's R1-R4) and H2.4a / b (taker / maker role skill from the 134
+  markets persists into GE markets; WP2's rule; R3 becomes estimation on the 134 + 22 pre-period markets).
+- Event = the state's last statewide poll-closing time on November 3, 2026 (same statute compilation as WP4; for
+  states not in the WP4 table, the same source). Used for the H6 / H7 split and reported descriptively (share of
+  GE taker volume after polls close).
+
+**Inference.** SEs clustered by event (race); because every market shares one election date, the secondary
+clustering is by state instead of by date. Verdicts as in s10 / s14. MDEs (2.487 x SE; Spearman 2.487 /
+sqrt(n - 2)) reported for every test.
