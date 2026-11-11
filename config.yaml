@@ -32,33 +32,32 @@ sample:
   # topic are dropped. After the pilot, open data/interim/tag_counts.csv to see
   # which tags actually occur, and edit these lists.
   topics:
+    # Milestone II: US-only. Economics = US CPI releases and single-meeting Fed
+    # markets (matched by the cpi/fed tags only; broad tags such as "economy"
+    # pulled in foreign central banks). Politics = US primaries/nominations
+    # (broad tags such as "elections" pulled in foreign races, summits, etc.).
     economics:
-      tags: [economy, economics, fed, fed-rates, inflation, cpi, jobs, macro, interest-rates]
-      keywords:
-        - '\bCPI\b'
-        - '\binflation\b'
-        - '\b(fed|fomc|federal reserve)\b'
-        - '\binterest rates?\b'
-        - '\brate (cut|hike)s?\b'
-        - '\b(nonfarm|payrolls?|jobs report)\b'
-        - '\bunemployment\b'
-        - '\bjobless claims\b'
-        - '\bGDP\b'
-        - '\bPCE\b'
+      tags: [cpi, fed, fed-rates, federal-reserve]
+      keywords: []
     politics:
-      tags: [politics, us-politics, elections, us-elections, primaries, congress, senate, house, governor, trump]
+      tags: [primaries, primary-elections, primary elections]
       keywords:
-        - '\b(election|primary|runoff|caucus)\b'
-        - '\b(senate|house|governor|mayor|congress)\b'
-        - '\b(nominee|nomination)\b'
-        - '\bdebate\b'
-        - '\bapproval rating\b'
+        - '\b(primary|nominee|nomination|runoff)\b'
   # Markets to drop even if they match a topic (regex on the question, and
   # tag slugs/labels). Polymarket files Elon Musk tweet-count markets under
-  # politics; they are not political-information markets.
+  # politics; they are not political-information markets. The foreign
+  # central-bank, multi-meeting and mention patterns are a backstop: the
+  # narrowed topics above already exclude them.
   exclude_keywords:
     - '\btweets?\b'
     - '\bpost \d'
+    - '\bBank of Israel\b'
+    - '\bnext three\b'
+    - '\bBank of (Mexico|Korea|Japan|England|Russia|Canada|Brazil)\b'
+    - '\bECB\b'
+    - '\bReserve Bank\b'
+    - '\bnet worth\b'
+    - '\bpress conference\b'
   exclude_tags: []
   # Keep only markets carrying at least one of these tags (empty = no
   # restriction). Use it to restrict to US markets: after a --from-raw run,

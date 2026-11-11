@@ -5,19 +5,18 @@ Gamma query: closed markets, end date 2026-05-01T00:00:00Z to 2026-09-30T23:59:5
 | outcome | markets |
 |---|---|
 | lifetime < 3d | 50273 |
-| no topic match | 25798 |
-| excluded keyword/tag | 1325 |
-| not scheduled | 1010 |
+| no topic match | 28355 |
 | not cleanly resolved | 270 |
-| KEPT | 229 |
-| not drawn (over 150 per topic) | 142 |
-| not drawn (over 3 per event) | 127 |
+| KEPT | 134 |
+| not scheduled | 105 |
+| not drawn (over 3 per event) | 25 |
+| excluded keyword/tag | 12 |
 
 Kept, by topic:
 
-- politics: 150
-- economics: 79
+- politics: 117
+- economics: 17
 
 Kept, by exchange version:
 
-- v1: 229
+- v1: 134

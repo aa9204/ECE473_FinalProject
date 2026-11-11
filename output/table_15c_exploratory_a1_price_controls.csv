@@ -1,0 +1,4 @@
+model,primary coef,t,verdict,robust same sign,subsamples same sign
+s11 A1 (no price control),0.07663778391811361,8.492703853927726,SUPPORTED,3/4,7/7
++ price paid (linear),0.07561949670525146,9.25660451796035,SUPPORTED,3/4,7/7
++ price buckets,0.03908480914333638,5.252815950009758,SUPPORTED,3/4,7/7

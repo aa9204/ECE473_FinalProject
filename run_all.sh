@@ -19,4 +19,7 @@ python src/s06_build_positions.py
 python src/s07_build_measures.py
 python src/s08_validate.py
 python src/s09_descriptives.py
+python src/s10_skill_and_informativeness.py
+python src/s11_milestone2.py
+python src/s12_exploratory_skill_measure.py
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"
