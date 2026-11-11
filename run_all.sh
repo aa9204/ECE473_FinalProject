@@ -34,4 +34,8 @@ python src/s17_nonus.py
 python src/s16_power.py
 python src/s18_wp2_makers.py
 python src/s19_wp3_calibration.py
+if [[ "${1:-}" != "sim" ]]; then
+  python src/event_times_table.py   # WP4 event times (sourced; real markets only)
+fi
+python src/s20_wp4_events.py
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"
