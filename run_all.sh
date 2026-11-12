@@ -17,6 +17,7 @@ else
   python src/s13_collect_pre.py
   python src/s17_nonus.py --collect
   python src/s25_wp6_collect.py
+  python src/s25_wp6_collect.py --statewide   # post hoc (deviation from Addendum 2)
 fi
 
 python src/s05_build_fills.py
@@ -44,4 +45,5 @@ python src/s24_wp4_sensitivity.py   # post hoc: official event times only
 python src/s21_wp5_impact.py
 python src/s22_influence.py          # post hoc: leave-one-event-out and event bootstrap
 python src/s26_wp6_general.py
+python src/s27_wp6_robustness.py     # post hoc
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"

@@ -8,6 +8,9 @@ redistricting markets excluded), same seeded
 draw and caps as s01. Trades via s02.pull(), prices via s03.fetch_window(), new files.
 
 Usage:  python src/s25_wp6_collect.py [--from-raw] [--list-only]
+        python src/s25_wp6_collect.py --statewide   POST HOC (deviation from Addendum 2): the
+            race-level markets dropped ONLY by s01's by-date phrase rule (e.g. "... in 2026?")
+            that closed on schedule -> data/interim/markets_ge_statewide.csv, same draw caps
 Output: data/raw/markets_raw_ge.jsonl, data/interim/markets_ge.csv, funnel_ge.csv,
         data/raw/trades/<cid>__*.jsonl, data/raw/prices_ge.csv
 """
@@ -76,6 +79,26 @@ def main():
     pool = pool[~over.to_numpy()]
     over_t = pd.Series(range(len(pool)), index=pool.index) >= s["max_per_topic"]
     df.loc[over_t[over_t].index, "drop_reason"] = f"not drawn (over {s['max_per_topic']} per topic)"
+    if "--statewide" in sys.argv:
+        early = df["closed_hours_early"].abs()
+        sw = df[(df["drop_reason"] == "not scheduled") & (df["by_date_phrase"] == 1) & (early.isna() | (early <= 48))
+                & df["question"].map(is_ge_race)].copy()
+        pool = sw.sample(frac=1, random_state=s["seed"])
+        ev = pool["event_slug"].fillna(pool["condition_id"])
+        kept = pool[(ev.groupby(ev).cumcount() < s["max_per_event"]).to_numpy()].sort_values("resolution_ts")
+        kept = kept.reset_index(drop=True)
+        kept["winning_index"] = kept["winning_index"].astype(int)
+        kept["state"] = kept["question"].map(state_of)
+        write_table(kept.drop(columns=["drop_reason"]), P["interim"] / "markets_ge_statewide.csv")
+        print(f"{len(sw)} phrase-rule-only exclusions; {len(kept)} kept after the 3-per-event cap")
+        print(kept[["state", "question", "volume_gamma"]].to_string())
+        price_file = "prices_ge_statewide.csv"
+    else:
+        price_file = "prices_ge.csv"
+    if "--statewide" in sys.argv and "--list-only" in sys.argv:
+        return
+    if "--statewide" in sys.argv:
+        return download(cfg, kept, price_file)
     kept = df[df["drop_reason"] == ""].sort_values("resolution_ts").reset_index(drop=True)
     kept["winning_index"] = kept["winning_index"].astype(int)
     kept["state"] = kept["question"].map(state_of)
@@ -87,6 +110,11 @@ def main():
     if "--list-only" in sys.argv:
         return
 
+    download(cfg, kept, price_file)
+
+
+def download(cfg, kept, price_file):
+    P = cfg["paths"]
     out = P["raw"] / "trades"
     for i, cid in enumerate(kept["condition_id"], 1):
         if (out / f"{cid}.done").exists():
@@ -99,7 +127,7 @@ def main():
             continue
         (out / f"{cid}.done").touch()
         print(f"[{i}/{len(kept)}] {cid[:10]} taker={nt:,} all={na:,}", flush=True)
-    ppath = P["raw"] / "prices_ge.csv"
+    ppath = P["raw"] / price_file
     have = pd.read_csv(ppath) if ppath.exists() else pd.DataFrame(columns=["condition_id", "t", "p"])
     C = cfg["collection"]
     chunk = int(C.get("price_chunk_days", 7) * 86400)

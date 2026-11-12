@@ -54,15 +54,11 @@ def poll_close_utc(state):
     return utc(GE_DATE, t, zone).timestamp()
 
 
-def main():
-    cfg = load_config()
-    P, M, O = cfg["paths"], cfg["measures"], cfg["paths"]["output"]
+def build_wp6(cfg, mk, prices, proc):
+    """WP6 analysis data for a set of GE markets (also used by s27_wp6_robustness)."""
+    P, M = cfg["paths"], cfg["measures"]
     late_cut = M["life_bins"][-3]
-    sim = "sim" in os.environ.get("PM_DATA_ROOT", "")
-    gpath = P["interim"] / ("markets_nonus.csv" if sim else "markets_ge.csv")  # sim: stand-in GE sample
-    mk = pd.read_csv(gpath, dtype={"token_0": str, "token_1": str})
-    if sim:
-        mk["state"] = "Ohio"
+    mk = mk.copy()
     mk["event"] = mk["event_slug"].fillna(mk["condition_id"]) if "event_slug" in mk else mk["condition_id"]
     mk["res_date"] = mk["state"].fillna("unknown")  # secondary cluster = state
     mk["statewide"] = ~mk["question"].str.contains(r"House seat|-\d{2}\b|-AL\b", regex=True)
@@ -71,9 +67,7 @@ def main():
     mk["outcome0"] = (mk["winning_index"] == 0).astype(int)
     mk["econ"] = 0.0
     mk["set"] = "sample"
-    proc = P["processed"] / "ge"
     fills, ex, pos, blog = build_fills_positions(mk, P["raw"] / "trades", proc)
-    prices = pd.read_csv(P["raw"] / ("prices_nonus.csv" if sim else "prices_ge.csv"))
 
     # ---- skill labels from the 134 May-Sep US markets only -------------------
     us_mk = pd.read_csv(P["interim"] / "markets.csv")
@@ -117,6 +111,24 @@ def main():
     tr = restrict(build_trades(cfg, mk, ex, prices).assign(set="sample"))
     PD = {k: label(pp, "sample", lab[k]) for k in lab}
     TD = {k: trade_sample(tr, "sample", lab[k], late_cut) for k in lab}
+
+    return dict(mk=mk, fills=fills, ex=ex, pos=pos, blog=blog, prices=prices, sk=sk, lab=lab, us_f=us_f,
+                us_mk=us_mk, pre_f=pre_f, first=first, PD=PD, TD=TD)
+
+
+def main():
+    cfg = load_config()
+    P, M, O = cfg["paths"], cfg["measures"], cfg["paths"]["output"]
+    late_cut = M["life_bins"][-3]
+    sim = "sim" in os.environ.get("PM_DATA_ROOT", "")
+    gpath = P["interim"] / ("markets_nonus.csv" if sim else "markets_ge.csv")  # sim: stand-in GE sample
+    mk = pd.read_csv(gpath, dtype={"token_0": str, "token_1": str})
+    if sim:
+        mk["state"] = "Ohio"
+    prices = pd.read_csv(P["raw"] / ("prices_nonus.csv" if sim else "prices_ge.csv"))
+    D = build_wp6(cfg, mk, prices, P["processed"] / "ge")
+    mk, fills, ex, pos, blog = D["mk"], D["fills"], D["ex"], D["pos"], D["blog"]
+    sk, lab, us_f, us_mk, pre_f, PD, TD = D["sk"], D["lab"], D["us_f"], D["us_mk"], D["pre_f"], D["PD"], D["TD"]
 
     L = ["# WP6: does skill persist into the November 3, 2026 general election?", "",
          "Pre-registered in `PREREGISTRATION.md`, Addendum 2, committed before any general-election (GE) data were",
