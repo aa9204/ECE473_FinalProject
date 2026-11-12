@@ -46,4 +46,5 @@ python src/s21_wp5_impact.py
 python src/s22_influence.py          # post hoc: leave-one-event-out and event bootstrap
 python src/s26_wp6_general.py
 python src/s27_wp6_robustness.py     # post hoc
+python src/s28_permutation.py         # post hoc: style-only null for skill persistence
 echo "Done. See ${PM_DATA_ROOT:-.}/output/"
