@@ -34,6 +34,7 @@ python src/s14_design2.py
 python src/s17_nonus.py
 python src/s16_power.py
 python src/s18_wp2_makers.py
+python src/s23_wp2_rewards.py         # post hoc: liquidity rewards / rebates bound (network)
 python src/s19_wp3_calibration.py
 if [[ "${1:-}" != "sim" ]]; then
   python src/event_times_table.py   # WP4 event times (sourced; real markets only)

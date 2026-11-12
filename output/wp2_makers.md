@@ -227,3 +227,57 @@ Difference in the primary statistic (US - non-US), z on independent samples with
 | H2.4b | -0.3112 | -4.1102 | 0.0000 |
 
 Limitation (pre-registered): maker rebates and liquidity rewards are paid off-book and are not in the fills.
+
+## Post hoc diagnostic: maker liquidity rewards and rebates
+
+**Post hoc diagnostic, not pre-registered.** The WP2 verdicts above are unchanged.
+
+**Are rewards available?** Polymarket's per-market reward earnings endpoint
+(`GET https://clob.polymarket.com/rewards/user`, documented at
+https://docs.polymarket.com/api-reference/rewards/get-earnings-for-user-by-date) "Requires CLOB L2 Auth
+headers", so only each maker can read its own. The public activity feed
+(`GET https://data-api.polymarket.com/v2/activity`, type `REWARD` or `MAKER_REBATE`, see
+https://docs.polymarket.com/api-reference/data-api/overview) does return daily payments per wallet, but
+every such row has an empty `condition_id`: payments cannot be attributed to a market. So rewards can
+only be bounded here.
+
+**Method.** Break-even = the per-share payment that would make the mean realized spread zero. Upper bound = all REWARD + MAKER_REBATE payments received by the wallets covering 90% of the sample's maker shares, during the sample window (first sample fill to last resolution), divided by those wallets' maker shares in the sample, i.e. as if every payment came from sample markets. H2.2 / H2.3 are then re-estimated with each fill's realized spread plus its wallet's upper-bound rate.
+
+**US, H2.2 (mean RS_1h, dollars per share):**
+
+| specification | coef | se | t | p (predicted dir.) | t (date cl.) | obs | markets | events | dates |
+|---|---|---|---|---|---|---|---|---|---|
+| WP2 primary (no rewards) | -0.0056 | 0.0039 | -1.4211 | 0.922 | -1.3246 | 307,999 | 134 | 74 | 26 |
+| with upper-bound rewards | 0.3324 | 0.0349 | 9.5183 | 8.8e-22 | 8.6146 | 307,999 | 134 | 74 | 26 |
+
+**US, H2.3 (mean RS_res, dollars per share):**
+
+| specification | coef | se | t | p (predicted dir.) | t (date cl.) | obs | markets | events | dates |
+|---|---|---|---|---|---|---|---|---|---|
+| WP2 primary (no rewards) | -0.0104 | 0.0087 | -1.1949 | 0.884 | -1.1854 | 307,999 | 134 | 74 | 26 |
+| with upper-bound rewards | 0.3275 | 0.0377 | 8.6818 | 1.95e-18 | 7.8092 | 307,999 | 134 | 74 | 26 |
+
+**Non-US, H2.2 (mean RS_1h, dollars per share):**
+
+| specification | coef | se | t | p (predicted dir.) | t (date cl.) | obs | markets | events | dates |
+|---|---|---|---|---|---|---|---|---|---|
+| WP2 primary (no rewards) | 0.0006 | 0.0011 | 0.5102 | 0.305 | 0.4785 | 534,757 | 197 | 99 | 50 |
+| with upper-bound rewards | 0.1725 | 0.0222 | 7.7877 | 3.41e-15 | 5.6164 | 534,757 | 197 | 99 | 50 |
+
+**Non-US, H2.3 (mean RS_res, dollars per share):**
+
+| specification | coef | se | t | p (predicted dir.) | t (date cl.) | obs | markets | events | dates |
+|---|---|---|---|---|---|---|---|---|---|
+| WP2 primary (no rewards) | -0.0026 | 0.0043 | -0.6132 | 0.73 | -0.6482 | 534,757 | 197 | 99 | 50 |
+| with upper-bound rewards | 0.1693 | 0.0226 | 7.4934 | 3.36e-14 | 5.3219 | 534,757 | 197 | 99 | 50 |
+
+**Bounds:**
+
+| sample | wallets queried | maker shares covered | REWARD USDC | MAKER_REBATE USDC | upper bound (cents/share) | break-even RS_1h (cents/share) | break-even RS_res (cents/share) |
+|---|---|---|---|---|---|---|---|
+| US | 1596 | 0.900 | 9,274,801.593 | 2,159,378.010 | 37.545 | 0.557 | 1.037 |
+| Non-US | 3667 | 0.900 | 9,131,527.468 | 1,924,169.665 | 19.106 | 0.000 | 0.261 |
+
+Reading: if the upper bound is below break-even, rewards cannot make makers whole. If it is above, the
+data cannot rule out that rewards compensate makers, because the bound attributes every payment to sample
+markets.
