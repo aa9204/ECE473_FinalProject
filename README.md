@@ -202,22 +202,8 @@ Also check `hit_rate_eval` in Table 3. If the high tercile isn't more accurate
 than the low tercile on the *evaluation* markets, the skill label isn't
 persistent, and you need to say so before interpreting anything else.
 
-## Step 7 — What to hand in
 
-1. **This repo**, with your final `config.yaml`. Someone else should be able
-   to run `./run_all.sh` and get your tables.
-2. **The data**: `data/interim/markets.csv` and everything in
-   `data/processed/`, plus `DATA_DICTIONARY.md`. If the files are too big,
-   submit the market list and the processed tables. Raw data can be rebuilt.
-3. **A 4–6 page memo**:
-   1. Sample and data construction (Steps 1–3, including the order-book limitation)
-   2. Measure definitions (the s05–s07 descriptions above, in your words)
-   3. Validation (paste and discuss `validation_report.md`)
-   4. Descriptives (Tables 1–3, Figs 1–4, 6)
-   5. Preliminary result (Fig 5 and Table 5, labeled preliminary)
-   6. Issues and next steps for Milestone 2
-
-## Known limitations to state up front
+## Limitations
 
 * Historical order books aren't public, so liquidity is proxied unless you record books forward.
 * Splits, merges and transfers aren't trades, so some positions are incomplete (flagged).
