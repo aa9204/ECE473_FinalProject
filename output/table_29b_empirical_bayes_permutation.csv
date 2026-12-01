@@ -1,0 +1,5 @@
+result,Q1 EB rho reference,observed EB rho,test wallets,markets with paid-price proxy,markets using 0.5 fallback,null mean (independent legs),null 95% (independent legs),p (independent legs),null mean (shared draw per event),null 95% (shared draw per event),p (shared draw per event)
+Extension A Q1 (non-US),0.5094173479383111,0.5094173479383108,598,118,0,0.3403107770938833,"[+0.213, +0.451]",0.0,0.33856706161514305,"[+0.218, +0.446]",0.0
+WP2 H2.4a taker skill (non-US),0.4741688091259097,0.47416880912590964,364,118,0,0.2733753462650008,"[+0.056, +0.459]",0.017,0.27944984961314595,"[+0.079, +0.460]",0.015
+WP2 H2.4b maker skill (non-US),0.4645125652277306,0.4645125300304506,434,118,0,0.33959272281273273,"[+0.211, +0.450]",0.013,0.33833553904349173,"[+0.195, +0.463]",0.024
+Design 1 Q1 (US),-0.028198022439885152,-0.02819723353508198,910,67,0,-0.033259225402753174,"[-0.125, +0.104]",0.413,-0.03406518397220772,"[-0.126, +0.066]",0.431

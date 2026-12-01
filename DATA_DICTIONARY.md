@@ -32,6 +32,7 @@ All timestamps are Unix seconds (UTC). "Outcome 0" is the first listed outcome (
 Same direction/price fields as fills, plus `n_fills` (fills in the execution) and `signed0` (dir0 × shares). Self-trades excluded.
 
 ## data/processed/positions.csv.gz — one row per wallet × market
+The Non-US and General Election builds use the same schema at `data/processed/nonus/positions.csv.gz` and `data/processed/ge/positions.csv.gz`.
 | column | meaning |
 |---|---|
 | direction | sign of outcome-0 exposure at its largest |
@@ -39,6 +40,9 @@ Same direction/price fields as fills, plus `n_fills` (fills in the execution) an
 | entry_ts, exit_ts, closed_out, holding_hours | first fill; last fill if closed out, else resolution |
 | entry_life | entry time as share of market life (0 = open, 1 = resolution) |
 | pnl, capital, roi | trading cash flow + payoff of shares held at resolution; gross USDC bought; pnl / capital |
+| complete | Boolean compatibility flag; true exactly when `incomplete == 0` |
+| usdc_spent, cost | Compatibility aliases for `capital` (gross USDC spent buying tokens) |
+| price_paid, entry_price | Size-weighted price paid for the position's built direction, matching the s11 Q1 price-paid measure |
 | correct | direction matched the outcome |
 | volume_usdc, taker_share | total USDC traded; share as taker |
 | n_fills, n_exec, n_build_exec | fills; executions; executions that increased exposure |

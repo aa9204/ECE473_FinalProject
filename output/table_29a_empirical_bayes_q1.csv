@@ -1,0 +1,3 @@
+result,estimation wallets,test wallets,matched wallets,EB Spearman,one-sided p,high-low test ROI,skill identified,prior mean ROI,between-wallet prior variance,raw |skill_t| > 1e6,EB estimation score values
+Design 1 Q1 (US),1142,2609,702,-0.028198022439885152,0.772270883804982,-0.01707269425472206,False,0.3166686293487635,2.2480859169397025,13,1059
+Extension A Q1 (non-US),815,3828,448,0.5094173479383111,3.638633753709939e-36,0.3975382472908349,True,-0.11176477287083184,0.11943581021746508,73,745
