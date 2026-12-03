@@ -1,0 +1,5 @@
+test,original,corrected,coverage,conclusion,specification
+US Q1 EB,-0.028 rho; -0.017 gap,-0.042 fixed rho (not estimable high-low? fixed gap +0.445); -0.082 rolling rho,"702 fixed wallets; 1,315 rolling wallets",No positive corrected conclusion,historical / post hoc
+Non-US Q1 EB,0.509 rho; 0.398 gap,0.348 fixed rho; 0.372 gap; 0.020 rolling rho,"448 fixed wallets; 1,057 rolling wallets",Fixed corrected persistence remains positive,historical / post hoc
+GE raw Q1,0.358 rho; 0.015 gap,0.117 fixed-pre-period rho; 0.059 gap,100 fixed-pre wallets,Corrected fixed-pre evidence weakened and inconclusive,historical preregistered
+GE EB Q1,0.091 rho; -0.009 gap,0.123 rolling gross rho,175 rolling wallets,No preregistered positive conclusion established,historical / post hoc
