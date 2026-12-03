@@ -131,6 +131,63 @@ rhos are `0.204` and `0.249`, versus `0.018` for gross EB. Thus the fixed
 Non-US EB estimate is similar to the original measures, while its rolling
 result is materially weaker.
 
+### Full estimator-specific original t-statistic results
+
+The target-specific `future_economic_gross_roi` rows in
+`table_estimator_comparison.csv` report the original mean-ROI t-statistic on
+its full eligible wallet sample; no analysis was rerun for this extraction.
+The fixed-split estimator comparison itself is supplementary and exploratory,
+not a new preregistered test. The original t-statistic is retained from the
+historical Q1 specification as a benchmark.
+
+| Sample | Eligible wallets | Evaluation markets / events | Spearman rho (95% event-block CI) | Upper-tail permutation p | High-minus-low future gross ROI (95% event-block CI) |
+|---|---:|---:|---:|---:|---:|
+| US primaries / CPI | 472 | 64 / 40 | -0.318 [-0.395, 0.249] | 1.000 | -0.127 [-0.513, 0.218] |
+| Non-US | 236 | 118 / 61 | 0.239 [0.101, 0.324] | 0.001 | +0.146 [+0.007, +0.280] |
+| US general election | 15 | 41 / 27 | 0.300 [0.070, 0.659] | 0.126 | +0.486 [+0.239, +0.821] |
+
+These are 1,000 finite-corrected wallet-label permutations and 500
+event-block percentile bootstrap draws. The chronological market split is
+by resolution time: 50% training for US and GE, 40% for Non-US. Training
+wallets need at least five distinct corrected, complete positions with
+positive gross capital; the t-statistic is undefined with fewer than two
+observations or sample SD at or below `1e-12`. Evaluation positions are in
+the later-resolution markets, require entry strictly after that wallet's
+latest training outcome-availability time (`closed_ts`, falling back to
+`resolution_ts`), and the wallet future-ROI target requires at least three
+eligible evaluation markets. Future gross ROI is summed gross PnL divided by
+summed gross capital. Market/event counts are the filtered evaluation
+universe counts recorded by the runner, not counts restricted to positions
+contributed by the t-statistic wallets.
+
+For comparison, Non-US gross-ROI EB has rho `0.4269` on its full
+estimator-specific target sample (266 wallets), but rho `0.2208` on the
+236-wallet common comparison sample. The matched sample excludes 30 wallets
+that are eligible for EB but do not have an estimable original t-statistic;
+this is a sample-composition change, not a change in the EB estimator or
+future-ROI target. The original t-statistic itself has 236 eligible wallets,
+so its estimator-specific result is already represented by the common-sample
+row as well.
+
+The rolling comparison also preserves the same per-wallet historical
+position observations at each entry timestamp: the Phase 1C mean/EB scores
+and the robustness runner's t-statistic use corrected complete positions,
+deduplicated by wallet-market, whose outcomes became available strictly
+before the decision timestamp. The rolling EB prior is additionally fitted
+using only wallets/history available by that timestamp. Estimator scores and
+coverage can still differ (for example, the t-statistic is undefined at
+zero/near-zero variance), so the final set of scored wallets is not identical
+across estimators.
+
+This does not reproduce historical H1 exactly. Historical Q1 correlated
+training-period `skill_t` with evaluation-period `skill_t` and used a
+clipped `[-1, 5]` evaluation ROI gap in its high-versus-low decision rule.
+These supplementary rows instead correlate the training t-statistic with
+unclipped future gross ROI, use corrected complete-position eligibility and
+wallet-specific outcome-availability restrictions, and use label permutation
+and event-block bootstrap inference. They are therefore exploratory
+estimator/target comparisons, not replacement preregistered H1 results.
+
 The paired event-bootstrap rho differences (gross EB minus benchmark) include
 US fixed versus t-statistic `+0.199` [−0.143, 0.240] and versus mean
 `+0.007` [−0.002, 0.014]; Non-US fixed versus t-statistic `−0.019`
