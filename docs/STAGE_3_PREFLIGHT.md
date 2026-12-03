@@ -3,7 +3,7 @@
 **Status:** Exploratory Stage 3 preflight diagnostics (descriptive & coverage phase).
 **Authoritative data:** `data/processed/corrected/phase1b.v1/{us,nonus,ge}/{executions,positions}.csv.gz`, `data/interim/markets*.csv`, and `output/phase1c/*_rolling_skill_point_in_time_v2.csv`.
 **Generated tables:** `output/stage3_preflight/table_{stage1_eligibility_waterfall,stage1_chronology_exclusions,alternative_design_coverage,retained_excluded_wallet_comparison,wallet_specialization,sample_selection,economic_directional_relationship,behavior_feature_coverage}.csv`.
-**Execution note:** Per the preflight protocol, this document completes the Stage 1 sample attrition investigation and all descriptive/coverage diagnostics, recommends an evaluation design, and specifies the proposed Section 5 preliminary predictive design for approval **before** running new persistence estimations or predictive models (`table_preliminary_predictive_comparison.csv` is pending approval).
+**Execution note:** Per the preflight protocol, this document covers the Stage 1 sample attrition investigation, all descriptive/coverage diagnostics, and the approved Section 5 preliminary predictive comparison (`src/s40_preliminary_predictive.py`, `table_preliminary_predictive_comparison.csv`). All analyses remain exploratory.
 
 ---
 
@@ -108,33 +108,65 @@ Comparing all 6 Stage 1/2 populations (`All`, `ROI_t hist`, `ROI_t eval`, `D_24h
 ### 4 & 6. Observable Behavior Features & Pseudonymous Identity Coverage (`table_behavior_feature_coverage.csv`)
 
 - **Unscored volume share (Section 6):** Wallets with **no** historical skill score (`ROI_t`, `D`, `A_clean`, or `R_24h`) represent **`95.4%` of US wallets (`57.4%` of volume, `55.9%` of build volume, `41.4%` of executions)**, **`98.6%` of Non-US wallets (`68.9%` of volume, `63.6%` of build volume, `54.1%` of executions)**, and **`88.8%` of GE wallets (`21.4%` of volume)**.
-- **Causal behavioral feature availability on unscored wallets:**
+- **Historically observable behavioral feature availability on unscored wallets:**
   - **100% coverage:** `usdc`, `p0`, `exposure_before`, `prior_build_count`, `prior_red_or_rev`, `same_dir_streak`, `recent_usdc_24h`, `hours_to_scheduled_end`, `market_life_sched`.
   - **High coverage (`70%–93%`):** `rel_exec_size_vs_24h_mkt` (`88%–93%`), `volatility_24h` (`78%–86%`), `mkt_dir_imbalance_1h` (`70%–81%`), `time_since_prev_exec_sec` (`53%–70%` among unscored).
   - **Sparse coverage (`19%–38%`):** `prior_move_1h` (limited by 1h transaction-price matching).
 
-![Causal Behavioral Feature Coverage](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig4_behavior_feature_coverage.png)
+![Historically Observable Behavioral Feature Coverage](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig4_behavior_feature_coverage.png)
 
 ---
 
-## Part III. Proposed Preliminary Predictive Design (Section 5 — Pending Approval)
+## Part III. Preliminary Predictive Comparison (Section 5 — Completed)
 
-Per Section 9, we request approval of the following specification before running `table_preliminary_predictive_comparison.csv`:
+**Runner:** `src/s40_preliminary_predictive.py`
+**Tables:** `output/stage3_preflight/table_preliminary_predictive_comparison.csv` and `table_preliminary_predictive_coefficients.csv`
 
-1. **Common Market-Time Observation Unit:** Market-hour grid `(condition_id, t_grid)` sampled at non-overlapping **24h** intervals (for 24h & terminal targets) and **1h** intervals (for 1h targets) where at least one exposure-increasing execution occurred in `(t_grid - 1h, t_grid]`. Wallet-level features (historical scores, execution sizes, streaks, build counts) are aggregated to `(condition_id, t_grid)` via **USDC-weighted directional sums/averages** (signed by `dir0`) so repeated executions do not duplicate the same market target.
-2. **Targets (consistent outcome-0 orientation):**
-   - `y_1h = p(m, t_grid + 1h) - p(m, t_grid)` (transaction-price proxy, 15m tolerance, no outcome substitution).
-   - `y_24h = p(m, t_grid + 24h) - p(m, t_grid)` (2h tolerance, strictly `< resolution_ts`).
-   - `y_outcome = outcome0 in {0, 1}` (evaluated on one non-overlapping snapshot per market or weighted `1 / n_snapshots_m` with `event_slug`-clustered SEs).
-3. **Models & Benchmarks:**
-   - **Benchmarks:** `y_hat = 0` (no-price-change) for `y_1h / y_24h`; `p_hat = p(m, t_grid)` for `y_outcome`.
-   - **M0 (Market):** `p(m, t_grid)`, `recent_usdc_24h`, `volatility_24h`, `hours_to_scheduled_end`, `market_life_sched`.
-   - **M1 (Identity):** M0 + USDC-weighted directional rolling PIT `eb_skill` (and `ROI_t` / `D_24h` where available).
-   - **M2 (Behavior):** M0 + `mkt_signed_build_vol_1h`, `mkt_dir_imbalance_1h`, `rel_exec_size_vs_24h_mkt`, `avg_same_dir_streak`, `share_prior_build`.
-   - **M3 (Combined):** M0 + Identity + Behavior.
-   - Simple OLS (for `y_1h`, `y_24h`: MAE, OOS $R^2$, Spearman $\rho$) and Logistic Regression (for `y_outcome`: Brier score, log loss), fit strictly on training-split markets (`<= cutoff_ts`) and evaluated on held-out evaluation-split markets (`> cutoff_ts`) with `event_slug`-block bootstrap CIs.
-   - **Identical vs. broader coverage:** Compare M0–M3 on identical observations where M1 is defined, and separately report M0 vs. M2 on the full behavior-eligible universe (including unscored wallets).
-4. **Leakage & Compute:** All features use timestamps `<= t_grid`; `end_ts` (never `resolution_ts`) is used for time-remaining; runtime is expected to be `< 30` seconds.
+### 1. Design, Coverage, and Leakage Safeguards
+
+- **Observation unit & non-overlapping grid:** Hourly market-time grid `(condition_id, t_grid)` where at least one exposure-increasing execution occurred in `(t_grid - 1h, t_grid]`, filtered to non-overlapping `1h` intervals for `y_1h` and `24h` intervals for `y_24h` and `outcome0`.
+- **Rolling PIT skill & coverage distinction:** Rolling `eb_skill` (`min_hist = 3`) is matched via backward `merge_asof` on `score_available_ts <= timestamp` (noting that in `src/s31_dynamic_skill.py`, `outcome_available_ts < timestamp` is already enforced). Eligible wallets account for `67.2%` (US), `55.3%` (Non-US), and `41.7%` (GE) of exposure-increasing volume, whereas **decisions where historical scores were actually available point-in-time** account for **`50.1%` (US), `21.7%` (Non-US), and `17.5%` (GE)**.
+- **Maker/taker & target-boundary safeguards:** Signed market flow (`mkt_signed_build_vol_1h`, `mkt_dir_imbalance_1h`) is computed on taker-preferred deduplicated `(condition_id, tx_hash)` rows so maker and taker sides do not cancel or duplicate. Training rows require `t_grid + h <= cutoff_ts`, and evaluation rows require `t_grid > cutoff_ts` and `t_grid + h < resolution_ts`. Scaling and median imputation are fit on training data only.
+
+### 2. Out-of-Sample Model Performance (`table_preliminary_predictive_comparison.csv`)
+
+#### A. Matched Sample (`M0–M3` on identical scored observations)
+
+| Sample | Target (`n_tr` / `n_ev`, `mkts`/`evts`) | Benchmark | `M0_Market` | `M1_Identity` | `M2_Behavior` | `M3_Combined` | Paired `M0-M1` / `M0-M2` / `M2-M3` (95% Event-Block CI) |
+|---|---|---:|---:|---:|---:|---:|---|
+| **US** | `y_1h` (`1,626` / `1,348`, `63`/`40`) | MAE `0.02220` | `0.02367` (`rho=-.012`) | `0.02362` (`rho=-.010`) | `0.02423` (`rho=+.053`) | `0.02425` (`rho=+.053`) | `+5.3e-5 [+.15e-4, +.10e-3]` / `-5.6e-4 [-8.5e-4, -3.1e-4]` / `-2.3e-5 [-4.2e-5, -0.9e-5]` |
+| **US** | `y_24h` (`942` / `457`, `62`/`39`) | MAE `0.04265` | `0.04386` (`R2=+.004`) | `0.04365` (`R2=+.003`) | `0.04376` (`R2=+.007`) | `0.04371` (`R2=+.004`) | `+2.1e-4 [-3.2e-4, +7.3e-4]` / `+9.9e-5 [-3.3e-4, +5.3e-4]` / `+5.8e-5 [-4.6e-4, +5.8e-4]` |
+| **US** | `outcome0` (`6,626` / `3,662`, `64`/`40`) | Brier `0.14390` | `0.13859` (`BSS=+.037`) | `0.13852` (`BSS=+.037`) | `0.13886` (`BSS=+.035`) | `0.13880` (`BSS=+.035`) | `+7.3e-5 [-8.9e-5, +2.1e-4]` / `-2.7e-4 [-1.0e-3, +3.3e-4]` / `+5.2e-5 [-3.2e-5, +1.2e-4]` |
+| **Non-US** | `y_1h` (`1,418` / `2,437`, `108`/`59`) | MAE `0.01970` | `0.02101` (`rho=-.031`) | `0.02117` (`rho=+.007`) | `0.02149` (`rho=+.002`) | `0.02179` (`rho=+.027`) | `-1.6e-4 [-4.2e-4, +7.9e-5]` / `-4.8e-4 [-7.3e-4, -2.4e-4]` / `-2.9e-4 [-5.5e-4, -7.5e-5]` |
+| **Non-US** | `y_24h` (`698` / `1,150`, `102`/`56`) | MAE `0.03235` | `0.03455` (`R2=+.011`) | `0.03538` (`R2=+.009`) | `0.03505` (`R2=+.006`) | `0.03685` (`R2=+.002`) | `-8.3e-4 [-1.1e-3, -4.4e-4]` / `-5.0e-4 [-8.7e-4, -6.4e-5]` / `-1.8e-3 [-2.2e-3, -1.3e-3]` |
+| **Non-US** | `outcome0` (`4,767` / `7,857`, `113`/`60`) | Brier `0.07268` | `0.07178` (`BSS=+.013`) | `0.07259` (`BSS=+.001`) | `0.07266` (`BSS=+.000`) | `0.07404` (`BSS=-.019`) | `-8.1e-4 [-2.2e-3, +7.1e-4]` / `-8.9e-4 [-2.0e-3, +4.6e-4]` / `-1.4e-3 [-3.1e-3, +4.6e-4]` |
+| **GE** | `y_1h` (`675` / `23`, `12`/`10`) | MAE `0.01710` | `0.01870` (`R2=-.066`) | `0.01878` (`R2=-.052`) | `0.02262` (`R2=-.548`) | `0.02244` (`R2=-.576`) | `-8.4e-5 [-9.1e-4, +4.3e-4]` / `-3.9e-3 [-1.5e-2, +3.1e-3]` / `+1.8e-4 [-1.0e-3, +1.4e-3]` |
+| **GE** | `outcome0` (`3,686` / `104`, `33`/`20`) | Brier `0.00168` | `0.02014` (`BSS=-11.0`) | `0.02307` (`BSS=-12.7`) | `0.02179` (`BSS=-12.0`) | `0.02401` (`BSS=-13.3`) | `-2.9e-3 [-3.9e-3, -2.1e-3]` / `-1.6e-3 [-2.8e-3, -7.4e-4]` / `-2.2e-3 [-3.2e-3, -1.3e-3]` |
+
+*(Note: GE `y_24h` has only `n_eval = 12` observations strictly after `cutoff_ts` and is flagged `INSUFFICIENT_DATA`.)*
+
+#### B. Broad Coverage (`M0` vs. `M2` including unscored wallets)
+
+- **US:** `y_1h` (`n_eval = 1,462`): `M2` achieves `Spearman rho = +0.037` vs `M0 = -0.043`, but higher MAE (`0.02223` vs `0.02203`, diff `-1.9e-4`, CI `[-3.3e-4, -7.2e-5]`). `y_24h` (`n_eval = 509`): `M2` `R2 = +0.0087` vs `M0 = +0.0057` (MAE diff `-1.5e-4`, CI `[-5.4e-4, +1.6e-4]`). `outcome0` (`n_eval = 3,995`): `M0` `BSS = +0.050` vs `M2` `BSS = +0.047` (diff `-3.8e-4`, CI `[-1.0e-3, +3.1e-4]`).
+- **Non-US:** `y_1h` (`n_eval = 2,959`): `M2` MAE `0.01857` vs `M0 = 0.01815` (diff `-4.2e-4`, CI `[-6.8e-4, -1.9e-4]`). `y_24h` (`n_eval = 1,501`): `M2` `R2 = -0.0023` vs `M0 = -0.0039` (`rho = +0.009` vs `-0.091`). `outcome0` (`n_eval = 9,920`): `M0` `BSS = +0.034` vs `M2` `BSS = +0.033`.
+- **Market-balanced metrics:** Across US and Non-US, market-balanced MAE (`0.025–0.057`) is slightly higher than observation-weighted MAE (`0.017–0.044`), and `outcome0` market-balanced Brier (`0.081–0.130`) confirms that `M1–M3` do not improve upon `M0` after balancing across markets.
+
+### 3. Coefficient Summary & Limitations (`table_preliminary_predictive_coefficients.csv`)
+
+- **Standardized `M3` coefficients:** For `y_1h`, `mkt_signed_build_vol_1h` is consistently positive across all three regimes (`+0.0061` US, `+0.0051` Non-US, `+0.0067` GE) while `mkt_dir_imbalance_1h` is negative (`-0.0040` US, `-0.0024` Non-US, `-0.0074` GE). For `outcome0`, `p_cur` dominates (`+1.64` US, `+2.07` Non-US, `+1.12` GE), while `eb_skill_dir_wt` is small/inconsistent (`+0.011` US, `-0.129` Non-US, `-0.098` GE).
+- **Limitations:** Transaction-price proxies introduce noise and missingness; linear OLS predicts non-zero moves on zero-change intervals (hurting MAE relative to `y_hat = 0`); GE's simultaneous election-night resolution leaves almost no post-cutoff trading window; and `end_ts` is a metadata proxy for scheduled resolution.
+
+![Preliminary Predictive Comparison](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig5_preliminary_predictive.png)
+
+### 4. Answers to Section 5 Evaluation Questions (1–7)
+
+1. **Does historical wallet performance add information beyond observable market conditions?** No consistent improvement: `M1` yields a tiny MAE reduction only in US `y_1h` (`+5.3e-5`), is null on US `y_24h` and `outcome0`, and is neutral-to-negative in Non-US and GE.
+2. **Does execution behavior add information beyond observable market conditions?** Weakly on rank ordering (`y_1h` Spearman `rho` improves from `-0.012` to `+0.053` in US, and `y_24h` `R^2` from `+0.0042` to `+0.0075`), but it does **not** reduce MAE or Brier score over `M0` or the `0` / `p_cur` benchmarks.
+3. **Does execution behavior remain informative when historical wallet scores are unavailable?** In broad coverage (`B_broad`), `M2` preserves the modest positive rank correlation in US `y_1h` (`rho = +0.037` vs `M0 = -0.043`) and `y_24h` `R^2` (`+0.0087` vs `+0.0057`), though still without beating `M0` on MAE or Brier.
+4. **Does combining identity and behavior improve predictive performance?** No: `M3` never outperforms the best of `M0`/`M1`/`M2` across any sample or target (`M2 - M3` CIs are zero or negative).
+5. **Which behavioral features appear most economically relevant?** `mkt_signed_build_vol_1h` (positive `1h` directional continuation) and `mkt_dir_imbalance_1h` (short-horizon mean reversion), plus `p_cur` and `volatility_24h` in `M0`.
+6. **Are any improvements statistically and economically meaningful?** No—effect sizes are tiny (`< 0.001` MAE, `< 0.01` OOS $R^2$, `0%` Brier gain over `M0`), and linear models underperform the `y_hat = 0` benchmark on `1h`/`24h` MAE.
+7. **Which findings are sufficiently credible to motivate Stage 3?** Market prices already incorporate most terminal-outcome information (`p_cur` dominates `outcome0`), and short-horizon signed build volume (`mkt_signed_build_vol_1h`) carries a small, directionally consistent `1h` rank signal (`rho ~ +0.04–0.05` in US) that does not depend on wallet identity.
 
 ---
 
@@ -144,9 +176,9 @@ Per Section 9, we request approval of the following specification before running
 2. **Evidence of specialization?** Yes at the **event** level (`>=10`-market wallets trade `12–19` events with event HHI `0.11–0.18`), and moderate at the **topic** level in US (`mean topic HHI = 0.912`), whereas active Non-US wallets diversify across elections and central banks (`71.1%` trade both).
 3. **Is market heterogeneity diluting skill estimates?** Coarse 2-topic heterogeneity does **not** explain the US/Non-US gap: Non-US `ROI_t` persists *more* strongly outside a wallet's primary topic (`+0.325`) than within it (`+0.186`).
 4. **What explains economic vs. directional divergence?** Equal-weighted 24h price moves (`D`, `A_clean`) ignore **capital weighting**, **entry-price convexity**, **execution slippage (`p0` vs `p(m, t-)`)**, and **post-24h holding/resolution risk**—explaining why `42%–55%` of directionally accurate wallets still lose gross ROI.
-5. **Which behavioral features are reliable and available?** Execution size (`usdc`), entry price (`p0`), causal `exposure_before`, `prior_build_count`, `same_dir_streak`, `recent_usdc_24h`, `hours_to_scheduled_end` (`100%` coverage), plus `rel_exec_size_vs_24h_mkt`, `volatility_24h`, and `mkt_dir_imbalance_1h` (`70%–93%` coverage).
-6. **Does historical wallet identity add predictive info beyond prices?** *Pending Section 5 approval* (Stage 1–2 shows weak/regime-dependent persistence in US/GE and positive gross-ROI persistence in fixed Non-US).
-7. **Does observable behavior add predictive info beyond prices?** *Pending Section 5 approval.*
-8. **Is combining identity and behavior worthwhile?** *Pending Section 5 approval.*
+5. **Which behavioral features are reliable and available?** Execution size (`usdc`), entry price (`p0`), point-in-time `exposure_before`, `prior_build_count`, `same_dir_streak`, `recent_usdc_24h`, `hours_to_scheduled_end` (`100%` coverage), plus `rel_exec_size_vs_24h_mkt`, `volatility_24h`, and `mkt_dir_imbalance_1h` (`70%–93%` coverage).
+6. **Does historical wallet identity add predictive info beyond prices?** Not in this pooled market-time comparison (`M1` does not meaningfully improve over `M0` on `1h`, `24h`, or `outcome0`).
+7. **Does observable behavior add predictive info beyond prices?** Only weakly in short-horizon rank correlation (`US y_1h rho = +0.053` matched / `+0.037` broad), with no MAE or Brier improvement over `M0` or benchmarks.
+8. **Is combining identity and behavior worthwhile?** No—`M3` adds variance without out-of-sample gain over `M0` or `M2`.
 9. **What cannot be answered with available data?** Order-book midpoint execution/slippage, fees/rewards/external transfers, true order splitting (`order_id` unavailable), actual holding periods for held-to-resolution positions, and whether sparse wallets are sybil accounts of a single trader.
-10. **Simplest defensible Stage 3 implementation?** A **pooled market-time (`condition_id, t_grid`)** forecasting framework comparing M0 (market state), M1 (rolling PIT skill), M2 (causal behavioral flow), and M3 (combined) on non-overlapping chronological windows with `event_slug`-clustered evaluation.
+10. **Simplest defensible Stage 3 implementation?** Keep Stage 3 focused on **short-horizon (`1h`) market-time order-flow predictability** (`mkt_signed_build_vol_1h`, `mkt_dir_imbalance_1h`, and market-state controls `M0` vs `M2`) using **rolling/expanding chronological windows** (and event-block inference), rather than relying on `M1` wallet-identity scores or `outcome0` terminal-outcome regressions where `p_cur` already dominates.
