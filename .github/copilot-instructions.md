@@ -1,5 +1,21 @@
 # GitHub Copilot Instructions — ECE473 Prediction Market Research
 
+## Context and execution instructions
+
+Treat this prompt and the current repository as the authoritative sources of context.
+
+- Do not retrieve or rely on previous conversations unless explicitly requested.
+- Read only repository documentation and source files relevant to the current task.
+- Use completed phase reports as summaries rather than reconstructing the history of previous phases.
+- Prioritize the current prompt if it conflicts with earlier implementation plans. Flag any conflict with preregistration or established methodological constraints before proceeding.
+- Avoid repeatedly reading unchanged files or rerunning completed diagnostics without justification.
+- Do not repeat completed phases unless a specific regression or defect is identified.
+- Keep intermediate tool outputs concise. Save extensive diagnostics to files rather than printing them into the conversation.
+- Document new methodological decisions, implementation changes, test results, and unresolved limitations in the current phase report.
+
+The repository should contain sufficient context for another agent to continue the project without access to previous conversations.
+
+
 ## 1. Project Context
 
 This repository investigates trading skill, information aggregation, strategic trading behavior, and market microstructure using publicly available Polymarket wallet-level transaction data.
