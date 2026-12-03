@@ -214,7 +214,7 @@ def build_sample(
         fills = fills.sort_values(["condition_id", "timestamp", "tx_hash", "role"]).reset_index(drop=True)
         fills = fills[FILL_COLUMNS]
     if accounting_schema == SCHEMA_VERSION:
-        sample = {"US": "us", "Non-US": "nonus", "GE": "ge"}.get(label)
+        sample = {"US": "us", "Non-US": "nonus", "GE": "ge", "Pre": "pre"}.get(label)
         if sample is None:
             raise ValueError(f"unsupported Phase 1B sample label: {label}")
         processed_root = processed_dir if label == "US" else processed_dir.parent
@@ -296,6 +296,7 @@ def load_market_lists(interim: Path) -> dict[str, pd.DataFrame]:
         ("US", "markets.csv"),
         ("Non-US", "markets_nonus.csv"),
         ("GE", "markets_ge.csv"),
+        ("Pre", "markets_pre.csv"),
     ]:
         markets = pd.read_csv(interim / filename, dtype={"token_0": str, "token_1": str})
         required = {"condition_id", "token_0", "token_1", "winning_index", "start_ts", "resolution_ts"}
@@ -374,6 +375,8 @@ def main() -> None:
                 processed = processed / "nonus"
             elif label == "GE":
                 processed = processed / "ge"
+            elif label == "Pre":
+                processed = processed / "pre"
             build_sample(
                 table, raw_dir, processed, label, accounting_schema=SCHEMA_VERSION
             )
@@ -396,6 +399,8 @@ def main() -> None:
             processed = processed / "nonus"
         elif label == "GE":
             processed = processed / "ge"
+        elif label == "Pre":
+            processed = processed / "pre"
         build_sample(table, raw_dir, processed, label)
 
 

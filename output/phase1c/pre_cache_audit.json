@@ -1,0 +1,12 @@
+{
+  "all_rows": 75473,
+  "bad_json_lines": 0,
+  "empty_all": 0,
+  "empty_taker": 0,
+  "markets": 22,
+  "missing_done": 0,
+  "missing_files": 0,
+  "page_metadata_files": 0,
+  "pagination_complete": false,
+  "taker_rows": 31183
+}
