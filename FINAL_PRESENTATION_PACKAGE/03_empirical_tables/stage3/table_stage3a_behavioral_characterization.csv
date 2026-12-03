@@ -1,0 +1,222 @@
+sample,split,score_type,behavior_category,behavior_var,n_obs,n_wallets,n_markets,n_events,beta_std,se_twoway,t_twoway
+US,full_sample,D_24h_primary,Entry timing,market_life_sched,154583,1459,134,74,-0.002245345935593121,0.0006674478062165842,-3.3640771827850084
+US,full_sample,D_24h_primary,Entry timing,log_hours_to_sched_end,154583,1459,134,74,0.00034467668158937975,0.0007483324826040794,0.46059297117500375
+US,full_sample,D_24h_primary,Exposure accumulation,abs_exposure_before,154583,1459,134,74,0.0037508204776753457,0.0006640118035036424,5.6487256068103475
+US,full_sample,D_24h_primary,Exposure accumulation,prior_build_count,154583,1459,134,74,-0.00135982188709614,0.0004593045506276441,-2.960610525713125
+US,full_sample,D_24h_primary,Exposure accumulation,log_build_speed,139827,1110,134,74,0.09902923419663247,0.03448978009917654,2.871263136844321
+US,full_sample,D_24h_primary,Exposure accumulation,prior_red_or_rev,154583,1459,134,74,0.0004140708227304692,0.00045310484770715227,0.9138521135357367
+US,full_sample,D_24h_primary,Execution concentration,exec_frag_1h,154583,1459,134,74,-0.00042110426161373675,0.00050805497990965,-0.8288556913439247
+US,full_sample,D_24h_primary,Execution concentration,log_time_since_prev_exec,140515,1116,134,74,-0.0627572265700807,0.020499271011626494,-3.0614369913196877
+US,full_sample,D_24h_primary,Relative size,log_rel_exec_size,154583,1459,134,74,0.0009857721533373012,0.0005073078195729507,1.9431440149436678
+US,full_sample,D_24h_primary,Relative size,log_usdc,154583,1459,134,74,0.0003512882954247829,0.001093227665732681,0.3213313259771463
+US,full_sample,D_24h_primary,Directional persistence,same_dir_streak,154583,1459,134,74,-0.00028185272387243945,0.0004706348798713734,-0.5988776776372186
+US,full_sample,ROI_t_econ,Entry timing,market_life_sched,145733,1934,123,70,0.015282590635215683,0.009592231673211372,1.5932257639164424
+US,full_sample,ROI_t_econ,Entry timing,log_hours_to_sched_end,145733,1934,123,70,-0.034467627708409686,0.011529126623203684,-2.989613076071144
+US,full_sample,ROI_t_econ,Exposure accumulation,abs_exposure_before,145733,1934,123,70,0.024707073266868582,0.016208684957659234,1.5243107834725067
+US,full_sample,ROI_t_econ,Exposure accumulation,prior_build_count,145733,1934,123,70,0.03152513064539209,0.020654106698247587,1.5263371641276002
+US,full_sample,ROI_t_econ,Exposure accumulation,log_build_speed,129625,1274,122,70,0.053394456960935914,0.02661687429025587,2.006037838202625
+US,full_sample,ROI_t_econ,Exposure accumulation,prior_red_or_rev,145733,1934,123,70,-0.004680711573557496,0.012491077129057001,-0.37472441529234723
+US,full_sample,ROI_t_econ,Execution concentration,exec_frag_1h,145733,1934,123,70,0.023117032737698513,0.0166203333731555,1.3908886313337265
+US,full_sample,ROI_t_econ,Execution concentration,log_time_since_prev_exec,130457,1297,122,70,-0.041761218872836105,0.01840046733468531,-2.2695738164277617
+US,full_sample,ROI_t_econ,Relative size,log_rel_exec_size,145733,1934,123,70,0.003083615757645156,0.004741722259517889,0.6503155581193151
+US,full_sample,ROI_t_econ,Relative size,log_usdc,145733,1934,123,70,0.017763159064047483,0.009197082987156725,1.9313905385928194
+US,full_sample,ROI_t_econ,Directional persistence,same_dir_streak,145733,1934,123,70,0.022899125607479066,0.016887632957244318,1.3559701152585737
+US,full_sample,A_clean_24h_expl,Entry timing,market_life_sched,119976,686,134,74,0.022805458939742944,0.02935281529428312,0.7769428148919205
+US,full_sample,A_clean_24h_expl,Entry timing,log_hours_to_sched_end,119976,686,134,74,0.012539795925336257,0.016964770520043398,0.739166846408022
+US,full_sample,A_clean_24h_expl,Exposure accumulation,abs_exposure_before,119976,686,134,74,0.13771991039101453,0.04763693429355087,2.8910321882249916
+US,full_sample,A_clean_24h_expl,Exposure accumulation,prior_build_count,119976,686,134,74,0.05896502736174816,0.039423657227301116,1.4956762388070515
+US,full_sample,A_clean_24h_expl,Exposure accumulation,log_build_speed,111553,573,134,74,0.03755766233168474,0.04122418135093867,0.9110590216930907
+US,full_sample,A_clean_24h_expl,Exposure accumulation,prior_red_or_rev,119976,686,134,74,-0.06617320358964449,0.04648012712166664,-1.4236880939767902
+US,full_sample,A_clean_24h_expl,Execution concentration,exec_frag_1h,119976,686,134,74,0.007104943797376354,0.04128074198109594,0.17211279294907014
+US,full_sample,A_clean_24h_expl,Execution concentration,log_time_since_prev_exec,111952,576,134,74,-0.013938736949668804,0.019457251309796218,-0.7163774948340732
+US,full_sample,A_clean_24h_expl,Relative size,log_rel_exec_size,119976,686,134,74,0.009160508451217304,0.013653418019114167,0.6709315160784652
+US,full_sample,A_clean_24h_expl,Relative size,log_usdc,119976,686,134,74,0.029037105348729383,0.033734727783047064,0.8607481742692938
+US,full_sample,A_clean_24h_expl,Directional persistence,same_dir_streak,119976,686,134,74,0.08299109549317765,0.041121297633506235,2.018202252099051
+US,train_split_only,D_24h_primary,Entry timing,market_life_sched,53792,760,67,34,-0.004134116790309135,0.04252174661386314,-0.09722358838762543
+US,train_split_only,D_24h_primary,Entry timing,log_hours_to_sched_end,53792,760,67,34,0.026849371378171866,0.024866688097846087,1.079732502877917
+US,train_split_only,D_24h_primary,Exposure accumulation,abs_exposure_before,53792,760,67,34,0.19305042739968326,0.04656696556805217,4.145651859526098
+US,train_split_only,D_24h_primary,Exposure accumulation,prior_build_count,53792,760,67,34,0.08215777921120362,0.06708563573507759,1.224670204149905
+US,train_split_only,D_24h_primary,Exposure accumulation,log_build_speed,49433,566,67,34,0.08381595289716808,0.04162500759568726,2.0135960985590833
+US,train_split_only,D_24h_primary,Exposure accumulation,prior_red_or_rev,53792,760,67,34,-0.054189368004967084,0.056067929721054954,-0.9664948977885583
+US,train_split_only,D_24h_primary,Execution concentration,exec_frag_1h,53792,760,67,34,-0.0005020251018323208,0.03482878265792199,-0.014414086956844372
+US,train_split_only,D_24h_primary,Execution concentration,log_time_since_prev_exec,49689,567,67,34,-0.035180964518701514,0.02923489924553877,-1.2033892856350483
+US,train_split_only,D_24h_primary,Relative size,log_rel_exec_size,53792,760,67,34,0.0346894713743725,0.013951038711394737,2.4865153120132417
+US,train_split_only,D_24h_primary,Relative size,log_usdc,53792,760,67,34,0.06953511588412135,0.03199186112082328,2.1735251857186086
+US,train_split_only,D_24h_primary,Directional persistence,same_dir_streak,53792,760,67,34,0.13779998444205727,0.07806230341855193,1.7652564478299568
+US,train_split_only,ROI_t_econ,Entry timing,market_life_sched,41803,844,57,30,-0.009118009779696403,0.017441817948826783,-0.5227671683334891
+US,train_split_only,ROI_t_econ,Entry timing,log_hours_to_sched_end,41803,844,57,30,-0.040351433219071906,0.020730801055462395,-1.9464483360347349
+US,train_split_only,ROI_t_econ,Exposure accumulation,abs_exposure_before,41803,844,57,30,0.0057164863238135,0.024399129748280825,0.23429058260638524
+US,train_split_only,ROI_t_econ,Exposure accumulation,prior_build_count,41803,844,57,30,0.04341004559545344,0.026237563990915265,1.6544998464981022
+US,train_split_only,ROI_t_econ,Exposure accumulation,log_build_speed,37498,555,57,30,-0.01240782107190704,0.053542134911068254,-0.2317393785756961
+US,train_split_only,ROI_t_econ,Exposure accumulation,prior_red_or_rev,41803,844,57,30,0.016029990981307907,0.026681350149506983,0.6007938463190593
+US,train_split_only,ROI_t_econ,Execution concentration,exec_frag_1h,41803,844,57,30,0.03847444578211919,0.028690513981677716,1.3410162608689993
+US,train_split_only,ROI_t_econ,Execution concentration,log_time_since_prev_exec,37769,560,57,30,-0.043061139254471956,0.03931333255906863,-1.0953316966902313
+US,train_split_only,ROI_t_econ,Relative size,log_rel_exec_size,41803,844,57,30,0.008088571397036778,0.008379346957548522,0.9652985415230002
+US,train_split_only,ROI_t_econ,Relative size,log_usdc,41803,844,57,30,-0.007564179770983742,0.023188313532668953,-0.32620655056810904
+US,train_split_only,ROI_t_econ,Directional persistence,same_dir_streak,41803,844,57,30,0.034147744924036,0.028527808832852535,1.1969985190279167
+US,train_split_only,A_clean_24h_expl,Entry timing,market_life_sched,35846,283,67,34,-0.028144803971986574,0.03666165280059815,-0.7676905382598402
+US,train_split_only,A_clean_24h_expl,Entry timing,log_hours_to_sched_end,35846,283,67,34,0.0710310906053333,0.030433079429516317,2.3340093062170353
+US,train_split_only,A_clean_24h_expl,Exposure accumulation,abs_exposure_before,35846,283,67,34,0.15314088746450613,0.05549935353480168,2.759327410335994
+US,train_split_only,A_clean_24h_expl,Exposure accumulation,prior_build_count,35846,283,67,34,0.10109814030150652,0.041817786435150155,2.4175870824316985
+US,train_split_only,A_clean_24h_expl,Exposure accumulation,log_build_speed,33956,260,67,34,0.0009962783113692986,0.04753131580736013,0.02096046142309881
+US,train_split_only,A_clean_24h_expl,Exposure accumulation,prior_red_or_rev,35846,283,67,34,-0.10197668121937131,0.061728819288743256,-1.652010882345964
+US,train_split_only,A_clean_24h_expl,Execution concentration,exec_frag_1h,35846,283,67,34,0.01665716955094933,0.026092296681976584,0.6383941495826764
+US,train_split_only,A_clean_24h_expl,Execution concentration,log_time_since_prev_exec,34079,261,67,34,-0.013368798480367816,0.02170468689901819,-0.615940628057277
+US,train_split_only,A_clean_24h_expl,Relative size,log_rel_exec_size,35846,283,67,34,0.013717034987324614,0.02195691999638029,0.6247249154064385
+US,train_split_only,A_clean_24h_expl,Relative size,log_usdc,35846,283,67,34,0.05066687107540772,0.04594066723166485,1.1028762560175727
+US,train_split_only,A_clean_24h_expl,Directional persistence,same_dir_streak,35846,283,67,34,0.12004757734375902,0.050926779191167344,2.35725838645967
+Non-US,full_sample,D_24h_primary,Entry timing,market_life_sched,279208,1568,197,99,0.029743131107587924,0.023308421529405824,1.2760680113007263
+Non-US,full_sample,D_24h_primary,Entry timing,log_hours_to_sched_end,279208,1568,197,99,-0.008428363116938176,0.015247679070906722,-0.5527636749005219
+Non-US,full_sample,D_24h_primary,Exposure accumulation,abs_exposure_before,279208,1568,197,99,0.0945808594902493,0.05094543210069071,1.8565130491643624
+Non-US,full_sample,D_24h_primary,Exposure accumulation,prior_build_count,279208,1568,197,99,0.07719742608113835,0.08325035745404331,0.9272924278283565
+Non-US,full_sample,D_24h_primary,Exposure accumulation,log_build_speed,264037,1318,197,99,0.06798478758827683,0.05107485212341772,1.3310814375731876
+Non-US,full_sample,D_24h_primary,Exposure accumulation,prior_red_or_rev,279208,1568,197,99,-0.15428781435039685,0.05488257700862499,-2.811234871973121
+Non-US,full_sample,D_24h_primary,Execution concentration,exec_frag_1h,279208,1568,197,99,0.06587113437797144,0.04834454665042072,1.3625349484459008
+Non-US,full_sample,D_24h_primary,Execution concentration,log_time_since_prev_exec,264914,1325,197,99,-0.029303744329380873,0.026936455596959976,-1.087884195598773
+Non-US,full_sample,D_24h_primary,Relative size,log_rel_exec_size,279208,1568,197,99,0.007924765706770611,0.011634019990945824,0.6811717457025224
+Non-US,full_sample,D_24h_primary,Relative size,log_usdc,279208,1568,197,99,0.07235344083859109,0.05865006965867106,1.2336462899306049
+Non-US,full_sample,D_24h_primary,Directional persistence,same_dir_streak,279208,1568,197,99,0.14994789848097972,0.10077202244293461,1.4879913575803496
+Non-US,full_sample,ROI_t_econ,Entry timing,market_life_sched,242446,2049,193,97,0.0037952074907708403,0.000951077482061129,3.990429341830332
+Non-US,full_sample,ROI_t_econ,Entry timing,log_hours_to_sched_end,242446,2049,193,97,-0.003923575350475158,0.0008094141303604997,-4.847426309110347
+Non-US,full_sample,ROI_t_econ,Exposure accumulation,abs_exposure_before,242446,2049,193,97,-0.0024919728375337818,0.0011138319926483132,-2.237296875993586
+Non-US,full_sample,ROI_t_econ,Exposure accumulation,prior_build_count,242446,2049,193,97,0.002624918626231209,0.0014842705808918672,1.768490637774381
+Non-US,full_sample,ROI_t_econ,Exposure accumulation,log_build_speed,226798,1409,193,97,0.038869518088848885,0.026439153899976815,1.470149848058601
+Non-US,full_sample,ROI_t_econ,Exposure accumulation,prior_red_or_rev,242446,2049,193,97,-0.004904184616664916,0.0014647521085787358,-3.3481328259861645
+Non-US,full_sample,ROI_t_econ,Execution concentration,exec_frag_1h,242446,2049,193,97,0.0002755579095442843,0.0008885285102393022,0.3101283823408997
+Non-US,full_sample,ROI_t_econ,Execution concentration,log_time_since_prev_exec,227686,1422,193,97,-0.027761047867939457,0.022624391648862936,-1.2270406337902429
+Non-US,full_sample,ROI_t_econ,Relative size,log_rel_exec_size,242446,2049,193,97,0.0008612680155091434,0.0006734506501273038,1.2788880897900035
+Non-US,full_sample,ROI_t_econ,Relative size,log_usdc,242446,2049,193,97,-0.0023907582266291414,0.0011643496062035048,-2.053299295925802
+Non-US,full_sample,ROI_t_econ,Directional persistence,same_dir_streak,242446,2049,193,97,0.00274223284384552,0.001608935632103406,1.7043769739007666
+Non-US,full_sample,A_clean_24h_expl,Entry timing,market_life_sched,216421,675,196,98,-0.04281726536777273,0.03213168774227536,-1.3325557534109376
+Non-US,full_sample,A_clean_24h_expl,Entry timing,log_hours_to_sched_end,216421,675,196,98,-0.019630610736653134,0.01635232867918924,-1.2004779944055304
+Non-US,full_sample,A_clean_24h_expl,Exposure accumulation,abs_exposure_before,216421,675,196,98,0.2068214024370597,0.04781885673328363,4.325101363059243
+Non-US,full_sample,A_clean_24h_expl,Exposure accumulation,prior_build_count,216421,675,196,98,0.031549162718957385,0.025555281362619635,1.23454570001742
+Non-US,full_sample,A_clean_24h_expl,Exposure accumulation,log_build_speed,207197,627,196,98,0.07716149893872348,0.028415636534657746,2.7154591045184504
+Non-US,full_sample,A_clean_24h_expl,Exposure accumulation,prior_red_or_rev,216421,675,196,98,-0.2315930512733657,0.04951340810602267,-4.67738053453031
+Non-US,full_sample,A_clean_24h_expl,Execution concentration,exec_frag_1h,216421,675,196,98,0.05350076464508838,0.03415160059099002,1.5665668290581707
+Non-US,full_sample,A_clean_24h_expl,Execution concentration,log_time_since_prev_exec,207758,630,196,98,-0.03298215011718661,0.02187467493708677,-1.5077778395357089
+Non-US,full_sample,A_clean_24h_expl,Relative size,log_rel_exec_size,216421,675,196,98,0.019411799217605802,0.011577016239477636,1.6767532165508716
+Non-US,full_sample,A_clean_24h_expl,Relative size,log_usdc,216421,675,196,98,0.13835688952689612,0.05174611978819473,2.673763561272098
+Non-US,full_sample,A_clean_24h_expl,Directional persistence,same_dir_streak,216421,675,196,98,0.0576510681065265,0.028622845490816482,2.0141627122650543
+Non-US,train_split_only,D_24h_primary,Entry timing,market_life_sched,125467,675,79,39,0.05627691059535614,0.033228250258408996,1.6936465254024102
+Non-US,train_split_only,D_24h_primary,Entry timing,log_hours_to_sched_end,125467,675,79,39,-0.005199180596772555,0.025932877766183755,-0.20048606420195453
+Non-US,train_split_only,D_24h_primary,Exposure accumulation,abs_exposure_before,125467,675,79,39,0.09256231275447624,0.07391456263670129,1.2522879044746678
+Non-US,train_split_only,D_24h_primary,Exposure accumulation,prior_build_count,125467,675,79,39,0.10044444348435848,0.09122610696550441,1.101049324864206
+Non-US,train_split_only,D_24h_primary,Exposure accumulation,log_build_speed,121425,566,79,39,0.07279026406940427,0.061697754237592745,1.1797879026373508
+Non-US,train_split_only,D_24h_primary,Exposure accumulation,prior_red_or_rev,125467,675,79,39,-0.1866318073096246,0.08627395039563837,-2.163246338596544
+Non-US,train_split_only,D_24h_primary,Execution concentration,exec_frag_1h,125467,675,79,39,0.060956997386382945,0.05951032814557055,1.0243095490462368
+Non-US,train_split_only,D_24h_primary,Execution concentration,log_time_since_prev_exec,121667,569,79,39,0.018898118455445062,0.03804586603892558,0.4967193659387322
+Non-US,train_split_only,D_24h_primary,Relative size,log_rel_exec_size,125467,675,79,39,0.019340684665438135,0.011131356350290526,1.7374957783049816
+Non-US,train_split_only,D_24h_primary,Relative size,log_usdc,125467,675,79,39,0.16848100489951248,0.07828039139919758,2.152275964491914
+Non-US,train_split_only,D_24h_primary,Directional persistence,same_dir_streak,125467,675,79,39,0.1971504715081553,0.1171346214388877,1.6831101606540302
+Non-US,train_split_only,ROI_t_econ,Entry timing,market_life_sched,100356,666,75,37,0.033691733408313516,0.019883870962745243,1.6944252691761539
+Non-US,train_split_only,ROI_t_econ,Entry timing,log_hours_to_sched_end,100356,666,75,37,-0.014431866566944,0.006186685058678482,-2.332730117997431
+Non-US,train_split_only,ROI_t_econ,Exposure accumulation,abs_exposure_before,100356,666,75,37,-0.01594707916019362,0.036335113492607554,-0.43888893214653324
+Non-US,train_split_only,ROI_t_econ,Exposure accumulation,prior_build_count,100356,666,75,37,-0.0038963312038220125,0.014478246168722697,-0.2691162422862544
+Non-US,train_split_only,ROI_t_econ,Exposure accumulation,log_build_speed,97026,479,75,37,0.005442799124031206,0.02495238822842416,0.21812738220508762
+Non-US,train_split_only,ROI_t_econ,Exposure accumulation,prior_red_or_rev,100356,666,75,37,0.003903305766436015,0.03219353727589364,0.12124501054311887
+Non-US,train_split_only,ROI_t_econ,Execution concentration,exec_frag_1h,100356,666,75,37,-0.000423952160841699,0.015510643663926758,-0.0273329830810109
+Non-US,train_split_only,ROI_t_econ,Execution concentration,log_time_since_prev_exec,97227,483,75,37,-0.017256744874578855,0.01493597202610019,-1.1553814404863092
+Non-US,train_split_only,ROI_t_econ,Relative size,log_rel_exec_size,100356,666,75,37,0.0010671170990361309,0.006972885548806731,0.15303809184402095
+Non-US,train_split_only,ROI_t_econ,Relative size,log_usdc,100356,666,75,37,0.03980728899075825,0.02980445326632969,1.3356154744743745
+Non-US,train_split_only,ROI_t_econ,Directional persistence,same_dir_streak,100356,666,75,37,0.007984552136456548,0.022805426387583448,0.3501163276124399
+Non-US,train_split_only,A_clean_24h_expl,Entry timing,market_life_sched,91232,339,78,38,-0.014597089911688694,0.05025901215382014,-0.2904372626149832
+Non-US,train_split_only,A_clean_24h_expl,Entry timing,log_hours_to_sched_end,91232,339,78,38,-0.053972874730955675,0.02201013931478416,-2.452182331017879
+Non-US,train_split_only,A_clean_24h_expl,Exposure accumulation,abs_exposure_before,91232,339,78,38,0.21344505334301553,0.06555105648490354,3.2561649619205157
+Non-US,train_split_only,A_clean_24h_expl,Exposure accumulation,prior_build_count,91232,339,78,38,-0.030173204862794917,0.048084384661182734,-0.6275052717301997
+Non-US,train_split_only,A_clean_24h_expl,Exposure accumulation,log_build_speed,88977,309,78,38,0.03012406749691648,0.03462625064458874,0.8699777462514312
+Non-US,train_split_only,A_clean_24h_expl,Exposure accumulation,prior_red_or_rev,91232,339,78,38,-0.31310805417533655,0.06074410852463113,-5.154541926454882
+Non-US,train_split_only,A_clean_24h_expl,Execution concentration,exec_frag_1h,91232,339,78,38,0.02988162947646827,0.050972211972687635,0.5862337206884352
+Non-US,train_split_only,A_clean_24h_expl,Execution concentration,log_time_since_prev_exec,89106,310,78,38,0.016638865819137448,0.021726634525378985,0.7658280346963774
+Non-US,train_split_only,A_clean_24h_expl,Relative size,log_rel_exec_size,91232,339,78,38,0.03462571078729149,0.01245399892141843,2.780288564803236
+Non-US,train_split_only,A_clean_24h_expl,Relative size,log_usdc,91232,339,78,38,0.2569530811406444,0.06165175176169024,4.167814762731728
+Non-US,train_split_only,A_clean_24h_expl,Directional persistence,same_dir_streak,91232,339,78,38,0.016216866790673422,0.05805037754646671,0.2793585068020023
+GE,full_sample,D_24h_primary,Entry timing,market_life_sched,75760,441,120,85,-0.00044708877741230803,0.00041610648304458514,-1.0744576103237573
+GE,full_sample,D_24h_primary,Entry timing,log_hours_to_sched_end,75760,441,120,85,-0.000750531431549733,0.00025697101927651245,-2.920685117188749
+GE,full_sample,D_24h_primary,Exposure accumulation,abs_exposure_before,75760,441,120,85,0.00041290336692757345,0.0004268949110683091,0.9672248514143172
+GE,full_sample,D_24h_primary,Exposure accumulation,prior_build_count,75760,441,120,85,-0.0008613223630779756,0.00033588379882871215,-2.564346259276462
+GE,full_sample,D_24h_primary,Exposure accumulation,log_build_speed,69242,404,120,85,0.004493371437379084,0.0003818502959028392,11.767364031380534
+GE,full_sample,D_24h_primary,Exposure accumulation,prior_red_or_rev,75760,441,120,85,-0.006664236842696328,0.0003405508311836112,-19.568993032653154
+GE,full_sample,D_24h_primary,Execution concentration,exec_frag_1h,75760,441,120,85,-0.00040318679803958893,0.0002535613681951971,-1.5900955295729706
+GE,full_sample,D_24h_primary,Execution concentration,log_time_since_prev_exec,69931,412,120,85,0.0065707138763439294,0.00026997951504944764,24.33782383504349
+GE,full_sample,D_24h_primary,Relative size,log_rel_exec_size,75760,441,120,85,0.0001809493084294421,0.00015270331430317492,1.1849730259959388
+GE,full_sample,D_24h_primary,Relative size,log_usdc,75760,441,120,85,0.0005604613121871235,0.00028680057994817876,1.9541847240629424
+GE,full_sample,D_24h_primary,Directional persistence,same_dir_streak,75760,441,120,85,0.001492205794962598,0.00028789408709658913,5.183176250722925
+GE,full_sample,ROI_t_econ,Entry timing,market_life_sched,5333,164,86,58,-0.16315753373936231,0.0594383734760584,-2.7449865162458003
+GE,full_sample,ROI_t_econ,Entry timing,log_hours_to_sched_end,5333,164,86,58,0.03364711158623028,0.05699068492800244,0.5903966872610392
+GE,full_sample,ROI_t_econ,Exposure accumulation,abs_exposure_before,5333,164,86,58,0.16402358664854416,0.17724083072291857,0.9254277695468659
+GE,full_sample,ROI_t_econ,Exposure accumulation,prior_build_count,5333,164,86,58,0.31562805300957714,0.17062184784837378,1.8498689176667795
+GE,full_sample,ROI_t_econ,Exposure accumulation,log_build_speed,4937,143,83,56,0.32802806607887547,0.11215300577035661,2.9248263461662587
+GE,full_sample,ROI_t_econ,Exposure accumulation,prior_red_or_rev,5333,164,86,58,-0.07136557889620485,0.08639825616366041,-0.8260071680268659
+GE,full_sample,ROI_t_econ,Execution concentration,exec_frag_1h,5333,164,86,58,0.3184974415331023,0.22911196465989192,1.3901388432764727
+GE,full_sample,ROI_t_econ,Execution concentration,log_time_since_prev_exec,4971,143,84,57,-0.18906591121896807,0.10140139160942106,-1.8645297487357384
+GE,full_sample,ROI_t_econ,Relative size,log_rel_exec_size,5333,164,86,58,0.09105718060358495,0.050499167404182775,1.8031422156881503
+GE,full_sample,ROI_t_econ,Relative size,log_usdc,5333,164,86,58,0.1885628042111437,0.06789815954802854,2.77714161129451
+GE,full_sample,ROI_t_econ,Directional persistence,same_dir_streak,5333,164,86,58,0.35328141455170414,0.32058648598410444,1.1019847373392426
+GE,full_sample,A_clean_24h_expl,Entry timing,market_life_sched,37870,123,120,85,0.004939552679946809,0.0037493663477859446,1.3174366604276178
+GE,full_sample,A_clean_24h_expl,Entry timing,log_hours_to_sched_end,37870,123,120,85,0.0008328583270235959,0.003193412858853851,0.26080508967528787
+GE,full_sample,A_clean_24h_expl,Exposure accumulation,abs_exposure_before,37870,123,120,85,-0.026601331381437197,0.0067822494508979324,-3.922198906723392
+GE,full_sample,A_clean_24h_expl,Exposure accumulation,prior_build_count,37870,123,120,85,0.02508598713260574,0.006981820449186694,3.5930438651609817
+GE,full_sample,A_clean_24h_expl,Exposure accumulation,log_build_speed,36291,121,119,84,0.0056365830266892685,0.00791082284540673,0.7125153902241717
+GE,full_sample,A_clean_24h_expl,Exposure accumulation,prior_red_or_rev,37870,123,120,85,0.014243212942664816,0.005002759340920536,2.8470713804202274
+GE,full_sample,A_clean_24h_expl,Execution concentration,exec_frag_1h,37870,123,120,85,0.015126920816875835,0.005389465984355076,2.806756895912755
+GE,full_sample,A_clean_24h_expl,Execution concentration,log_time_since_prev_exec,36438,121,119,84,-0.006498882241947537,0.0029872051278196673,-2.1755728059729895
+GE,full_sample,A_clean_24h_expl,Relative size,log_rel_exec_size,37870,123,120,85,-0.010478001820420167,0.002635959671157312,-3.975023569241416
+GE,full_sample,A_clean_24h_expl,Relative size,log_usdc,37870,123,120,85,-0.021310892296387784,0.003066444968083145,-6.949706424931983
+GE,full_sample,A_clean_24h_expl,Directional persistence,same_dir_streak,37870,123,120,85,-0.015310365485196561,0.003284004380279444,-4.662102638210783
+GE,train_split_only,D_24h_primary,Entry timing,market_life_sched,25301,362,60,47,-0.1193511298941809,0.08125577786592415,-1.4688325314061463
+GE,train_split_only,D_24h_primary,Entry timing,log_hours_to_sched_end,25301,362,60,47,-0.06881157872355922,0.026648525558748665,-2.5821908447376933
+GE,train_split_only,D_24h_primary,Exposure accumulation,abs_exposure_before,25301,362,60,47,0.10223417012573277,0.05284703578883765,1.9345298861081377
+GE,train_split_only,D_24h_primary,Exposure accumulation,prior_build_count,25301,362,60,47,0.03720442028559624,0.02850350756256035,1.3052576144861776
+GE,train_split_only,D_24h_primary,Exposure accumulation,log_build_speed,22896,326,60,47,0.08084177790530052,0.04607462182896076,1.7545836448837968
+GE,train_split_only,D_24h_primary,Exposure accumulation,prior_red_or_rev,25301,362,60,47,-0.14650289166057684,0.031004028933927386,-4.725285606357445
+GE,train_split_only,D_24h_primary,Execution concentration,exec_frag_1h,25301,362,60,47,0.06601743308230368,0.022507163507994234,2.9331742784405153
+GE,train_split_only,D_24h_primary,Execution concentration,log_time_since_prev_exec,23171,330,60,47,-0.07395089441225679,0.023808681188350545,-3.106047488612706
+GE,train_split_only,D_24h_primary,Relative size,log_rel_exec_size,25301,362,60,47,0.023972454404084447,0.016259839886952572,1.4743352069118916
+GE,train_split_only,D_24h_primary,Relative size,log_usdc,25301,362,60,47,-0.01851383553618115,0.03343449011510199,-0.5537346456442193
+GE,train_split_only,D_24h_primary,Directional persistence,same_dir_streak,25301,362,60,47,0.06852775989089271,0.03292179037349283,2.081531991834449
+GE,train_split_only,ROI_t_econ,Entry timing,market_life_sched,178,33,26,20,0.34893299092871716,0.16339124848884018,2.13556719932004
+GE,train_split_only,ROI_t_econ,Entry timing,log_hours_to_sched_end,178,33,26,20,0.27272733546723815,0.12442960720307385,2.1918202716989756
+GE,train_split_only,ROI_t_econ,Exposure accumulation,abs_exposure_before,178,33,26,20,0.21035260717302395,0.18618241011309083,1.1298199816258243
+GE,train_split_only,ROI_t_econ,Exposure accumulation,prior_build_count,178,33,26,20,0.26855490107305396,0.1492934667856309,1.7988389368616473
+GE,train_split_only,ROI_t_econ,Exposure accumulation,log_build_speed,139,29,24,18,0.5188981575670215,0.08250840779522933,6.289033704962907
+GE,train_split_only,ROI_t_econ,Exposure accumulation,prior_red_or_rev,178,33,26,20,0.13026828666774384,0.17538808429979066,0.7427430842170349
+GE,train_split_only,ROI_t_econ,Execution concentration,exec_frag_1h,178,33,26,20,0.33233087487380286,0.23097831353896037,1.4387968713683885
+GE,train_split_only,ROI_t_econ,Execution concentration,log_time_since_prev_exec,143,29,25,19,-0.5044962678283841,0.20129668865199477,-2.506232324072484
+GE,train_split_only,ROI_t_econ,Relative size,log_rel_exec_size,178,33,26,20,0.11488388878140149,0.08623310980262816,1.3322480082690944
+GE,train_split_only,ROI_t_econ,Relative size,log_usdc,178,33,26,20,0.6677158570921833,0.1282857562955296,5.204910321875316
+GE,train_split_only,ROI_t_econ,Directional persistence,same_dir_streak,178,33,26,20,-0.030408817814105912,0.14199585003595763,-0.21415286296328717
+GE,train_split_only,A_clean_24h_expl,Entry timing,market_life_sched,10802,104,60,47,0.004127721583429837,0.006580783003808819,0.6272386706932592
+GE,train_split_only,A_clean_24h_expl,Entry timing,log_hours_to_sched_end,10802,104,60,47,0.008441203040655198,0.00464026320351615,1.8191216037613758
+GE,train_split_only,A_clean_24h_expl,Exposure accumulation,abs_exposure_before,10802,104,60,47,-0.025788188159412893,0.007256837107721729,-3.553640212203833
+GE,train_split_only,A_clean_24h_expl,Exposure accumulation,prior_build_count,10802,104,60,47,0.03241122902521885,0.008248304068022615,3.9294415867708024
+GE,train_split_only,A_clean_24h_expl,Exposure accumulation,log_build_speed,10192,99,59,46,0.026278371560603548,0.017537022206764886,1.4984511766465516
+GE,train_split_only,A_clean_24h_expl,Exposure accumulation,prior_red_or_rev,10802,104,60,47,0.01904682314922219,0.006423128876271045,2.965349678656899
+GE,train_split_only,A_clean_24h_expl,Execution concentration,exec_frag_1h,10802,104,60,47,0.020412227346924064,0.007707785175292206,2.648261061083637
+GE,train_split_only,A_clean_24h_expl,Execution concentration,log_time_since_prev_exec,10257,99,59,46,-0.01435229434333964,0.004390831880175823,-3.268695940771234
+GE,train_split_only,A_clean_24h_expl,Relative size,log_rel_exec_size,10802,104,60,47,-0.012458371508938488,0.004892235090393733,-2.546560269231833
+GE,train_split_only,A_clean_24h_expl,Relative size,log_usdc,10802,104,60,47,-0.019724930536974734,0.004583456468455401,-4.303505590753854
+GE,train_split_only,A_clean_24h_expl,Directional persistence,same_dir_streak,10802,104,60,47,-0.01355709991732953,0.0050486156418996135,-2.685310366036991
+US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,closed_out_flag,15184,1345,134,74,0.011503898959036174,0.0008728971962983061,13.178984888278643
+US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,has_reduction_flag,15184,1345,134,74,0.016413898266854438,0.0015562400359946914,10.547150752591504
+US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,log_build_hhi,15184,1345,134,74,-0.01879518492940598,0.001214753869526288,-15.472422357242994
+US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,log_holding_hours_closed,4832,745,128,73,0.09452424827492498,0.033911871498209005,2.7873498010841753
+US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,closed_out_flag,16164,1880,121,70,-0.08806646248975884,0.037940117439145694,-2.321196359790231
+US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,has_reduction_flag,16164,1880,121,70,-0.0952854576432346,0.040784405378406094,-2.336320874588131
+US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,log_build_hhi,16164,1880,121,70,0.07168165702553284,0.041725267427970635,1.717943621314716
+US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,log_holding_hours_closed,5014,1064,118,70,0.08111903585799474,0.03942881776765697,2.0573539976777035
+Non-US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,closed_out_flag,14952,1368,197,99,-0.044358735389035564,0.026465741619572446,-1.6760813290881127
+Non-US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,has_reduction_flag,14952,1368,197,99,-0.07359341148369442,0.024039654871049847,-3.0613339450359787
+Non-US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,log_build_hhi,14952,1368,197,99,0.035336794439477306,0.021122151194236043,1.6729732741009946
+Non-US,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,log_holding_hours_closed,5402,865,196,98,-0.018270094050150256,0.02610353733605504,-0.6999087447399329
+Non-US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,closed_out_flag,15699,1970,193,97,-0.011023504088307176,0.0008070393925369682,-13.659189613600207
+Non-US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,has_reduction_flag,15699,1970,193,97,-0.014935151402899074,0.0008062169563619151,-18.524978028612196
+Non-US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,log_build_hhi,15699,1970,193,97,0.018556499507390946,0.0008555311631050689,21.690033405728784
+Non-US,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,log_holding_hours_closed,5785,1157,189,96,0.010877580048486074,0.01657985729134088,0.6560719949119876
+GE,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,closed_out_flag,7387,410,120,85,-0.21787449354882604,0.04666802466120065,-4.668603291665884
+GE,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,has_reduction_flag,7387,410,120,85,-0.21788261093074196,0.0446459249145252,-4.88023512443474
+GE,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,log_build_hhi,7387,410,120,85,-0.01099819228879763,0.030336876365657763,-0.3625354224421044
+GE,descriptive_completed_positions,D_24h_primary,Descriptive position outcome,log_holding_hours_closed,2984,272,120,85,0.0809631259515621,0.05784971078424445,1.3995424498062081
+GE,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,closed_out_flag,367,105,81,54,-0.033813363837111206,0.029756937864874624,-1.136318662580696
+GE,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,has_reduction_flag,367,105,81,54,-0.03337490374628516,0.04984190240087565,-0.6696153665615061
+GE,descriptive_completed_positions,ROI_t_econ,Descriptive position outcome,log_build_hhi,367,105,81,54,0.0771003227705346,0.041022001152544,1.8794871192126905
