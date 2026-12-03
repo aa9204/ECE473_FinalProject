@@ -24,6 +24,7 @@ from s09_descriptives import md_table
 from s10_skill_and_informativeness import p_one_sided
 from s18_wp2_makers import role_table
 from wp_common import load_samples
+from markout_inference import finite_permutation_pvalue
 
 SIMS = 1000
 SEED = 20261113
@@ -211,7 +212,7 @@ def permutation(name: str, perm: EmpiricalBayesPerm, mk: pd.DataFrame,
             f"[{np.quantile(finite, .025):+.3f}, {np.quantile(finite, .975):+.3f}]"
             if len(finite) else "not estimable"
         )
-        row[f"p ({label})"] = float((finite >= obs).mean()) if len(finite) and np.isfinite(obs) else np.nan
+        row[f"p ({label})"] = finite_permutation_pvalue(finite, obs, "greater")
     return row
 
 

@@ -1,0 +1,5 @@
+sample,total_positions,total_wallets,eligible_positions,eligible_wallets,excluded_positions,excluded_wallets,legacy_incomplete,nonpositive_or_missing_capital
+US,67054,24553,65206,24385,1848,168,1848,914
+Non-US,104975,53136,102404,52950,2571,186,2571,1135
+GE,35244,5847,34604,5814,640,33,640,257
+Pre,8529,5491,8024,5297,505,194,505,153

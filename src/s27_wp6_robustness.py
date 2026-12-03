@@ -30,6 +30,7 @@ from s14_design2 import design2_tests, persistence, run_tests
 from s18_wp2_makers import maker_fills, spread_specs
 from s26_wp6_general import build_wp6, poll_close_utc
 from wp_common import K_MDE, fmt_specs, loo_event, mean_stat, verdict
+from markout_inference import finite_permutation_pvalue
 
 SIMS = 1000
 SEED = 20261112
@@ -261,7 +262,7 @@ def main():
 
     sims = np.array([draw(rho_c) for _ in range(SIMS)])
     sims0 = np.array([draw(0.0) for _ in range(200)])
-    pct = float((sims < obs).mean())
+    p_greater = finite_permutation_pvalue(sims, obs, "greater")
     L += ["## 4. Common-shock permutation", "",
           "Wallets' bets are held fixed (cash and shares per position); GE outcomes are redrawn from pre-election prices.",
           "Each race's Democratic win is 1{Phi(z_r) < p_D,r} with z_r = sqrt(c) g + sqrt(1 - c) e_r, a shared national",
@@ -271,7 +272,8 @@ def main():
           f"position PnL (max abs difference {pnl_chk:.2e}).", "",
           f"- Observed rho (same computation): **{obs:+.3f}**",
           f"- Simulated with the common shock: mean {sims.mean():+.3f}, 95% range [{np.quantile(sims, .025):+.3f}, "
-          f"{np.quantile(sims, .975):+.3f}]; observed exceeds **{pct:.1%}** of draws (p = {(sims >= obs).mean():.3f})",
+          f"{np.quantile(sims, .975):+.3f}]; one-sided finite p "
+          f"(rho >= observed) = **{p_greater:.3f}**",
           f"- Simulated without a common shock: mean {sims0.mean():+.3f}, 95% range [{np.quantile(sims0, .025):+.3f}, "
           f"{np.quantile(sims0, .975):+.3f}]", ""]
 
@@ -321,7 +323,7 @@ def main():
             ("Single-party bettors", t2.loc["(c) single-party bettors (share <= 0.01 or >= 0.99)", "rho"],
              t2.loc["(c) single-party bettors (share <= 0.01 or >= 0.99)", "p"]),
             ("Price-style controls (partial rho)", ps2["partial rho"], ps2["p"]),
-            ("Common-shock permutation (share of draws below observed)", obs, 1 - pct)]
+            ("Common-shock permutation (finite p)", obs, p_greater)]
     L += ["## Does persistence survive? (post hoc reading)", "",
           "| check | rho | one-sided p |", "|---|---|---|"] + \
          [f"| {a} | {b:+.3f} | {c:.3g} |" for a, b, c in summ] + [""]

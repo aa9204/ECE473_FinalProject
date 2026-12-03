@@ -23,6 +23,7 @@ from common import load_config
 from s09_descriptives import md_table
 from s18_wp2_makers import role_table, wallet_skill
 from wp_common import attach, load_samples
+from markout_inference import finite_permutation_pvalue
 
 SIMS = 1000
 SEED = 20261113
@@ -84,7 +85,7 @@ def run(name, perm, mk_test, published, rng):
     for lab, s in [("independent legs", ind), ("shared draw per event", shared)]:
         row[f"null mean ({lab})"] = s.mean()
         row[f"null 95% ({lab})"] = f"[{np.quantile(s, .025):+.3f}, {np.quantile(s, .975):+.3f}]"
-        row[f"p ({lab})"] = float((s >= obs).mean())
+        row[f"p ({lab})"] = finite_permutation_pvalue(s, obs, "greater")
         row[f"rho above null ({lab})"] = obs - s.mean()
     print(f"{name}: observed {obs:.3f} (published {published}); null mean {ind.mean():.3f} / {shared.mean():.3f}; "
           f"p {row['p (independent legs)']:.3f} / {row['p (shared draw per event)']:.3f}")
@@ -142,8 +143,9 @@ def main():
          "**Method.** Estimation-period skill and every wallet's test-period bets (cash and shares per market) are held",
          "fixed. Test-period outcomes are redrawn from each market's price 24 hours before resolution, so test returns",
          f"keep each wallet's style but contain no information. rho is recomputed {SIMS:,} times under two assumptions",
-         "for the legs of one event: independent, or one shared uniform draw (legs move together). p = share of",
-         "draws with rho >= observed. Observed rho uses the same rows and a two-pass SD; it should match the",
+         "for the legs of one event: independent, or one shared uniform draw (legs move together). "
+         "p = (1 + count(rho_sim >= rho_observed)) / (B + 1). "
+         "Observed rho uses the same rows and a two-pass SD; it should match the",
          "published value up to the numerical-noise wallets flagged in `diagnostics_influence.md`.", "",
          md_table(t[main_cols], "{:,.3f}"), "",
          "## Reading", ""]

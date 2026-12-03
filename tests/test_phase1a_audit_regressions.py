@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import normalize_trade
 from s06_build_positions import position_stats
 from s07_build_measures import add_markouts, reference_prices, skill_table
+from markout_inference import add_markouts_versioned
 from position_accounting import SCHEMA_VERSION, build_accounting_tables
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "audit_synthetic.json").read_text())
@@ -110,14 +111,13 @@ def test_historical_a05_merge_asof_accepts_stale_reference():
     assert tr.loc[0, "markout_1h"] == pytest.approx((0.50 - 0.30))
 
 
-@pytest.mark.xfail(reason="A05 max-age correction not implemented in Phase 1A", strict=True)
 def test_corrected_a05_stale_reference_is_marked_missing():
     ref = pd.DataFrame(FIXTURE["a05_prices"])
     tr = pd.DataFrame([{
         "condition_id": "m1", "timestamp": 9000, "resolution_ts": 20000,
         "p0": 0.30, "dir0": 1, "outcome0": 1,
     }])
-    tr = add_markouts(tr, ref, [1])
+    tr = add_markouts_versioned(tr, ref, [1])
     assert pd.isna(tr.loc[0, "reference_price_age_seconds"])
     assert pd.isna(tr.loc[0, "markout_1h"])
 

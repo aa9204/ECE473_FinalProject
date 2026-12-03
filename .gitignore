@@ -18,3 +18,7 @@ output/corrected/
 output/audit/
 !output/corrected/README.md
 !output/corrected/VERSION.txt
+
+# Decision-level rolling skill outputs are large generated artifacts.
+output/phase1c/*_rolling_skill*.csv
+output/phase1c/*_rolling_style_skill*.csv

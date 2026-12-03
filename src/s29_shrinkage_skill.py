@@ -12,6 +12,8 @@ import numpy as np
 import pandas as pd
 
 from common import load_config
+from markout_inference import finite_permutation_pvalue
+from markout_inference import finite_permutation_pvalue
 from s18_wp2_makers import role_table
 
 SIMS = 1000
@@ -543,10 +545,12 @@ def summarize_panel(sample_name: str, role_name: str, train: pd.DataFrame, test_
             "test_nonfinite_scores": nonfinite_test,
             "permutation_observed_rho": observed,
             "permutation_p_independent": (
-                float(np.mean(finite_ind >= observed)) if len(finite_ind) and np.isfinite(observed) else np.nan
+                finite_permutation_pvalue(finite_ind, observed, "greater")
+                if len(finite_ind) and np.isfinite(observed) else np.nan
             ),
             "permutation_p_shared_event": (
-                float(np.mean(finite_shared >= observed)) if len(finite_shared) and np.isfinite(observed) else np.nan
+                finite_permutation_pvalue(finite_shared, observed, "greater")
+                if len(finite_shared) and np.isfinite(observed) else np.nan
             ),
             "finite_independent_draws": len(finite_ind),
             "finite_shared_event_draws": len(finite_shared),

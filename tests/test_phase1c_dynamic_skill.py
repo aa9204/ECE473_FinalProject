@@ -11,8 +11,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from s31_dynamic_skill import (  # noqa: E402
     audit_trade_caches,
     fixed_pre_skill,
+    fit_entry_price_style,
+    minimum_history_diagnostics,
     outcome_available_ts,
     rolling_skill_scores,
+    rolling_style_skill_scores,
+    style_residual,
 )
 
 
@@ -85,3 +89,121 @@ def test_trade_cache_audit_flags_missing_files_and_bad_json(tmp_path):
     assert audit["missing_files"] == 0
     assert audit["bad_json_lines"] == 1
     assert audit["empty_taker"] == 1
+
+
+def test_population_prior_does_not_use_future_outcomes():
+    positions = pd.DataFrame([
+        {"wallet": "w1", "condition_id": "h1", "roi": 0.2, "capital": 10,
+         "complete": True, "gross_roi": 0.2, "accounting_complete": 1},
+        {"wallet": "w2", "condition_id": "h2", "roi": 0.9, "capital": 10,
+         "complete": True, "gross_roi": 0.9, "accounting_complete": 1},
+    ])
+    markets = pd.DataFrame([
+        {"condition_id": "h1", "closed_ts": 100, "resolution_ts": 100},
+        {"condition_id": "h2", "closed_ts": 500, "resolution_ts": 500},
+    ])
+    decisions = pd.DataFrame([{"wallet": "w1", "timestamp": 200},
+                              {"wallet": "w2", "timestamp": 200}])
+    rolling = rolling_skill_scores(decisions, positions, markets, min_markets=1)
+    assert rolling.loc[0, "n_markets"] == 1
+    assert rolling.loc[1, "n_markets"] == 0 if False else pd.isna(rolling.loc[1, "n_markets"])
+    assert abs(rolling.loc[0, "prior_mean"] - 0.2) < 1e-12
+
+
+def test_duplicate_market_observation_does_not_inflate_history_count():
+    positions = pd.DataFrame([
+        {"wallet": "w1", "condition_id": "h1", "roi": 0.4, "capital": 10,
+         "complete": True, "gross_roi": 0.4, "accounting_complete": 1},
+        {"wallet": "w1", "condition_id": "h1", "roi": 0.4, "capital": 10,
+         "complete": True, "gross_roi": 0.4, "accounting_complete": 1},
+    ])
+    markets = pd.DataFrame([
+        {"condition_id": "h1", "closed_ts": 100, "resolution_ts": 100},
+    ])
+    rolling = rolling_skill_scores(
+        pd.DataFrame([{"wallet": "w1", "timestamp": 200}]),
+        positions, markets, min_markets=1,
+    )
+    assert rolling.loc[0, "n_markets"] == 1
+
+
+def test_unresolved_outcome_and_unmatched_timestamp_are_not_eligible():
+    positions = pd.DataFrame([
+        {"wallet": "w1", "condition_id": "open", "roi": 0.8, "capital": 10,
+         "complete": True, "gross_roi": 0.8, "accounting_complete": 1},
+    ])
+    markets = pd.DataFrame([
+        {"condition_id": "open", "closed_ts": pd.NA, "resolution_ts": pd.NA},
+    ])
+    rolling = rolling_skill_scores(
+        pd.DataFrame([{"wallet": "w1", "timestamp": 500}]),
+        positions, markets, min_markets=1,
+    )
+    assert pd.isna(rolling.loc[0, "eb_skill"])
+
+
+def test_style_adjustment_is_fitted_before_live_history_and_has_zero_variance_fallback():
+    prior = pd.DataFrame([
+        {"wallet": "w1", "condition_id": "p1", "gross_roi": 0.2,
+         "gross_capital": 10, "accounting_complete": 1, "entry_price": 0.2},
+        {"wallet": "w1", "condition_id": "p2", "gross_roi": -0.1,
+         "gross_capital": 10, "accounting_complete": 1, "entry_price": 0.8},
+        {"wallet": "w2", "condition_id": "p3", "gross_roi": 0.2,
+         "gross_capital": 10, "accounting_complete": 1, "entry_price": 0.5},
+    ])
+    prior_markets = pd.DataFrame([
+        {"condition_id": "p1", "closed_ts": 100},
+        {"condition_id": "p2", "closed_ts": 150},
+        {"condition_id": "p3", "closed_ts": 175},
+    ])
+    style = fit_entry_price_style(prior)
+    residual = style_residual(prior, style)
+    assert "style_roi" in residual
+    assert residual["style_roi"].notna().all()
+
+    decisions = pd.DataFrame([{"wallet": "w1", "timestamp": 500}])
+    historical = pd.concat([prior, prior], ignore_index=True)
+    historical_markets = pd.concat([prior_markets, prior_markets], ignore_index=True)
+    scored = rolling_style_skill_scores(
+        decisions, historical, historical_markets, prior, prior_markets,
+        min_markets=1,
+    )
+    assert not scored["style_cutpoints"].isna().all()
+
+
+def test_availability_delay_moves_history_eligibility():
+    positions = pd.DataFrame([
+        {"wallet": "w1", "condition_id": "h1", "roi": 0.4, "capital": 10,
+         "complete": True, "gross_roi": 0.4, "accounting_complete": 1},
+    ])
+    markets = pd.DataFrame([
+        {"condition_id": "h1", "closed_ts": 100, "resolution_ts": 100},
+    ])
+    decision = pd.DataFrame([{"wallet": "w1", "timestamp": 200}])
+    base = rolling_skill_scores(decision, positions, markets, min_markets=1)
+    delayed = rolling_skill_scores(
+        decision, positions, markets, min_markets=1,
+        availability_delay_seconds=3601,
+    )
+    assert base.loc[0, "n_markets"] == 1
+    assert pd.isna(delayed.loc[0, "n_markets"])
+
+
+def test_minimum_history_diagnostics_cover_thresholds():
+    positions = pd.DataFrame([
+        {"wallet": "w1", "condition_id": f"h{i}", "roi": 0.1,
+         "capital": 10, "complete": True, "gross_roi": 0.1,
+         "accounting_complete": 1}
+        for i in range(5)
+    ])
+    markets = pd.DataFrame([
+        {"condition_id": f"h{i}", "closed_ts": 100 + i,
+         "resolution_ts": 100 + i, "event_slug": f"e{i}"}
+        for i in range(5)
+    ])
+    decisions = pd.DataFrame([{"wallet": "w1", "timestamp": 200}])
+    diagnostics = minimum_history_diagnostics(
+        decisions, positions, markets, (3, 5, 10, 20),
+    )
+    assert set(diagnostics["minimum_markets"]) == {3, 5, 10, 20}
+    assert diagnostics.set_index("minimum_markets").loc[3, "covered_decisions"] == 1
