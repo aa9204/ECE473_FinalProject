@@ -49,6 +49,11 @@ from s03_collect_prices import fetch_window
 from s05_build_fills import build_market
 from s06_build_positions import build_executions, position_stats
 from s07_build_measures import skill_table
+from position_accounting import (
+    SCHEMA_VERSION,
+    require_raw_trade_cache,
+    write_phase1b_sample,
+)
 from s09_descriptives import md_table
 from s11_milestone2 import MKT_CTRL, POS_CTRL, TRADE_CTRL, build_trades, label, market_controls, trade_sample
 from s14_design2 import DAY0, design2_tests, persistence, run_tests, terciles
@@ -131,11 +136,23 @@ def collect(cfg):
 # --------------------------------------------------------------------------
 # Analysis data (mirrors s14.build_design2)
 # --------------------------------------------------------------------------
-def build_fills_positions(mk, raw_dir, out_dir):
+def build_fills_positions(mk, raw_dir, out_dir, accounting_schema="legacy", corrected_sample="nonus"):
+    if accounting_schema == SCHEMA_VERSION:
+        require_raw_trade_cache(mk, raw_dir)
+    elif accounting_schema != "legacy":
+        raise ValueError(f"unsupported accounting schema: {accounting_schema}")
     log = {k: 0 for k in ["taker_rows", "all_rows", "maker_rows", "rows_unknown_token",
                           "rows_bad_price_or_size", "markets_without_trades"]}
-    fills = pd.concat([f for f in (build_market(m, raw_dir, log) for m in mk.itertuples()) if f is not None],
-                      ignore_index=True)
+    frames = [f for f in (build_market(m, raw_dir, log) for m in mk.itertuples()) if f is not None]
+    if not frames and accounting_schema != SCHEMA_VERSION:
+        raise ValueError("no fills were reconstructed for the legacy Non-US build")
+    fills = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    if accounting_schema == SCHEMA_VERSION:
+        tables, corrected_dir = write_phase1b_sample(
+            mk, fills, out_dir.parent, corrected_sample
+        )
+        print(f"{SCHEMA_VERSION} {corrected_sample} tables written to {corrected_dir}")
+        return fills, tables["executions"], tables["positions"], log
     ex = build_executions(fills[fills["self_trade"] == 0])
     idx = mk.set_index("condition_id")
     rows = []
@@ -155,7 +172,7 @@ def build_fills_positions(mk, raw_dir, out_dir):
     return fills, ex, pos, log
 
 
-def build_nonus(cfg):
+def build_nonus(cfg, accounting_schema="legacy"):
     P, M = cfg["paths"], cfg["measures"]
     late_cut = M["life_bins"][-3]
     mk = pd.read_csv(P["interim"] / "markets_nonus.csv", dtype={"token_0": str, "token_1": str})
@@ -166,7 +183,9 @@ def build_nonus(cfg):
     cut = mk["resolution_ts"].quantile(EST_SHARE)
     mk["set"] = np.where(mk["resolution_ts"] <= cut, "estimation", "sample")
     Pn = dict(P, processed=P["processed"] / "nonus")  # market_controls reads Pn["processed"]/fills.csv.gz
-    fills, ex, pos, blog = build_fills_positions(mk, P["raw"] / "trades", Pn["processed"])
+    fills, ex, pos, blog = build_fills_positions(
+        mk, P["raw"] / "trades", Pn["processed"], accounting_schema=accounting_schema
+    )
     pos = pos.merge(mk[["condition_id", "set"]], on="condition_id")
     sk = skill_table(pos[pos["set"] == "estimation"], M["min_markets_for_skill"])
     sk["roi_tercile"] = terciles(sk["roi_pooled"])
@@ -205,6 +224,15 @@ def build_nonus(cfg):
 # --------------------------------------------------------------------------
 def main():
     cfg = load_config()
+    if "--phase1b" in sys.argv:
+        P = cfg["paths"]
+        markets = pd.read_csv(P["interim"] / "markets_nonus.csv", dtype={"token_0": str, "token_1": str})
+        require_raw_trade_cache(markets, P["raw"] / "trades")
+        build_fills_positions(
+            markets, P["raw"] / "trades", P["processed"] / "nonus",
+            accounting_schema=SCHEMA_VERSION,
+        )
+        return
     if "--collect" in sys.argv:
         collect(cfg)
         return

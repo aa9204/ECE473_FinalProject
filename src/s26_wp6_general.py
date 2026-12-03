@@ -35,6 +35,7 @@ from s17_nonus import build_fills_positions
 from s18_wp2_makers import maker_fills, persistence as role_persistence, role_table, spread_specs
 from s25_wp6_collect import ABBR, STATES
 from wp_common import K_MDE, loo_event, mean_stat, verdict as wp_verdict, fmt_specs
+from position_accounting import SCHEMA_VERSION
 
 CHI, NY, DEN, LA = "America/Chicago", "America/New_York", "America/Denver", "America/Los_Angeles"
 EXTRA_CLOSE = {  # Smart Politics (2014) "Close" values for GE states not in the WP4 table; latest zone
@@ -54,8 +55,10 @@ def poll_close_utc(state):
     return utc(GE_DATE, t, zone).timestamp()
 
 
-def build_wp6(cfg, mk, prices, proc):
+def build_wp6(cfg, mk, prices, proc, accounting_schema="legacy"):
     """WP6 analysis data for a set of GE markets (also used by s27_wp6_robustness)."""
+    if accounting_schema not in {"legacy", SCHEMA_VERSION}:
+        raise ValueError(f"unsupported accounting schema: {accounting_schema}")
     P, M = cfg["paths"], cfg["measures"]
     late_cut = M["life_bins"][-3]
     mk = mk.copy()
@@ -67,7 +70,11 @@ def build_wp6(cfg, mk, prices, proc):
     mk["outcome0"] = (mk["winning_index"] == 0).astype(int)
     mk["econ"] = 0.0
     mk["set"] = "sample"
-    fills, ex, pos, blog = build_fills_positions(mk, P["raw"] / "trades", proc)
+    fills, ex, pos, blog = build_fills_positions(
+        mk, P["raw"] / "trades", proc,
+        accounting_schema=accounting_schema,
+        corrected_sample="ge",
+    )
 
     # ---- skill labels from the 134 May-Sep US markets only -------------------
     us_mk = pd.read_csv(P["interim"] / "markets.csv")

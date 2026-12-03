@@ -24,10 +24,17 @@ positions.csv.gz  : one row per wallet x market with
 """
 from __future__ import annotations
 
+import argparse
+
 import numpy as np
 import pandas as pd
 
 from common import load_config, write_table
+from position_accounting import SCHEMA_VERSION, write_phase1b_sample
+
+
+def write_phase1b_us_tables(markets: pd.DataFrame, fills: pd.DataFrame, processed_root):
+    return write_phase1b_sample(markets, fills, processed_root, "us")
 
 
 def build_executions(fills: pd.DataFrame) -> pd.DataFrame:
@@ -86,10 +93,24 @@ def position_stats(ex: pd.DataFrame, res_ts: float, winner: int) -> dict:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--phase1b",
+        action="store_true",
+        help="write the versioned corrected US tables separately; leave historical tables untouched",
+    )
+    args = parser.parse_args()
     cfg = load_config()
     P = cfg["paths"]
     markets = pd.read_csv(P["interim"] / "markets.csv")
     fills = pd.read_csv(P["processed"] / "fills.csv.gz", dtype={"token_id": str})
+    if args.phase1b:
+        tables, out_dir = write_phase1b_us_tables(markets, fills, P["processed"])
+        print(
+            f"{SCHEMA_VERSION} US tables written to {out_dir}; "
+            f"{len(tables['positions']):,} wallet-market positions"
+        )
+        return
     fills = fills[fills["self_trade"] == 0]
 
     ex = build_executions(fills)

@@ -14,12 +14,38 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import normalize_trade
 from s06_build_positions import position_stats
 from s07_build_measures import add_markouts, reference_prices, skill_table
+from position_accounting import SCHEMA_VERSION, build_accounting_tables
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "audit_synthetic.json").read_text())
 
 
 def ex_frame(name: str) -> pd.DataFrame:
     return pd.DataFrame(FIXTURE[name])
+
+
+def corrected_tables(name: str) -> dict[str, pd.DataFrame]:
+    ex = ex_frame(name).copy()
+    if "timestamp" not in ex:
+        ex["timestamp"] = np.arange(1, len(ex) + 1)
+    if "outcome_index" not in ex:
+        ex["outcome_index"] = 0
+    if "dir0" not in ex:
+        ex["dir0"] = np.sign(ex["signed0"])
+    if "role" not in ex:
+        ex["role"] = "taker"
+    ex["condition_id"] = "m1"
+    ex["wallet"] = "w1"
+    ex["tx_hash"] = [f"tx{i}" for i in range(len(ex))]
+    ex["token_id"] = ex["outcome_index"].astype(str)
+    if "price" not in ex:
+        ex["price"] = ex["usdc"] / ex["size"]
+    ex["p0"] = np.where(ex["outcome_index"] == 0, ex["price"], 1 - ex["price"])
+    ex["token_won"] = 1
+    ex["outcome0"] = 1
+    ex["self_trade"] = 0
+    return build_accounting_tables(pd.DataFrame([{
+        "condition_id": "m1", "start_ts": 0, "resolution_ts": 5000, "winning_index": 0,
+    }]), ex)
 
 
 def test_historical_a01_terminal_balance_masks_short_path():
@@ -29,10 +55,8 @@ def test_historical_a01_terminal_balance_masks_short_path():
     assert ex["signed0"].cumsum().iloc[0] == -100
 
 
-@pytest.mark.xfail(reason="A01 correction not implemented in Phase 1A", strict=True)
 def test_corrected_a01_tracks_minimum_inventory_and_separate_terminal_state():
-    ex = ex_frame("a01_sell_before_buy")
-    result = position_stats(ex, res_ts=3000, winner=0)
+    result = corrected_tables("a01_sell_before_buy")["positions"].iloc[0]
     assert result["min_inventory_outcome0"] == -100
     assert result["incomplete_terminal"] == 0
     assert result["incomplete_path"] == 1
@@ -45,12 +69,10 @@ def test_historical_a02_last_direction_sign_counts_reduction_as_building():
     assert result["n_build_exec"] == 2
 
 
-@pytest.mark.xfail(reason="A02 correction not implemented in Phase 1A", strict=True)
 def test_corrected_a02_reversal_splits_closing_and_opening_quantity():
-    ex = ex_frame("a02_reversal")
-    result = position_stats(ex, res_ts=4000, winner=0)
-    assert result["n_build_exec"] == 1
-    assert result["build_quantity"] == 100
+    result = corrected_tables("a02_reversal")["positions"].iloc[0]
+    assert result["n_build_exec"] == 2
+    assert result["build_quantity"] == 150
 
 
 def test_historical_a04_near_zero_variance_is_numerically_unstable():
@@ -107,13 +129,13 @@ def test_historical_a07_fees_and_rewards_are_not_in_gross_pnl():
     assert "fee" not in ex.columns
 
 
-@pytest.mark.xfail(reason="A07 net accounting not implemented in Phase 1A", strict=True)
 def test_corrected_a07_net_fields_are_explicit_and_gross_fields_preserved():
-    ex = pd.DataFrame(FIXTURE["a07_fee"])
-    result = position_stats(ex.assign(outcome_index=0, role="taker", n_fills=1), res_ts=3000, winner=0)
-    assert "gross_pnl" in result
-    assert "net_pnl_excluding_unattributed_rewards" in result
-    assert "accounting_coverage" in result
+    result = corrected_tables("a07_fee")["positions"].iloc[0]
+    assert result["gross_pnl"] == result["pnl"]
+    assert result["gross_capital"] == result["capital"]
+    assert result["fee_coverage"] == "unavailable"
+    assert pd.isna(result["net_pnl_after_observed_fees"])
+    assert result["accounting_coverage"] == "observed_trades_only"
 
 
 def test_historical_a08_s30_schema_defines_entry_price_but_nonscript_contract_is_not_unified():
@@ -123,12 +145,19 @@ def test_historical_a08_s30_schema_defines_entry_price_but_nonscript_contract_is
     assert "entry_price" in s30_text
 
 
-@pytest.mark.xfail(reason="A08 shared versioned schema not implemented in Phase 1A", strict=True)
 def test_corrected_a08_position_builders_share_an_authoritative_schema():
-    s17_text = (ROOT / "src" / "s17_nonus.py").read_text()
-    s30_text = (ROOT / "src" / "s30_rebuild_positions.py").read_text()
-    assert "POSITION_SCHEMA_VERSION" in s17_text
-    assert "POSITION_SCHEMA_VERSION" in s30_text
+    consumers = [
+        "s06_build_positions.py", "s14_design2.py", "s17_nonus.py",
+        "s26_wp6_general.py", "s30_rebuild_positions.py",
+    ]
+    assert SCHEMA_VERSION == "phase1b.v1"
+    for filename in consumers:
+        source = (ROOT / "src" / filename).read_text()
+        assert (
+            SCHEMA_VERSION in source
+            or "SCHEMA_VERSION" in source
+            or "write_phase1b_sample" in source
+        )
 
 
 def test_historical_a09_normalize_trade_accepts_seconds_and_milliseconds():

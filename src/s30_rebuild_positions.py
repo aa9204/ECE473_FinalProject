@@ -20,6 +20,11 @@ import pandas as pd
 from common import DATA, get_json, load_config
 from s05_build_fills import build_market
 from s06_build_positions import build_executions, position_stats
+from position_accounting import (
+    SCHEMA_VERSION,
+    require_raw_trade_cache,
+    write_phase1b_sample,
+)
 
 FILL_COLUMNS = [
     "condition_id", "tx_hash", "timestamp", "wallet", "role", "token_id", "outcome_index",
@@ -187,7 +192,17 @@ def add_position_compatibility_columns(positions: pd.DataFrame, executions: pd.D
     return positions
 
 
-def build_sample(markets: pd.DataFrame, raw_dir: Path, processed_dir: Path, label: str) -> None:
+def build_sample(
+    markets: pd.DataFrame,
+    raw_dir: Path,
+    processed_dir: Path,
+    label: str,
+    accounting_schema: str = "legacy",
+) -> None:
+    if accounting_schema == SCHEMA_VERSION:
+        require_raw_trade_cache(markets, raw_dir)
+    elif accounting_schema != "legacy":
+        raise ValueError(f"unsupported accounting schema: {accounting_schema}")
     log = {key: 0 for key in [
         "taker_rows", "all_rows", "maker_rows", "rows_unknown_token",
         "rows_bad_price_or_size", "markets_without_trades",
@@ -198,6 +213,21 @@ def build_sample(markets: pd.DataFrame, raw_dir: Path, processed_dir: Path, labe
     if not fills.empty:
         fills = fills.sort_values(["condition_id", "timestamp", "tx_hash", "role"]).reset_index(drop=True)
         fills = fills[FILL_COLUMNS]
+    if accounting_schema == SCHEMA_VERSION:
+        sample = {"US": "us", "Non-US": "nonus", "GE": "ge"}.get(label)
+        if sample is None:
+            raise ValueError(f"unsupported Phase 1B sample label: {label}")
+        processed_root = processed_dir if label == "US" else processed_dir.parent
+        tables, corrected_dir = write_phase1b_sample(
+            markets, fills, processed_root, sample
+        )
+        print(
+            f"{SCHEMA_VERSION} {label}: {len(markets)} markets; "
+            f"{len(fills):,} fills; {len(tables['executions']):,} executions; "
+            f"{len(tables['positions']):,} positions; output={corrected_dir}",
+            flush=True,
+        )
+        return
     clean = fills[fills["self_trade"] == 0].copy()
     executions = build_executions(clean) if not clean.empty else pd.DataFrame(columns=[
         "condition_id", "wallet", "tx_hash", "token_id", "outcome_index", "side", "role",
@@ -316,7 +346,13 @@ def smoke(cfg, markets: dict[str, pd.DataFrame]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--phase1b",
+        action="store_true",
+        help="rebuild corrected outputs from existing raw cache only; never collect or overwrite legacy tables",
+    )
+    modes.add_argument(
         "--smoke", action="store_true",
         help="live-pull and build the first two saved Non-US markets only",
     )
@@ -329,6 +365,20 @@ def main() -> None:
         return
 
     raw_dir = cfg["paths"]["raw"] / "trades"
+    if args.phase1b:
+        for table in markets.values():
+            require_raw_trade_cache(table, raw_dir)
+        for label, table in markets.items():
+            processed = cfg["paths"]["processed"]
+            if label == "Non-US":
+                processed = processed / "nonus"
+            elif label == "GE":
+                processed = processed / "ge"
+            build_sample(
+                table, raw_dir, processed, label, accounting_schema=SCHEMA_VERSION
+            )
+        return
+
     total = sum(len(table) for table in markets.values())
     print(
         f"Rebuilding {total} saved markets only "

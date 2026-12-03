@@ -45,11 +45,11 @@ The Non-US and General Election builds use the same schema at `data/processed/no
 | price_paid, entry_price | Size-weighted price paid for the position's built direction, matching the s11 Q1 price-paid measure |
 | correct | direction matched the outcome |
 | volume_usdc, taker_share | total USDC traded; share as taker |
-| n_fills, n_exec, n_build_exec | fills; executions; executions that increased exposure |
-| build_hhi | Herfindahl of build-execution sizes (1 = one shot) |
+| n_fills, n_exec, n_build_exec | fills; executions; legacy peak-direction sign-count builds; Phase 1B corrected builds are exposure-change based |
+| build_hhi | Legacy peak-direction Herfindahl of build-execution sizes (1 = one shot); Phase 1B adds corrected exposure-change concentration |
 | max_exec_share | largest build execution / total built |
 | median_gap_min, build_span_hours | spacing and duration of the build |
-| incomplete | ended with negative token inventory (shares came from outside the book) |
+| incomplete | legacy flag for negative terminal token inventory in observed trades; it does not identify why inventory is missing |
 | set | estimation or evaluation market (added in s07) |
 
 ## data/processed/wallet_skill.csv — skill from estimation-set markets
@@ -60,3 +60,23 @@ Execution fields plus: life, hours_to_res, life_bin, markout_1h, markout_24h, ma
 
 ## data/processed/wallet_measures.csv — one row per wallet (evaluation set)
 n_markets_eval, mean_n_build_exec, mean_build_hhi, mean_holding_hours, hit_rate_eval, pnl_eval, n_taker_exec, taker_usdc, vw_life (USDC-weighted timing), late_share (share of taker USDC in the last 10% of market life), vw_markout_res, plus the skill columns.
+
+## Phase 1B versioned accounting tables
+
+The authoritative corrected contract is `SCHEMA_VERSION = "phase1b.v1"` in
+`src/position_accounting.py`. Its `SCHEMA_DEFINITIONS` manifest specifies each
+field's logical type, unit, nullability, and economic meaning for fills,
+executions, positions, and position episodes. Every corrected row carries
+`schema_version`. Corrected outputs are written separately to
+`data/processed/corrected/phase1b.v1/{us,nonus,ge,pre}/`; historical table
+paths and default builders are unchanged.
+
+Key corrected fields distinguish minimum from terminal token inventory
+(`min_inventory_outcome0/1`, `terminal_inventory_outcome0/1`), terminal from
+path incompleteness, and observed-trade coverage from full economic-accounting
+coverage. Execution rows include exposure immediately before and after the
+execution, action classification, closing/opening/build quantities, and an
+episode identifier. Position rows retain historical gross `pnl`, `capital`,
+`roi`, and legacy build metrics alongside corrected metrics and explicitly
+covered fee/net fields. A missing fee observation is not interpreted as zero.
+See `docs/PHASE_1B_RESULTS.md` for the accounting conventions and limitations.

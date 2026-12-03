@@ -54,6 +54,7 @@ Outputs: data/processed/{fills,executions,positions}_pre.csv.gz,
 from __future__ import annotations
 
 import math
+import sys
 
 import numpy as np
 import pandas as pd
@@ -66,6 +67,11 @@ from s09_descriptives import md_table
 from s10_skill_and_informativeness import p_one_sided, spearman
 from s11_milestone2 import (MKT_CTRL, POS_CTRL, TRADE_CTRL, build_trades, label, market_controls,
                             trade_sample, verdict)
+from position_accounting import (
+    SCHEMA_VERSION,
+    require_raw_trade_cache,
+    write_phase1b_sample,
+)
 
 DAY0 = pd.Timestamp("2026-01-01", tz="UTC").timestamp()
 CLUSTERS = ("event", "res_date")
@@ -225,12 +231,24 @@ def verdict_block(v, what, loo):
 # --------------------------------------------------------------------------
 # Pre-period build (same code paths as s05/s06)
 # --------------------------------------------------------------------------
-def build_pre(P):
+def build_pre(P, accounting_schema="legacy"):
+    if accounting_schema not in {"legacy", SCHEMA_VERSION}:
+        raise ValueError(f"unsupported accounting schema: {accounting_schema}")
     mp = pd.read_csv(P["interim"] / "markets_pre.csv", dtype={"token_0": str, "token_1": str})
+    if accounting_schema == SCHEMA_VERSION:
+        require_raw_trade_cache(mp, P["raw"] / "trades")
     log = {k: 0 for k in ["taker_rows", "all_rows", "maker_rows", "rows_unknown_token",
                           "rows_bad_price_or_size", "markets_without_trades"]}
     frames = [f for f in (build_market(m, P["raw"] / "trades", log) for m in mp.itertuples()) if f is not None]
-    fills = pd.concat(frames, ignore_index=True)
+    if not frames and accounting_schema != SCHEMA_VERSION:
+        raise ValueError("no fills were reconstructed for the legacy pre-period build")
+    fills = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    if accounting_schema == SCHEMA_VERSION:
+        tables, corrected_dir = write_phase1b_sample(mp, fills, P["processed"], "pre")
+        print(f"{SCHEMA_VERSION} pre-period tables written to {corrected_dir}")
+        return mp, fills, tables["positions"], log
+    if accounting_schema != "legacy":
+        raise ValueError(f"unsupported accounting schema: {accounting_schema}")
     ex = build_executions(fills[fills["self_trade"] == 0])
     mk = mp.set_index("condition_id")
     rows = []
@@ -381,6 +399,9 @@ def run_tests(tests, TD):
 
 def main():
     cfg = load_config()
+    if "--phase1b" in sys.argv:
+        build_pre(cfg["paths"], accounting_schema=SCHEMA_VERSION)
+        return
     D = build_design2(cfg)
     P, M, O, late_cut = D["P"], D["M"], D["O"], D["late_cut"]
     mp, blog, sk_pre, lab, markets, pos = D["mp"], D["blog"], D["sk_pre"], D["lab"], D["markets"], D["pos"]
