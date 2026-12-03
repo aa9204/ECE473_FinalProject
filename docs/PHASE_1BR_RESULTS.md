@@ -20,7 +20,9 @@ inventory:
 - Saved market lists: US 134, Non-US 197, GE 120, pre-period 22.
 - Legacy US, Non-US, and GE fills, executions, and positions were preserved
   in the sibling worktree.
-- No live API request or collector was run.
+- No live API request or collector was run during the original Phase 1B-R
+  reconstruction. The later targeted pre-period recovery was performed only
+  after explicit authorization.
 
 The implementation diff against the Phase 1B starting commit
 `c65706ac7a118f5d9401c5dbaebf9695fbcdb8b8` changed 10 files and added the
@@ -110,9 +112,15 @@ All reconstructed rows carry `schema_version = "phase1b.v1"`. Token IDs are
 strings, timestamps are Unix seconds UTC, and fills/executions/positions use
 the shared manifest in `src/position_accounting.py`.
 
-The pre-period sample was not reconstructed. The offline pre-period attempt
-failed before reconstruction because all 22 cached market trade pairs
-(`__taker.jsonl` and `__all.jsonl`) are absent.
+The pre-period sample was initially unavailable. The offline attempt failed
+because all 22 cached market trade pairs (`__taker.jsonl` and `__all.jsonl`)
+were absent. They were subsequently recovered with a targeted collection of
+the 22 condition IDs in `markets_pre.csv`; no existing 451-market cache was
+collected or rewritten.
+
+The targeted pull created 22 `.done` markers and reconstructed
+75,473 fills, 73,090 executions, 8,529 wallet-market positions, and 12,208
+position episodes under `data/processed/corrected/phase1b.v1/pre/`.
 
 Machine-readable reconciliation is saved in:
 
@@ -126,7 +134,7 @@ Machine-readable reconciliation is saved in:
 | US | 134 | 24,553 | 506,581 | 492,231 | 67,054 | 96,696 | 67,054 |
 | Non-US | 197 | 53,136 | 869,130 | 833,126 | 104,975 | 141,269 | 104,975 |
 | GE | 120 | 5,847 | 267,827 | 259,191 | 35,244 | 68,146 | 35,244 |
-| Pre-period | 22 | unavailable | unavailable | unavailable | unavailable | unavailable | unavailable |
+| Pre-period | 22 | 5,491 | 75,473 | 73,090 | 8,529 | 12,208 | Not preserved as legacy |
 
 The real-data smoke reconstructed 2 Non-US markets, 2,850 fills, 2,713
 executions, and 485 wallet-market positions.
@@ -143,6 +151,7 @@ discrepancies at the sample level.
 | US | 1,848 | 1,890 | 42 | 390 | 133 | $775,519.88 |
 | Non-US | 2,571 | 2,612 | 41 | 483 | 190 | $3,748,915.71 |
 | GE | 640 | 683 | 43 | 144 | 115 | $259,162.82 |
+| Pre-period | 505 | 524 | 19 | 287 | 22 | $370,899.97 |
 
 The path criterion flags 42 US, 41 Non-US, and 43 GE positions that the
 terminal-only check missed. These are observed-path incompleteness findings,
@@ -178,6 +187,7 @@ sign proxy:
 | US | 10.38% | 1,509 | 129 |
 | Non-US | 6.78% | 2,257 | 182 |
 | GE | 19.42% | 482 | 120 |
+| Pre-period | 8.91% | 556 | 21 |
 
 The largest build quantity share and HHI distributions remain concentrated:
 corrected median HHI was 1.0 for US and Non-US and 0.902 for GE. Median
@@ -245,8 +255,8 @@ separately approved corrected-analysis route.
 - Same-timestamp hashes are not proven chain execution order. The
   reverse-hash sensitivity is bounded and should not be interpreted as a
   definitive alternative history.
-- Pre-period reconstruction is unavailable because the required cache files are
-  absent, not because of a reconstruction error.
+- Pre-period reconstruction required a targeted collection because its
+  cache was absent. The original 451-market caches were not touched.
 - Fee, transfer, split, merge, redemption, and reward coverage is insufficient
   for net economic conclusions.
 
@@ -256,10 +266,10 @@ are needed to infer the corrected result from the aggregate diagnostics.
 
 ## 10. Readiness recommendation
 
-The accounting foundation is ready for Phase 1C **for US, Non-US, and GE
-accounting reconciliation and point-in-time investigation**, not for net-return
-estimation or Test B re-estimation. It is not ready for the pre-period sample
-until the 22 required raw cache pairs are available. The path-incomplete
+The accounting foundation is ready for Phase 1C **for US, Non-US, GE, and
+pre-period accounting reconciliation and point-in-time investigation**, not
+for net-return estimation or Test B re-estimation. Fee, transfer, split,
+merge, redemption, and reward coverage remains insufficient. Path-incomplete
 positions should be quantified as uncertainty and sensitivity cases rather
 than automatically excluded.
 
@@ -279,7 +289,6 @@ only after that foundation is approved.
    permutation inference.
 4. Quantify sensitivity to path-incomplete positions and same-timestamp
    tie conventions without silently excluding records.
-5. Compare US, Non-US, and GE results separately and keep the pre-period
-   sample excluded until caches are restored.
+5. Compare US, Non-US, GE, and pre-period results separately.
 6. Do not re-estimate Q1 or active hypotheses until corrected position and
    timestamp coverage pass Phase 1C review.
