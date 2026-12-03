@@ -42,17 +42,36 @@ the active eligibility rule.
 
 Fixed-pre overlap is 168 US, 176 Non-US, and 117 GE wallets.
 
-### 2.3 Null and dependence
+### 2.3 Null, p-values, and dependence
 
-Rank-persistence inference uses 500 event-block bootstrap draws for the
-primary continuity tables. Linked contracts are retained within their
-`event_slug` cluster. Finite label-permutation p-values use
-`(1 + exceedances)/(1001)` and are never reported as exactly zero.
+The reported `rho_analytical_positive_p` is the nominal one-sided normal
+approximation used by the legacy Q1 helper, calculated from the signed
+Spearman statistic. It assumes independent wallet observations and is
+reported as a reference, not the primary inference.
 
-The label permutation holds test outcomes and wallet positions fixed and
-permutes skill labels; it is a finite-simulation diagnostic, not a direct
-linked-market outcome simulation. It does not claim to establish private
-information.
+The positive-alternative permutation test is separate. It holds the eligible
+wallet-level outcomes fixed, permutes the wallet skill labels, and recomputes
+Spearman rho for 1,000 draws. Its p-value is the upper-tail finite estimate
+`(1 + # draws >= observed)/(1,001)`. Ties count as exceedances; non-finite
+draws are excluded and their valid count is reported. Lower-tail and
+two-sided finite p-values are also saved. This is a label-exchangeability
+test of positive association, not a linked-outcome simulation or proof of
+private information.
+
+The 500 event-block bootstrap draws provide percentile uncertainty intervals,
+not null-hypothesis p-values. Each draw samples `event_slug` clusters with
+replacement and duplicates a selected cluster once for every draw occurrence.
+Wallet-level ROI, skill-score aggregation, and Spearman rho are recomputed
+from those rows; the original minimum-history eligibility set is held fixed.
+Linked contracts therefore remain together, while repeated draws are not
+silently collapsed. The saved inference table reports valid draw counts,
+means, standard deviations, extrema, quantiles, and the 95% percentile
+interval. Ordinary bootstrap tail mass is not interpreted as a p-value.
+This event-cluster bootstrap does not fully model crossed dependence from
+the same wallet appearing in multiple events. The wallet-label permutation
+and nominal analytical p-values likewise rely on wallet-label exchangeability
+or independent-wallet approximations; interpret them alongside the event
+bootstrap, not as dependence-robust definitive tests.
 
 ### 2.4 Markouts
 
@@ -75,35 +94,67 @@ collection integrity remain limitations.
 
 ### 3.1 Fixed specifications
 
-| Sample/specification | Spearman rho | 95% event-bootstrap CI | One-sided p | Finite permutation p | High-low gap | Wallets | Events |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| US fixed resolution split, gross ROI | -0.042 | [-0.103, 0.163] | 0.131 | 0.871 | +0.445 | 702 | 40 |
-| Non-US fixed resolution split, gross ROI | 0.348 | [0.224, 0.416] | <0.001 | 0.001 | +0.372 | 448 | 61 |
-| GE fixed pre-period, gross ROI | 0.117 | [-0.012, 0.296] | 0.121 | 0.110 | +0.059 | 100 | 85 |
+| Sample/specification | rho | 95% event-bootstrap CI | Positive-label permutation p | Clipped high-low ROI gap (95% event-bootstrap CI) | Wallets | Events |
+|---|---:|---:|---:|---:|---:|---:|
+| US Design 1 fixed resolution split | -0.119 | [-0.197, 0.135] | 0.993 | +0.032 [-0.173, 0.165] | 472 | 40 |
+| Non-US fixed resolution split | 0.427 | [0.330, 0.504] | 0.001 | +0.416 [0.298, 0.520] | 266 | 61 |
+| US Design 2 fixed pre-period | 0.050 | [-0.097, 0.213] | 0.336 | -0.227 [-0.378, 0.191] | 94 | 74 |
+| GE fixed pre-period EB (exploratory) | 0.306 | [0.077, 0.486] | 0.012 | +0.224 [0.007, 0.439] | 58 | 85 |
 
-The fixed US result is negative and inconclusive. The fixed Non-US result
-remains positive with a positive high-low gap. The fixed GE evidence is
-positive in point estimate but does not clear the preregistered positive
-threshold at event-clustered bootstrap uncertainty.
+The positive Non-US fixed-split result remains supported. The corrected US
+Design 1 and Design 2 fixed specifications do not support positive
+persistence. The GE fixed-pre-period result is positive after the chronology
+restriction, but is an additional exploratory specification, not the
+preregistered GE Q1 label construction; it should not be substituted for that
+hypothesis.
 
 ### 3.2 Rolling point-in-time specifications
 
-| Sample/specification | Spearman rho | 95% event-bootstrap CI | One-sided p | High-low gap | Wallets | Events |
-|---|---:|---:|---:|---:|---:|---:|
-| US rolling gross EB | -0.082 | [-0.138, 0.056] | 0.001 | -0.388 | 1,315 | 74 |
-| Non-US rolling gross EB | 0.020 | [-0.057, 0.083] | 0.258 | -0.008 | 1,057 | 71 |
-| GE rolling gross EB | 0.123 | [-0.048, 0.136] | 0.052 | -0.082 | 175 | 85 |
+| Sample/specification | rho | Nominal analytical positive-tail p | Positive-label permutation p | 95% event-bootstrap CI | Clipped high-low gap (95% event-bootstrap CI) | Wallets | Events |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| US rolling gross EB | -0.082 | 0.999 | 0.996 | [-0.106, 0.055] | -0.078 [-0.135, -0.001] | 1,315 | 74 |
+| Non-US rolling gross EB | 0.020 | 0.258 | 0.261 | [-0.031, 0.089] | +0.003 [-0.045, 0.075] | 1,057 | 71 |
+| GE rolling gross EB | 0.123 | 0.052 | 0.056 | [-0.011, 0.149] | -0.082 [-0.196, 0.006] | 175 | 85 |
 
-For US the negative rolling coefficient is accompanied by a negative
-high-low gap. It does not support persistence. For Non-US, the rolling
-gross estimate is near zero despite the positive fixed-resolution result.
-For GE, the rolling estimate is positive but uncertain and has a negative
-high-low gap.
+The earlier US rolling p-value of `0.001` was incorrect for the prespecified
+positive alternative. `normal_one_sided_p` applied `abs(rho)` before
+calculating the upper-tail normal probability; the observed negative rho was
+therefore treated as positive. The corrected signed analytical p-value is
+`0.999`. The independent finite label-permutation p-value is `0.996`.
+Neither supports positive persistence. The event-bootstrap interval is
+uncertainty around the estimate, not the source of the original p-value.
+
+The earlier bootstrap also selected rows using event membership, which
+collapsed repeated draws of the same event. The corrected bootstrap retains
+each sampled event occurrence separately; this changes the interval to
+`[-0.106, 0.055]`.
+
+The Non-US rolling gross estimate is near zero despite the positive fixed
+resolution result. GE rolling evidence is positive but uncertain and the
+high-low gap is negative.
 
 Entry-price-style-adjusted rolling scores were not estimable in all three
 samples: the point-in-time residual specification produced no rank
 variation in the available corrected data. This is reported as
 not estimable, not as a negative or positive result.
+
+The collapse is caused by the estimator rather than an implementation
+fallback. Across the 516 eligible pre-period wallets and 8,024 adjusted
+position observations, the observed between-wallet variance is 55.024,
+slightly below the mean estimated sampling variance of 55.809. The
+empirical-Bayes estimate therefore sets `tau^2` to zero, yielding zero
+reliability for every wallet and one distinct score. For the rolling
+decision-score rows, more than 99.99% are tied. Adjusted raw returns are
+highly skewed (SD 6.057; maximum 498.349), so noisy sampling variance
+dominates. We do not force a positive prior variance or manufacture ranks.
+
+The score files contain 215,284 US, 295,044 Non-US, and 41,256 GE scored
+decision rows; each sample has one distinct score. After matching corrected
+evaluation positions, the score has no variation across 1,266 US wallets
+(73 events), 710 Non-US wallets (50 events), and 132 GE wallets (85 events).
+These are not estimable persistence correlations. The shared pre-period
+outcome-availability cutoff is 2026-04-29 22:16:38 UTC; score-decision rows
+after that cutoff number 197,588 US, 96,036 Non-US, and 34,727 GE.
 
 ## 4. A1, B, and C24h
 
@@ -112,11 +163,11 @@ not estimable, not as a negative or positive result.
 The rolling point-in-time score was matched to position `entry_ts`.
 Differences below are descriptive high-minus-low tercile comparisons.
 
-| Sample | A1 high-low entry life | B corrected build quantity high-low | Eligible positions | Events |
+| Sample | A1 high-low entry life | B corrected build HHI high-low | Eligible positions | Events |
 |---|---:|---:|---:|---:|
-| US | +0.042 | -480.540 | 18,635 | 74 |
-| Non-US | +0.156 | +422.218 | 13,676 | 71 |
-| GE | +0.412 | +417.234 | 3,688 | 85 |
+| US | +0.042 | +0.018 | 18,635 | 74 |
+| Non-US | +0.156 | +0.037 | 13,676 | 71 |
+| GE | +0.412 | +0.004 | 3,688 | 85 |
 
 These results do not establish the sign of an active A1 or B verdict.
 They show the correct position/build fields can be routed through the
@@ -139,16 +190,17 @@ not provide a uniform positive signal.
 
 | Test | Original result | Corrected result | Coverage | Conclusion change |
 |---|---|---|---|---|
-| US Q1 EB | -0.028 rho; -0.017 gap | -0.042 fixed; -0.082 rolling | 702 fixed; 1,315 rolling | No positive conclusion |
-| Non-US Q1 EB | 0.509 rho; 0.398 gap | 0.348 fixed; 0.372 fixed gap; 0.020 rolling | 448 fixed; 1,057 rolling | Fixed persistence remains positive; rolling weakens |
-| GE raw Q1 | 0.358 rho; 0.015 gap | 0.117 fixed-pre rho; +0.059 gap | 100 wallets | Weakens to inconclusive |
-| GE EB Q1 | 0.091 rho; -0.009 gap | 0.123 rolling gross rho | 175 wallets | Remains inconclusive |
+| US Design 1 Q1 | Historical EB rho -0.028; gap -0.017 | Fixed rho -0.119; rolling rho -0.082 | 472 fixed; 1,315 rolling wallets | No positive persistence |
+| US Design 2 Q1 | Raw skill_t rho 0.130; gap -0.159 | Fixed-pre EB rho 0.050; gap -0.227 | 94 chronology-eligible wallets | No positive persistence |
+| Non-US Q1 | Historical EB rho 0.509; gap 0.398 | Fixed rho 0.427; gap 0.416; rolling rho 0.020 | 266 fixed; 1,057 rolling wallets | Fixed evidence remains positive; rolling weakens |
+| GE Q1 | Historical score rho 0.358; gap 0.015 | Rolling gross rho 0.123; gap -0.082 | 175 rolling wallets | No robust positive rolling evidence |
+| GE fixed-pre EB (exploratory) | Not previously estimated | rho 0.306; gap 0.224 | 58 chronology-eligible wallets | Positive association in additional spec |
 
 These comparisons do not attribute change to one correction without
 supporting diagnostics. Plausible contributors include corrected
-completeness filters, gross rather than legacy return fields, pre-period
-score overlap, entry-timestamp joins, event-block uncertainty, and reduced
-style-adjusted rank variation.
+completeness filters, gross rather than legacy return fields, training
+outcome availability restrictions, entry-timestamp joins, event-block
+resampling, and reduced style-adjusted rank variation.
 
 ## 6. Robustness
 
@@ -158,6 +210,11 @@ style-adjusted rank variation.
 - **Fixed versus rolling:** fixed resolution-split and fixed pre-period
   estimates remain the clearest positive evidence only for the Non-US
   fixed split. Rolling estimates are weaker.
+- **Fixed training chronology:** fixed specifications retain only evaluation
+  positions entered strictly after the latest training outcome used for that
+  wallet's score. Among scored evaluation positions, eligible versus
+  excluded counts are US Design 1 5,821/4,581; Non-US 3,386/4,820; US
+  Design 2 2,550/2,940; GE fixed-pre 2,066/1,575.
 - **Minimum history:** Phase 1C minimum-history diagnostics remain
   applicable. Three-market rolling coverage is lower in sparse samples.
 - **Accounting:** complete-position and positive gross-capital filters
@@ -173,14 +230,14 @@ style-adjusted rank variation.
 ## 7. Stage 1 conclusion
 
 The corrected evidence supports persistent economic performance in the
-**fixed-resolution Non-US sample**: rho is 0.348 with a positive 95%
-event-bootstrap interval and a +0.372 high-low gross-ROI gap. That result
-is persistent across the fixed accounting and label-permutation checks.
+**fixed-resolution Non-US sample**: rho is 0.427 with a positive 95%
+event-bootstrap interval and a +0.416 clipped high-low gross-ROI gap. The
+positive-alternative label permutation p-value is 0.001.
 
-The evidence does **not** establish persistent skill in the corrected US
-or GE fixed/rolling specifications. The US rolling result is negative, and
-GE rolling and fixed-pre estimates are positive only at uncertain
-point estimates.
+The corrected US Design 1, US Design 2, and GE rolling specifications do
+not support positive persistence. The additional GE fixed-pre-period EB
+specification is positive after point-in-time filtering, but it is
+exploratory and does not replace the preregistered GE Q1 specification.
 
 The Stage 1 conclusion is therefore:
 
@@ -189,7 +246,11 @@ The Stage 1 conclusion is therefore:
 - **Predictive or informational advantage:** not established. Persistence
   may reflect betting style, correlated outcomes, market structure, or
   market selection.
-- **US and GE:** insufficient to establish wallet-level skill beyond luck.
+- **US:** insufficient to establish persistent wallet-level skill beyond
+  luck under either fixed or rolling corrected specifications.
+- **GE:** rolling evidence is inconclusive; the exploratory fixed-pre score
+  is positively associated with subsequent gross performance, but does not
+  by itself establish the preregistered GE skill hypothesis.
 
 Validated specifications reasonably reusable in later phases are:
 
@@ -207,7 +268,7 @@ as standalone informational-advantage evidence.
 The focused Phase 1E, Phase 1D, Phase 1C, and Phase 1B suites pass:
 
 ```text
-38 passed
+42 passed
 ```
 
 Phase 1E real-data outputs were generated without live recollection.
