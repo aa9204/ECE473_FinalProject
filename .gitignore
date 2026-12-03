@@ -22,3 +22,23 @@ output/audit/
 # Decision-level rolling skill outputs are large generated artifacts.
 output/phase1c/*_rolling_skill*.csv
 output/phase1c/*_rolling_style_skill*.csv
+
+# Local archives and bulky generated analysis artifacts.
+data/*.zip
+data/**/*.zip
+data/*.tar
+data/**/*.tar
+data/*.tar.gz
+data/**/*.tar.gz
+data/*.tgz
+data/**/*.tgz
+output/**/*.csv.gz
+output/**/*.parquet
+output/**/*.feather
+output/**/*.arrow
+output/**/*.pkl
+output/**/*.pickle
+output/**/*.zip
+output/**/*.tar
+output/**/*.tar.gz
+output/**/*.tgz
