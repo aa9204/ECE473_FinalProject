@@ -463,8 +463,13 @@ def render_html(payload: dict[str, Any], template_path: Path, out_path: Path) ->
 
 
 def main() -> None:
-    template_path = ROOT / "src" / "catch_me_template.html"
-    out_path = ROOT / "output" / "adversarial" / "game" / "catch_me_if_you_can.html"
+    use_v2 = "--v2" in sys.argv
+    if use_v2:
+        template_path = ROOT / "src" / "catch_me_template_v2.html"
+        out_path = ROOT / "output" / "adversarial" / "game" / "catch_me_if_you_can_v2.html"
+    else:
+        template_path = ROOT / "src" / "catch_me_template.html"
+        out_path = ROOT / "output" / "adversarial" / "game" / "catch_me_if_you_can.html"
     payload = build_game_payload()
     written = render_html(payload, template_path, out_path)
     print(f"Wrote standalone game to {written} ({written.stat().st_size / 1024:.1f} KB)")

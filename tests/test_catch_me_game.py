@@ -102,3 +102,141 @@ def test_render_html_injects_payload_cleanly(tmp_path: Path) -> None:
     txt = out.read_text(encoding="utf-8")
     assert "/*__GAME_DATA_JSON__*/" not in txt
     assert json.dumps(payload, separators=(",", ":")) in txt
+
+
+def test_v2_template_constraints_and_privacy() -> None:
+    from build_catch_me_game import SELECTED_SUBJECTS
+
+    tpl = (ROOT / "src" / "catch_me_template_v2.html").read_text(encoding="utf-8")
+    assert "http://" not in tpl and "https://" not in tpl
+    for marker in [
+        "CATCH ME IF YOU CAN",
+        "Quick Demo",
+        "Two-Player Challenge",
+        "How to Play",
+        "Presentation Mode",
+        "Historically High-Ranked",
+        "Matched Ordinary",
+        "GHOST DETECTED",
+        "NEVER CLASSIFIED",
+        "ROUND IN PROGRESS",
+        "Lock Ghost &amp; Pass to Hunter",
+    ]:
+        assert marker in tpl, f"Missing UI element: {marker}"
+
+    v2_out = ROOT / "output" / "adversarial" / "game" / "catch_me_if_you_can_v2.html"
+    if v2_out.exists():
+        html = v2_out.read_text(encoding="utf-8")
+        for s in SELECTED_SUBJECTS:
+            assert s["wallet"] not in html, f"Leaked wallet {s['wallet']} in v2 HTML"
+
+
+def test_v1_v2_simulation_exact_parity_via_node() -> None:
+    import re
+    import shutil
+    import subprocess
+
+    node_bin = shutil.which("node")
+    v1_path = ROOT / "output" / "adversarial" / "game" / "catch_me_if_you_can.html"
+    v2_path = ROOT / "output" / "adversarial" / "game" / "catch_me_if_you_can_v2.html"
+    if not node_bin or not v1_path.exists() or not v2_path.exists():
+        return
+
+    def _extract_bundle(path: Path) -> tuple[str, str]:
+        txt = path.read_text(encoding="utf-8")
+        m_data = re.search(r'<script id="game-data" type="application/json">(.*?)</script>', txt, re.S)
+        m_js = re.search(r'<script>\s*const GAME_DATA = .*?function simulateTimeline\(\) \{.*?\n\}\n', txt, re.S)
+        assert m_data and m_js, f"Could not extract script from {path}"
+        return m_data.group(1), m_js.group(0).replace("<script>", "")
+
+    d1, js1 = _extract_bundle(v1_path)
+    d2, js2 = _extract_bundle(v2_path)
+    assert json.loads(d1) == json.loads(d2), "Embedded JSON payloads differ between v1 and v2!"
+
+    # Run identical grid of configurations in Node for both v1 and v2 engines
+    driver = r"""
+    const vm = require("vm");
+    const fs = require("fs");
+    function runEngine(dataJson, engineSrc) {
+      let curQuantile = "p90";
+      let curMinK = 3;
+      let curEst = "roi_t";
+      let curStrat = "resolved";
+      let curCost = 50;
+      const DATA_OBJ = JSON.parse(dataJson);
+      const ctx = {
+        document: {
+          getElementById(id) {
+            if (id === "quantileSelect") return { value: curQuantile };
+            if (id === "minKSelect") return { value: String(curMinK) };
+            if (id === "estimatorSelect") return { value: curEst };
+            if (id === "ghostStrategySelect") return { value: curStrat };
+            if (id === "budgetInput") return { value: String(ctx.state.budget) };
+            if (id === "idCostInput") return { value: String(curCost) };
+            return { textContent: dataJson };
+          }
+        },
+        recomputeAndRender() {},
+        stopPlay() {},
+        Math, Number, String, Array, Object, Set, JSON, isFinite, parseInt, parseFloat,
+      };
+      const cleanSrc = engineSrc
+        .replace(/const GAME_DATA = .*?;/, "var GAME_DATA = " + dataJson + ";")
+        .replace(/\blet state =/, "var state =");
+      vm.runInNewContext(cleanSrc, ctx);
+
+      const results = [];
+      for (let sIdx = 0; sIdx < DATA_OBJ.subjects.length; sIdx++) {
+        for (const strat of ["single", "entered", "resolved", "score"]) {
+          for (const est of ["roi_t", "eb_skill", "raw_mean_roi"]) {
+            for (const mk of [2, 3, 5, 10]) {
+              for (const q of ["p80", "p90", "p95"]) {
+                for (const budget of [1, 3, 6]) {
+                  ctx.state.subjectIdx = sIdx;
+                  ctx.state.budget = budget;
+                  curStrat = strat;
+                  curEst = est;
+                  curMinK = mk;
+                  curQuantile = q;
+                  ctx.applyGhostStrategy();
+                  const sim = ctx.simulateTimeline();
+                  const scores = sim.events.map(e => e.pit ? [e.pit.score, e.pit.thresh, e.pit.status, e.pit.n] : null);
+                  results.push({
+                    sIdx, strat, est, mk, q, budget,
+                    assignments: ctx.state.assignments.slice(),
+                    firstDetectTs: sim.firstDetectTs,
+                    capExposed: sim.capExposed,
+                    fracCapExposed: sim.fracCapExposed,
+                    usedIdsCount: sim.usedIdsCount,
+                    totalIdCost: sim.totalIdCost,
+                    nEligEvents: sim.nEligEvents,
+                    nClassEvents: sim.nClassEvents,
+                    scores,
+                  });
+                }
+              }
+            }
+          }
+        }
+      }
+      return results;
+    }
+    const [d1, j1, d2, j2] = JSON.parse(fs.readFileSync(0, "utf8"));
+    const r1 = runEngine(d1, j1);
+    const r2 = runEngine(d2, j2);
+    if (r1.length !== r2.length) throw new Error("Length mismatch");
+    for (let i = 0; i < r1.length; i++) {
+      if (JSON.stringify(r1[i]) !== JSON.stringify(r2[i])) {
+        throw new Error("Mismatch at config " + i + ": " + JSON.stringify(r1[i]) + " vs " + JSON.stringify(r2[i]));
+      }
+    }
+    console.log("PARITY_OK:" + r1.length);
+    """
+    proc = subprocess.run(
+        [node_bin, "-e", driver],
+        input=json.dumps([d1, js1, d2, js2]),
+        text=True,
+        capture_output=True,
+    )
+    assert proc.returncode == 0, f"Node failed:\n{proc.stderr}\n{proc.stdout}"
+    assert "PARITY_OK:2592" in proc.stdout, proc.stdout
