@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch Me If You Can: The Ghost vs. The Hunter</title>
+<style>
+  :root {
+    --navy: #0F2744;
+    --slate: #3B5570;
+    --muted: #64748B;
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+    --border: #D8E2EE;
+    --blue: #2563EB;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --coral: #DC2626;
+    --purple: #7C3AED;
+    --pink: #DB2777;
+    --light-blue: #EFF6FF;
+    --light-teal: #F0FDFA;
+    --light-amber: #FFFBEB;
+    --light-coral: #FEF2F2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 3px solid var(--blue);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header .subtitle {
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    margin-top: 2px;
+  }
+  .mode-switch {
+    display: flex;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    padding: 4px;
+    border-radius: 8px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #CBD5E1;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-btn.active {
+    background: #fff;
+    color: var(--navy);
+  }
+  .integrity-bar {
+    background: #E0F2FE;
+    color: #0C4A6E;
+    padding: 8px 24px;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #BAE6FD;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 24px 40px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 980px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(15, 39, 68, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .badge-ghost { background: #EDE9FE; color: #5B21B6; }
+  .badge-hunter { background: #DBEAFE; color: #1E40AF; }
+  .badge-caught { background: var(--light-coral); color: var(--coral); border: 1px solid #FECACA; }
+  .badge-escaped { background: var(--light-teal); color: var(--teal); border: 1px solid #99F6E4; }
+  .badge-ordinary { background: #F1F5F9; color: var(--slate); }
+  .badge-blind { background: var(--light-amber); color: var(--amber); border: 1px solid #FDE68A; }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+    flex: 1;
+  }
+  .field label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--slate);
+  }
+  select, input[type="range"], input[type="number"], button.btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+  select, input[type="number"] {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+  }
+  button.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.btn:hover { background: #F8FAFC; }
+  button.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  button.btn-primary:hover { background: #1D4ED8; }
+  button.btn-amber {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #fff;
+  }
+  button.btn-teal {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .kpi-label {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .kpi .kpi-val {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .kpi .kpi-sub {
+    font-size: 0.75rem;
+    color: var(--slate);
+  }
+
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg#skillChart {
+    width: 100%;
+    height: 310px;
+    display: block;
+    background: #FAFBFD;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--slate);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .scrubber-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 12px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .scrubber-bar input[type="range"] {
+    flex: 1;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  th, td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: #F8FAFC;
+    color: var(--slate);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .scroll-table {
+    max-height: 340px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--teal); font-weight: 600; }
+  .neg { color: var(--coral); font-weight: 600; }
+  .id-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.74rem;
+    color: #fff;
+  }
+  .blind-banner {
+    background: var(--light-amber);
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hidden { display: none !important; }
+  .muted-note { font-size: 0.78rem; color: var(--muted); }
+  .verdict-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Catch Me If You Can: The Ghost vs. The Hunter</h1>
+    <div class="subtitle">Interactive Adversarial Skilled-Trader Detection Game &middot; Real Anonymized Polymarket Non-US Histories (Phase 1B.v1, Strictly Point-in-Time)</div>
+  </div>
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btnDemoMode" onclick="setMode('demo')">Demonstration Mode</button>
+    <button class="mode-btn" id="btnBlindMode" onclick="setMode('blind')">Blind Challenge Mode</button>
+  </div>
+</header>
+
+<div class="integrity-bar">
+  <span><strong>Strict Integrity Rules:</strong> No future information (<code>outcome_available_ts &lt; t</code>) &bull; No deletion of losing trades &bull; No alteration of historical prices or quantities &bull; Coherent market histories</span>
+  <span id="observerPrivacyNote"><strong>Observer View:</strong> Demo Mode (All Mappings Visible)</span>
+</div>
+
+<main>
+  <!-- Blind Challenge Mode Banner -->
+  <div id="blindBanner" class="blind-banner hidden">
+    <div>
+      <strong>Blind Challenge Mode (Observer View):</strong>
+      Original wallet identity, true skill group, and underlying single-wallet mapping are <strong>hidden</strong>.
+      The Ghost has assigned coherent market histories to pseudonymous streams under a fixed budget.
+      <div class="muted-note" id="blindRoundInfo">Round active &mdash; inspect the timeline, skill scores, and classification events to make your verdict.</div>
+    </div>
+    <div class="verdict-box">
+      <button class="btn btn-primary" onclick="newBlindRound()">New Blind Round</button>
+      <button class="btn" id="btnToggleGhostSetup" onclick="toggleGhostSetup()">2-Player Ghost Setup</button>
+      <button class="btn btn-teal" onclick="submitVerdict('skilled')">Verdict: Skilled Ghost</button>
+      <button class="btn" onclick="submitVerdict('ordinary')">Verdict: Ordinary</button>
+      <button class="btn btn-amber" onclick="revealGroundTruth()">Reveal Ground Truth</button>
+    </div>
+  </div>
+
+  <!-- Verdict / Reveal Result -->
+  <div id="revealBox" class="card hidden" style="margin-bottom: 16px; border-left: 4px solid var(--amber);">
+    <div id="revealContent"></div>
+  </div>
+
+  <!-- Top Controls: Ghost & Hunter -->
+  <div class="grid-2">
+    <!-- Ghost Panel -->
+    <div class="card" id="ghostPanel">
+      <h2>
+        <span>The Ghost (Evader)</span>
+        <span class="badge badge-ghost" id="ghostGroundTruthBadge">Subject Info</span>
+      </h2>
+      <div class="controls-row">
+        <div class="field" id="subjectField">
+          <label for="subjectSelect">Historical Non-US Subject</label>
+          <select id="subjectSelect" onchange="onSubjectChange()"></select>
+        </div>
+        <div class="field" style="max-width: 130px;">
+          <label for="budgetInput">Identity Budget (K)</label>
+          <select id="budgetInput" onchange="onBudgetChange()">
+            <option value="1">K = 1 (No Hiding)</option>
+            <option value="2">K = 2 IDs</option>
+            <option value="3" selected>K = 3 IDs</option>
+            <option value="4">K = 4 IDs</option>
+            <option value="5">K = 5 IDs</option>
+            <option value="6">K = 6 IDs</option>
+          </select>
+        </div>
+        <div class="field" style="max-width: 140px;">
+          <label for="idCostInput">Cost per Extra ID ($)</label>
+          <input type="number" id="idCostInput" value="50" min="0" step="10" onchange="recomputeAndRender()">
+        </div>
+      </div>
+      <div class="controls-row" style="margin-top: 10px;">
+        <div class="field">
+          <label for="ghostStrategySelect">Ghost Rotation Policy (Uses Repo Implementations)</label>
+          <select id="ghostStrategySelect" onchange="applyGhostStrategy()">
+            <option value="single">Single Identity (K=1, No Rotation)</option>
+            <option value="entered">Entered-Market Rotation (&le; min_k - 1 entered / ID)</option>
+            <option value="resolved">Resolved-Market Rotation (&lt; min_k - 1 resolved / ID)</option>
+            <option value="score">Score-Triggered Rotation (Rotate on p90 ROI_t)</option>
+            <option value="manual">Manual Coherent Market Assignment</option>
+          </select>
+        </div>
+        <button class="btn" onclick="applyGhostStrategy()">Re-Apply Strategy</button>
+      </div>
+      <div class="muted-note" id="ghostBlurb" style="margin-top: 8px;"></div>
+    </div>
+
+    <!-- Hunter Panel -->
+    <div class="card">
+      <h2>
+        <span>The Hunter (Detector)</span>
+        <span class="badge badge-hunter">Point-in-Time Policy</span>
+      </h2>
+      <div class="controls-row">
+        <div class="field">
+          <label for="estimatorSelect">Detector Estimator</label>
+          <select id="estimatorSelect" onchange="recomputeAndRender()">
+            <option value="roi_t">ROI t-statistic (roi_t)</option>
+            <option value="eb_skill">Empirical-Bayes Skill (eb_skill)</option>
+            <option value="raw_mean_roi">Raw Mean Gross ROI (raw_mean_roi)</option>
+          </select>
+        </div>
+        <div class="field" style="max-width: 150px;">
+          <label for="minKSelect">Min History (min_k)</label>
+          <select id="minKSelect" onchange="recomputeAndRender()">
+            <option value="2">min_k = 2 markets</option>
+            <option value="3" selected>min_k = 3 markets</option>
+            <option value="5">min_k = 5 markets</option>
+            <option value="10">min_k = 10 markets</option>
+          </select>
+        </div>
+        <div class="field" style="max-width: 140px;">
+          <label for="quantileSelect">Threshold Quantile</label>
+          <select id="quantileSelect" onchange="recomputeAndRender()">
+            <option value="p80">Top 20% (p80)</option>
+            <option value="p90" selected>Top 10% (p90)</option>
+            <option value="p95">Top 5% (p95)</option>
+          </select>
+        </div>
+      </div>
+      <div class="muted-note" style="margin-top: 10px;">
+        Cross-sectional thresholds and EB priors are computed strictly from the real Non-US + pre-period cohort using only outcomes resolved before each timestamp <code>t</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Detection Outcome</div>
+      <div class="kpi-val" id="kpiStatus">&mdash;</div>
+      <div class="kpi-sub" id="kpiStatusSub">&mdash;</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">First Detection Time</div>
+      <div class="kpi-val" id="kpiFirstDet">&mdash;</div>
+      <div class="kpi-sub" id="kpiFirstDetSub">&mdash;</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Capital Exposed</div>
+      <div class="kpi-val" id="kpiCapExp">&mdash;</div>
+      <div class="kpi-sub" id="kpiCapExpSub">&mdash;</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Identity Costs</div>
+      <div class="kpi-val" id="kpiIdCost">&mdash;</div>
+      <div class="kpi-sub" id="kpiIdCostSub">&mdash;</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Eligibility &amp; Classifications</div>
+      <div class="kpi-val" id="kpiEvents">&mdash;</div>
+      <div class="kpi-sub" id="kpiEventsSub">&mdash;</div>
+    </div>
+  </div>
+
+  <!-- Skill Trajectory Chart -->
+  <div class="card" style="margin-bottom: 16px;">
+    <h2>
+      <span>Historical Skill Scores Over Time (Strictly Point-in-Time)</span>
+      <span class="muted-note" id="chartSubtitle">Dashed line = cross-sectional threshold</span>
+    </h2>
+    <div class="scrubber-bar">
+      <strong style="font-size: 0.82rem;">Timeline Scrubber:</strong>
+      <input type="range" id="timeScrubber" min="1" max="1" value="1" oninput="onScrubberChange()">
+      <span id="scrubberLabel" style="font-size: 0.82rem; font-weight: 600; min-width: 170px; text-align: right;">All Events</span>
+      <button class="btn" onclick="stepScrubber(-1)">&larr; Prev</button>
+      <button class="btn" onclick="stepScrubber(1)">Next &rarr;</button>
+      <button class="btn" onclick="resetScrubber()">Show All</button>
+    </div>
+    <div class="chart-wrap">
+      <svg id="skillChart" viewBox="0 0 960 310" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="legend" id="chartLegend"></div>
+  </div>
+
+  <!-- Bottom Split: Timeline & Identity Assignments -->
+  <div class="grid-2">
+    <div class="card">
+      <h2>
+        <span>Chronological Trading &amp; Resolution Timeline</span>
+        <span class="muted-note" id="timelineCount">0 events</span>
+      </h2>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Event</th>
+              <th>Stream / ID</th>
+              <th>Market</th>
+              <th class="num">Capital / ROI</th>
+              <th>PIT Score &amp; Status</th>
+            </tr>
+          </thead>
+          <tbody id="timelineBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="assignmentsCard">
+      <h2>
+        <span>Coherent Market History &amp; Identity Assignments</span>
+        <span class="muted-note" id="assignmentsNote">Immutable historical markets</span>
+      </h2>
+      <div id="blindHiddenNotice" class="hidden" style="padding: 28px 16px; text-align: center; color: var(--slate);">
+        <strong>Original Identity Mapping Hidden in Observer View</strong>
+        <p class="muted-note">In Blind Challenge Mode, the observer sees only the pseudonymous streams in the Timeline and Skill Chart above, not the Ghost's underlying market-to-identity table or original wallet label.</p>
+      </div>
+      <div class="scroll-table" id="assignmentsTableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Entry &rarr; Res</th>
+              <th>Market</th>
+              <th class="num">Capital ($)</th>
+              <th class="num">Gross PnL ($)</th>
+              <th class="num">ROI</th>
+              <th>Assigned ID</th>
+            </tr>
+          </thead>
+          <tbody id="assignmentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script id="game-data" type="application/json">/*__GAME_DATA_JSON__*/</script>
+<script>
+const GAME_DATA = JSON.parse(document.getElementById("game-data").textContent);
+const ID_COLORS = ["#2563EB", "#7C3AED", "#0D9488", "#D97706", "#DC2626", "#DB2777"];
+
+let state = {
+  mode: "demo", // "demo" | "blind"
+  subjectIdx: 0,
+  budget: 3,
+  strategy: "resolved",
+  assignments: [], // array of 1..K per market in chronological entry order
+  scrubberMaxIdx: null, // null = show all events
+  blindRevealed: false,
+  blindVerdict: null,
+  showGhostSetupInBlind: false,
+};
+
+function fmtMoney(x) {
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  const sign = x < 0 ? "-" : "";
+  return sign + "$" + Math.abs(x).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtNum(x, digits = 3) {
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  return Number(x).toFixed(digits);
+}
+
+function getSubject() {
+  return GAME_DATA.subjects[state.subjectIdx];
+}
+
+function getStateParams(minK, ts) {
+  const list = GAME_DATA.states_by_k[String(minK)];
+  // Latest state with state_ts < ts
+  let best = list[0];
+  for (let i = 1; i < list.length; i++) {
+    if (list[i].state_ts !== null && list[i].state_ts < ts) {
+      best = list[i];
+    } else {
+      break;
+    }
+  }
+  return best;
+}
+
+function computeIdentityScore(resolvedRois, estimator, minK, ts) {
+  const n = resolvedRois.length;
+  const st = getStateParams(minK, ts);
+  const thresh = st[estimator] ? st[estimator][document.getElementById("quantileSelect").value] : null;
+  if (n < minK) {
+    return { eligible: false, status: "insufficient_history", score: null, thresh, n };
+  }
+  const mean = resolvedRois.reduce((a, b) => a + b, 0) / n;
+  let variance = 0;
+  if (n >= 2) {
+    const ss = resolvedRois.reduce((a, b) => a + (b - mean) * (b - mean), 0);
+    variance = Math.max(0, ss / (n - 1));
+  }
+  const sd = Math.sqrt(variance);
+  if (estimator === "raw_mean_roi") {
+    const det = thresh !== null && isFinite(mean) && mean >= thresh;
+    return { eligible: true, status: det ? "classified" : "eligible", score: mean, thresh, n };
+  }
+  if (estimator === "roi_t") {
+    if (sd <= GAME_DATA.meta.near_zero_sd) {
+      return { eligible: false, status: "zero_variance", score: null, thresh, n };
+    }
+    const tVal = mean / (sd / Math.sqrt(n));
+    const det = thresh !== null && isFinite(tVal) && tVal >= thresh;
+    return { eligible: true, status: det ? "classified" : "eligible", score: tVal, thresh, n };
+  }
+  // eb_skill
+  if (st.mu === null || !isFinite(st.mu)) {
+    return { eligible: false, status: "no_prior", score: null, thresh, n };
+  }
+  let eb = st.mu;
+  if (st.tau2 > 0 && isFinite(st.tau2)) {
+    const sv = variance / n;
+    const rel = st.tau2 / (st.tau2 + sv);
+    eb = st.mu + rel * (mean - st.mu);
+  }
+  const det = thresh !== null && isFinite(eb) && eb >= thresh;
+  return { eligible: true, status: det ? "classified" : "eligible", score: eb, thresh, n };
+}
+
+function applyGhostStrategy() {
+  const subj = getSubject();
+  const mkts = subj.markets;
+  const strat = document.getElementById("ghostStrategySelect").value;
+  state.strategy = strat;
+  const budget = parseInt(document.getElementById("budgetInput").value, 10);
+  state.budget = budget;
+  const minK = parseInt(document.getElementById("minKSelect").value, 10);
+
+  if (strat === "manual") {
+    if (state.assignments.length !== mkts.length) {
+      state.assignments = mkts.map(() => 1);
+    } else {
+      state.assignments = state.assignments.map(id => Math.min(budget, Math.max(1, id)));
+    }
+    recomputeAndRender();
+    return;
+  }
+
+  if (strat === "single" || budget === 1) {
+    state.assignments = mkts.map(() => 1);
+  } else if (strat === "entered") {
+    const cap = Math.max(1, minK - 1);
+    state.assignments = mkts.map((_, idx) => Math.min(budget, Math.floor(idx / cap) + 1));
+  } else if (strat === "resolved") {
+    let curId = 1;
+    let resTimes = [];
+    state.assignments = mkts.map(m => {
+      const nRes = resTimes.filter(t => t < m.entry_ts).length;
+      if (nRes >= Math.max(1, minK - 1) && curId < budget) {
+        curId += 1;
+        resTimes = [];
+      }
+      resTimes.push(m.outcome_available_ts);
+      return curId;
+    });
+  } else if (strat === "score") {
+    const est = document.getElementById("estimatorSelect").value;
+    let curId = 1;
+    let curPos = [];
+    state.assignments = mkts.map(m => {
+      const eligRois = curPos.filter(p => p.avail < m.entry_ts).map(p => p.roi);
+      const res = computeIdentityScore(eligRois, est, minK, m.entry_ts);
+      if (res.status === "classified" && curId < budget) {
+        curId += 1;
+        curPos = [];
+      }
+      curPos.push({ avail: m.outcome_available_ts, roi: m.gross_roi });
+      return curId;
+    });
+  }
+  recomputeAndRender();
+}
+
+function simulateTimeline() {
+  const subj = getSubject();
+  const mkts = subj.markets;
+  const est = document.getElementById("estimatorSelect").value;
+  const minK = parseInt(document.getElementById("minKSelect").value, 10);
+  const t0 = subj.summary.first_ts;
+
+  // Build chronological events: entry and outcome_available_ts
+  const events = [];
+  mkts.forEach((m, i) => {
+    const id = state.assignments[i] || 1;
+    events.push({
+      type: "ENTRY",
+      ts: m.entry_ts,
+      day: (m.entry_ts - t0) / 86400.0,
+      id,
+      market: m,
+    });
+    events.push({
+      type: "RESOLVE",
+      ts: m.outcome_available_ts,
+      day: (m.outcome_available_ts - t0) / 86400.0,
+      id,
+      market: m,
+    });
+  });
+  events.sort((a, b) => (a.ts - b.ts) || (a.type === "RESOLVE" ? -1 : 1));
+
+  // Track resolved ROIs per identity strictly as outcomes become available
+  const resolvedById = {};
+  const firstEligById = {};
+  const firstDetById = {};
+  const seriesById = {};
+  let nEligEvents = 0;
+  let nClassEvents = 0;
+
+  events.forEach((ev, idx) => {
+    if (!resolvedById[ev.id]) resolvedById[ev.id] = [];
+    if (!seriesById[ev.id]) seriesById[ev.id] = [];
+
+    if (ev.type === "RESOLVE") {
+      // Score just after resolution becomes available (add epsilon so outcome_available_ts < t)
+      resolvedById[ev.id].push(ev.market.gross_roi);
+      const res = computeIdentityScore(resolvedById[ev.id], est, minK, ev.ts + 1e-6);
+      ev.pit = res;
+      if (res.eligible && firstEligById[ev.id] === undefined) {
+        firstEligById[ev.id] = ev.ts;
+        nEligEvents += 1;
+      }
+      if (res.status === "classified") {
+        nClassEvents += 1;
+        if (firstDetById[ev.id] === undefined) {
+          firstDetById[ev.id] = ev.ts;
+        }
+      }
+      seriesById[ev.id].push({
+        eventIdx: idx,
+        ts: ev.ts,
+        day: ev.day,
+        score: res.score,
+        thresh: res.thresh,
+        status: res.status,
+        n: res.n,
+      });
+    } else {
+      // ENTRY: strictly outcomes with outcome_available_ts < entry_ts
+      const res = computeIdentityScore(resolvedById[ev.id], est, minK, ev.ts);
+      ev.pit = res;
+      if (res.eligible && firstEligById[ev.id] === undefined) {
+        firstEligById[ev.id] = ev.ts;
+        nEligEvents += 1;
+      }
+      if (res.status === "classified") {
+        nClassEvents += 1;
+        if (firstDetById[ev.id] === undefined) {
+          firstDetById[ev.id] = ev.ts;
+        }
+      }
+      seriesById[ev.id].push({
+        eventIdx: idx,
+        ts: ev.ts,
+        day: ev.day,
+        score: res.score,
+        thresh: res.thresh,
+        status: res.status,
+        n: res.n,
+      });
+    }
+  });
+
+  // First detection across any identity
+  const detTimes = Object.values(firstDetById);
+  const firstDetectTs = detTimes.length ? Math.min(...detTimes) : null;
+
+  // Capital exposed to classification: markets entered at or after their assigned ID's first detection
+  let capExposed = 0;
+  let mktsExposed = 0;
+  mkts.forEach((m, i) => {
+    const id = state.assignments[i] || 1;
+    const idDet = firstDetById[id];
+    if (idDet !== undefined && m.entry_ts >= idDet) {
+      capExposed += m.gross_capital;
+      mktsExposed += 1;
+    }
+  });
+
+  const usedIds = new Set(state.assignments);
+  const idCostUnit = parseFloat(document.getElementById("idCostInput").value || "0");
+  const totalIdCost = Math.max(0, usedIds.size - 1) * idCostUnit;
+
+  return {
+    events,
+    seriesById,
+    firstEligById,
+    firstDetById,
+    firstDetectTs,
+    capExposed,
+    fracCapExposed: subj.summary.total_capital > 0 ? capExposed / subj.summary.total_capital : 0,
+    mktsExposed,
+    usedIdsCount: usedIds.size,
+    totalIdCost,
+    nEligEvents,
+    nClassEvents,
+  };
+}
+
+function renderChart(sim) {
+  const svg = document.getElementById("skillChart");
+  const legend = document.getElementById("chartLegend");
+  const subj = getSubject();
+  const maxEv = state.scrubberMaxIdx === null ? sim.events.length - 1 : state.scrubberMaxIdx;
+  const maxDay = Math.max(1, (subj.summary.last_ts - subj.summary.first_ts) / 86400.0);
+
+  // Collect all finite scores and thresholds up to maxEv
+  const vals = [];
+  Object.values(sim.seriesById).forEach(pts => {
+    pts.filter(p => p.eventIdx <= maxEv).forEach(p => {
+      if (p.score !== null && isFinite(p.score)) vals.push(p.score);
+      if (p.thresh !== null && isFinite(p.thresh)) vals.push(p.thresh);
+    });
+  });
+
+  const yMin = vals.length ? Math.min(...vals, 0) : -0.5;
+  const yMax = vals.length ? Math.max(...vals, 0.5) : 1.0;
+  const padY = (yMax - yMin) * 0.15 || 0.5;
+  const loY = yMin - padY;
+  const hiY = yMax + padY;
+
+  const W = 960, H = 310, ml = 62, mr = 24, mt = 20, mb = 36;
+  const pw = W - ml - mr, ph = H - mt - mb;
+  const xOf = d => ml + (d / maxDay) * pw;
+  const yOf = v => mt + ph - ((v - loY) / (hiY - loY)) * ph;
+
+  let out = "";
+  // Gridlines
+  for (let i = 0; i <= 4; i++) {
+    const v = loY + (i / 4) * (hiY - loY);
+    const y = yOf(v);
+    out += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>`;
+    out += `<text x="${ml - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748B">${v.toFixed(2)}</text>`;
+  }
+  // X-axis ticks
+  for (let i = 0; i <= 5; i++) {
+    const d = (i / 5) * maxDay;
+    const x = xOf(d);
+    out += `<line x1="${x}" y1="${mt}" x2="${x}" y2="${H - mb}" stroke="#F1F5F9" stroke-width="1"/>`;
+    out += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#64748B">Day ${d.toFixed(0)}</text>`;
+  }
+  // Zero line if in range
+  if (loY < 0 && hiY > 0) {
+    out += `<line x1="${ml}" y1="${yOf(0)}" x2="${W - mr}" y2="${yOf(0)}" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1"/>`;
+  }
+
+  // Threshold curve across all events up to maxEv
+  const threshPts = sim.events
+    .slice(0, maxEv + 1)
+    .filter(e => e.pit && e.pit.thresh !== null && isFinite(e.pit.thresh))
+    .map(e => `${xOf(e.day).toFixed(1)},${yOf(e.pit.thresh).toFixed(1)}`);
+  if (threshPts.length >= 2) {
+    out += `<polyline fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,4" points="${threshPts.join(" ")}"/>`;
+  }
+
+  // First detection vertical line
+  if (sim.firstDetectTs !== null) {
+    const detDay = (sim.firstDetectTs - subj.summary.first_ts) / 86400.0;
+    const curDay = sim.events[maxEv] ? sim.events[maxEv].day : maxDay;
+    if (detDay <= curDay + 1e-9) {
+      const dx = xOf(detDay);
+      out += `<line x1="${dx}" y1="${mt}" x2="${dx}" y2="${H - mb}" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>`;
+      out += `<text x="${Math.min(W - 110, dx + 5)}" y="${mt + 13}" font-size="11" font-weight="700" fill="#DC2626">First Detection (Day ${detDay.toFixed(1)})</text>`;
+    }
+  }
+
+  // Per-identity score lines
+  const legendItems = [`<span class="legend-item"><span class="dot" style="background:#DC2626"></span>Threshold (${document.getElementById("quantileSelect").value})</span>`];
+  Object.keys(sim.seriesById).sort((a, b) => Number(a) - Number(b)).forEach(idStr => {
+    const id = Number(idStr);
+    const color = ID_COLORS[(id - 1) % ID_COLORS.length];
+    const pts = sim.seriesById[idStr].filter(p => p.eventIdx <= maxEv && p.score !== null && isFinite(p.score));
+    const label = state.mode === "blind" && !state.blindRevealed ? `Stream #${id}` : `ID-${id}`;
+    legendItems.push(`<span class="legend-item"><span class="dot" style="background:${color}"></span>${label}</span>`);
+    if (pts.length >= 2) {
+      const poly = pts.map(p => `${xOf(p.day).toFixed(1)},${yOf(p.score).toFixed(1)}`).join(" ");
+      out += `<polyline fill="none" stroke="${color}" stroke-width="2.3" points="${poly}"/>`;
+    }
+    pts.forEach(p => {
+      const cx = xOf(p.day), cy = yOf(p.score);
+      const isDet = p.status === "classified";
+      out += `<circle cx="${cx}" cy="${cy}" r="${isDet ? 5 : 3.2}" fill="${isDet ? "#DC2626" : color}" stroke="#fff" stroke-width="1.2"><title>${label} | Day ${p.day.toFixed(1)} | n=${p.n} | Score=${fmtNum(p.score)}</title></circle>`;
+    });
+  });
+
+  svg.innerHTML = out;
+  legend.innerHTML = legendItems.join("");
+}
+
+function recomputeAndRender() {
+  const subj = getSubject();
+  const sim = simulateTimeline();
+
+  // Scrubber setup
+  const scrubber = document.getElementById("timeScrubber");
+  scrubber.max = Math.max(1, sim.events.length);
+  if (state.scrubberMaxIdx === null || state.scrubberMaxIdx >= sim.events.length) {
+    state.scrubberMaxIdx = sim.events.length - 1;
+    scrubber.value = sim.events.length;
+    document.getElementById("scrubberLabel").textContent = `All ${sim.events.length} Events`;
+  } else {
+    scrubber.value = state.scrubberMaxIdx + 1;
+    const ev = sim.events[state.scrubberMaxIdx];
+    document.getElementById("scrubberLabel").textContent = `Event ${state.scrubberMaxIdx + 1}/${sim.events.length} (Day ${ev.day.toFixed(1)})`;
+  }
+
+  // KPIs
+  const caught = sim.firstDetectTs !== null;
+  document.getElementById("kpiStatus").innerHTML = caught
+    ? `<span class="badge badge-caught">Classified / Caught</span>`
+    : `<span class="badge badge-escaped">Never Classified (Escaped)</span>`;
+  document.getElementById("kpiStatusSub").textContent = `${Object.keys(sim.firstDetById).length} of ${sim.usedIdsCount} identities detected`;
+
+  if (caught) {
+    const detDays = (sim.firstDetectTs - subj.summary.first_ts) / 86400.0;
+    document.getElementById("kpiFirstDet").textContent = `Day ${detDays.toFixed(1)}`;
+    document.getElementById("kpiFirstDetSub").textContent = `Unix ${Math.round(sim.firstDetectTs)}`;
+  } else {
+    document.getElementById("kpiFirstDet").textContent = "Never";
+    document.getElementById("kpiFirstDetSub").textContent = `Survived ${( (subj.summary.last_ts - subj.summary.first_ts) / 86400.0 ).toFixed(1)} days`;
+  }
+
+  document.getElementById("kpiCapExp").textContent = `${(sim.fracCapExposed * 100).toFixed(1)}%`;
+  document.getElementById("kpiCapExpSub").textContent = `${fmtMoney(sim.capExposed)} / ${fmtMoney(subj.summary.total_capital)} (${sim.mktsExposed}/${subj.summary.n_markets} mkts)`;
+
+  document.getElementById("kpiIdCost").textContent = fmtMoney(sim.totalIdCost);
+  document.getElementById("kpiIdCostSub").textContent = `${sim.usedIdsCount} used of K=${state.budget} budget`;
+
+  document.getElementById("kpiEvents").textContent = `${sim.nClassEvents} / ${sim.nEligEvents}`;
+  document.getElementById("kpiEventsSub").textContent = `Classified checks / IDs reaching min_k`;
+
+  // Ghost Blurb & Ground Truth Badge
+  if (state.mode === "demo" || state.blindRevealed) {
+    const gt = subj.ground_truth;
+    const isHigh = gt.true_group === "high_roi_t";
+    document.getElementById("ghostGroundTruthBadge").className = "badge " + (isHigh ? "badge-caught" : "badge-ordinary");
+    document.getElementById("ghostGroundTruthBadge").textContent = isHigh ? "True Skilled (high_roi_t)" : "Matched Ordinary";
+    document.getElementById("ghostBlurb").textContent = `${subj.codename} (${gt.anonymized_wallet_tag}): ${subj.blurb}. Total PnL ${fmtMoney(subj.summary.total_pnl)} across ${subj.summary.n_markets} markets.`;
+  } else {
+    document.getElementById("ghostGroundTruthBadge").className = "badge badge-blind";
+    document.getElementById("ghostGroundTruthBadge").textContent = "Hidden (Blind)";
+    document.getElementById("ghostBlurb").textContent = `Blind Round: ${subj.summary.n_markets} markets, ${subj.summary.n_execs} executions, ${fmtMoney(subj.summary.total_capital)} gross capital.`;
+  }
+
+  // Render Chart
+  renderChart(sim);
+
+  // Render Timeline Table (up to scrubberMaxIdx)
+  const maxEv = state.scrubberMaxIdx;
+  const visEvents = sim.events.slice(0, maxEv + 1);
+  document.getElementById("timelineCount").textContent = `${visEvents.length} of ${sim.events.length} events`;
+  const tBody = document.getElementById("timelineBody");
+  tBody.innerHTML = visEvents.map(ev => {
+    const color = ID_COLORS[(ev.id - 1) % ID_COLORS.length];
+    const idLabel = state.mode === "blind" && !state.blindRevealed ? `Stream #${ev.id}` : `ID-${ev.id}`;
+    const qShort = ev.market.question.length > 44 ? ev.market.question.slice(0, 44) + "..." : ev.market.question;
+    const capOrRoi = ev.type === "ENTRY"
+      ? fmtMoney(ev.market.gross_capital)
+      : `<span class="${ev.market.gross_roi >= 0 ? "pos" : "neg"}">${(ev.market.gross_roi * 100).toFixed(2)}% ROI</span>`;
+    let statusTxt = `n=${ev.pit.n} (inelig)`;
+    if (ev.pit.status === "classified") {
+      statusTxt = `<span class="badge badge-caught">CLASSIFIED</span> ${fmtNum(ev.pit.score)} &ge; ${fmtNum(ev.pit.thresh)}`;
+    } else if (ev.pit.eligible) {
+      statusTxt = `n=${ev.pit.n} | ${fmtNum(ev.pit.score)} <span class="muted-note">(thr ${fmtNum(ev.pit.thresh)})</span>`;
+    }
+    return `<tr>
+      <td class="num">${ev.day.toFixed(1)}</td>
+      <td><strong>${ev.type}</strong></td>
+      <td><span class="id-pill" style="background:${color}">${idLabel}</span></td>
+      <td title="${ev.market.question}">${qShort}</td>
+      <td class="num">${capOrRoi}</td>
+      <td>${statusTxt}</td>
+    </tr>`;
+  }).join("");
+
+  // Render Assignments Table (hidden from Observer in Blind Mode unless revealed or 2-player Ghost setup is open)
+  const hideAssign = state.mode === "blind" && !state.blindRevealed && !state.showGhostSetupInBlind;
+  document.getElementById("blindHiddenNotice").classList.toggle("hidden", !hideAssign);
+  document.getElementById("assignmentsTableWrap").classList.toggle("hidden", hideAssign);
+
+  if (!hideAssign) {
+    const t0 = subj.summary.first_ts;
+    const aBody = document.getElementById("assignmentsBody");
+    aBody.innerHTML = subj.markets.map((m, idx) => {
+      const assigned = state.assignments[idx] || 1;
+      const eDay = ((m.entry_ts - t0) / 86400.0).toFixed(1);
+      const rDay = ((m.outcome_available_ts - t0) / 86400.0).toFixed(1);
+      const qShort = m.question.length > 38 ? m.question.slice(0, 38) + "..." : m.question;
+      let opts = "";
+      for (let k = 1; k <= state.budget; k++) {
+        opts += `<option value="${k}" ${assigned === k ? "selected" : ""}>ID-${k}</option>`;
+      }
+      return `<tr>
+        <td>${m.market_idx}</td>
+        <td>D${eDay} &rarr; D${rDay}</td>
+        <td title="${m.question}">${qShort}</td>
+        <td class="num">${fmtMoney(m.gross_capital)}</td>
+        <td class="num ${m.gross_pnl >= 0 ? "pos" : "neg"}">${fmtMoney(m.gross_pnl)}</td>
+        <td class="num ${m.gross_roi >= 0 ? "pos" : "neg"}">${(m.gross_roi * 100).toFixed(2)}%</td>
+        <td><select onchange="onManualAssign(${idx}, this.value)">${opts}</select></td>
+      </tr>`;
+    }).join("");
+  }
+}
+
+function onManualAssign(mktIdx, val) {
+  state.assignments[mktIdx] = parseInt(val, 10);
+  document.getElementById("ghostStrategySelect").value = "manual";
+  state.strategy = "manual";
+  recomputeAndRender();
+}
+
+function onSubjectChange() {
+  state.subjectIdx = parseInt(document.getElementById("subjectSelect").value, 10);
+  state.scrubberMaxIdx = null;
+  applyGhostStrategy();
+}
+
+function onBudgetChange() {
+  state.budget = parseInt(document.getElementById("budgetInput").value, 10);
+  applyGhostStrategy();
+}
+
+function onScrubberChange() {
+  const val = parseInt(document.getElementById("timeScrubber").value, 10);
+  state.scrubberMaxIdx = val - 1;
+  recomputeAndRender();
+}
+
+function stepScrubber(delta) {
+  const scrubber = document.getElementById("timeScrubber");
+  const next = Math.min(parseInt(scrubber.max, 10), Math.max(1, parseInt(scrubber.value, 10) + delta));
+  state.scrubberMaxIdx = next - 1;
+  recomputeAndRender();
+}
+
+function resetScrubber() {
+  state.scrubberMaxIdx = null;
+  recomputeAndRender();
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.getElementById("btnDemoMode").classList.toggle("active", mode === "demo");
+  document.getElementById("btnBlindMode").classList.toggle("active", mode === "blind");
+  document.getElementById("blindBanner").classList.toggle("hidden", mode !== "blind");
+  document.getElementById("revealBox").classList.add("hidden");
+
+  if (mode === "blind") {
+    state.showGhostSetupInBlind = false;
+    newBlindRound();
+  } else {
+    state.blindRevealed = false;
+    document.getElementById("ghostPanel").classList.remove("hidden");
+    document.getElementById("subjectField").classList.remove("hidden");
+    document.getElementById("observerPrivacyNote").innerHTML = "<strong>Observer View:</strong> Demo Mode (All Mappings Visible)";
+    recomputeAndRender();
+  }
+}
+
+function newBlindRound() {
+  state.subjectIdx = Math.floor(Math.random() * GAME_DATA.subjects.length);
+  document.getElementById("subjectSelect").value = String(state.subjectIdx);
+  const strategies = ["single", "entered", "resolved", "score"];
+  const pickStrat = strategies[Math.floor(Math.random() * strategies.length)];
+  const pickBudget = [1, 2, 3, 4][Math.floor(Math.random() * 4)];
+  document.getElementById("budgetInput").value = String(pickBudget);
+  document.getElementById("ghostStrategySelect").value = pickStrat;
+  state.blindRevealed = false;
+  state.blindVerdict = null;
+  state.showGhostSetupInBlind = false;
+  state.scrubberMaxIdx = null;
+  document.getElementById("revealBox").classList.add("hidden");
+  document.getElementById("ghostPanel").classList.add("hidden");
+  document.getElementById("observerPrivacyNote").innerHTML = "<strong>Observer Privacy Active:</strong> Original wallet &amp; Ghost mapping hidden";
+  document.getElementById("blindRoundInfo").textContent = `Blind Round active (Budget K=${pickBudget}) — inspect the stream and submit your Hunter verdict or Reveal Ground Truth.`;
+  applyGhostStrategy();
+}
+
+function toggleGhostSetup() {
+  state.showGhostSetupInBlind = !state.showGhostSetupInBlind;
+  document.getElementById("ghostPanel").classList.toggle("hidden", !state.showGhostSetupInBlind);
+  document.getElementById("subjectField").classList.remove("hidden");
+  document.getElementById("btnToggleGhostSetup").textContent = state.showGhostSetupInBlind ? "Lock Ghost & Hide Setup" : "2-Player Ghost Setup";
+  recomputeAndRender();
+}
+
+function submitVerdict(verdict) {
+  state.blindVerdict = verdict;
+  revealGroundTruth();
+}
+
+function revealGroundTruth() {
+  state.blindRevealed = true;
+  document.getElementById("ghostPanel").classList.remove("hidden");
+  const subj = getSubject();
+  const isSkilled = subj.ground_truth.true_group === "high_roi_t";
+  let verdictMsg = "";
+  if (state.blindVerdict) {
+    const correct = (state.blindVerdict === "skilled" && isSkilled) || (state.blindVerdict === "ordinary" && !isSkilled);
+    verdictMsg = correct
+      ? `<span class="badge badge-escaped">Correct Verdict!</span>`
+      : `<span class="badge badge-caught">Fooled!</span>`;
+  }
+  document.getElementById("revealBox").classList.remove("hidden");
+  document.getElementById("revealContent").innerHTML = `
+    <strong>Ground Truth Revealed ${verdictMsg}:</strong>
+    ${subj.codename} (${subj.ground_truth.anonymized_wallet_tag}) is <strong>${isSkilled ? "Skilled (high_roi_t)" : "Matched Ordinary"}</strong>.
+    Ghost used strategy <code>${state.strategy}</code> with budget <code>K=${state.budget}</code> (${new Set(state.assignments).size} identities used).
+    Total historical PnL: <strong>${fmtMoney(subj.summary.total_pnl)}</strong> across ${subj.summary.n_markets} markets.
+  `;
+  recomputeAndRender();
+}
+
+function init() {
+  const sel = document.getElementById("subjectSelect");
+  GAME_DATA.subjects.forEach((s, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = `${s.codename} (${s.summary.n_markets} mkts, ${fmtMoney(s.summary.total_capital)})`;
+    sel.appendChild(opt);
+  });
+  applyGhostStrategy();
+}
+
+init();
+</script>
+</body>
+</html>
