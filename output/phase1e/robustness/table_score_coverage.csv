@@ -1,0 +1,61 @@
+sample,split,estimator,eligible_target_wallets,all_training_score_wallets,scored_wallets,coverage,distinct_scores,estimability,historical_wallets_meeting_minimum,undefined_or_near_zero_variance_scores,target
+US,fixed,Historical mean ROI,1029,1142.0,472,0.4586977648202138,422,estimable,,,
+US,fixed,Original ROI t-statistic,1029,1129.0,472,0.4586977648202138,425,estimable,1142.0,13.0,
+US,fixed,Gross ROI empirical Bayes,1029,1142.0,472,0.4586977648202138,421,estimable,,,
+US,fixed,Winsorized EB 1/99,1029,1142.0,472,0.4586977648202138,419,estimable,,,
+US,fixed,Winsorized EB 0.5/99.5,1029,1142.0,472,0.4586977648202138,419,estimable,,,
+US,fixed,Capital-weighted ROI EB,1029,1142.0,472,0.4586977648202138,426,estimable,,,
+US,fixed,Entry-price-adjusted EB,1029,1142.0,472,0.4586977648202138,424,estimable,,,
+US,fixed,Adjusted EB winsorized 1/99,1029,1142.0,472,0.4586977648202138,420,estimable,,,
+US,fixed,Adjusted EB winsorized 0.5/99.5,1029,1142.0,472,0.4586977648202138,421,estimable,,,
+US,fixed,Historical mean ROI,1029,,472,0.4586977648202138,422,estimable,,,future_predictive_performance
+US,fixed,Historical mean ROI,1029,,472,0.4586977648202138,422,estimable,,,future_economic_gross_roi
+US,fixed,Original ROI t-statistic,1029,,472,0.4586977648202138,425,estimable,,,future_predictive_performance
+US,fixed,Original ROI t-statistic,1029,,472,0.4586977648202138,425,estimable,,,future_economic_gross_roi
+US,fixed,Gross ROI empirical Bayes,1029,,472,0.4586977648202138,421,estimable,,,future_predictive_performance
+US,fixed,Gross ROI empirical Bayes,1029,,472,0.4586977648202138,421,estimable,,,future_economic_gross_roi
+US,fixed,Opening-exposure predictive EB,1029,,472,0.4586977648202138,421,estimable,,,future_predictive_performance
+US,fixed,Opening-exposure predictive EB,1029,,472,0.4586977648202138,421,estimable,,,future_economic_gross_roi
+US,rolling,Historical mean ROI,1315,,1315,1.0,2033,estimable,,,
+US,rolling,Original ROI t-statistic,1315,,1241,0.9437262357414449,1847,estimable,,,
+US,rolling,Gross ROI empirical Bayes,1315,,1315,1.0,166,estimable,,,
+Non-US,fixed,Historical mean ROI,863,815.0,266,0.3082271147161066,238,estimable,,,
+Non-US,fixed,Original ROI t-statistic,863,740.0,236,0.2734646581691773,236,estimable,815.0,75.0,
+Non-US,fixed,Gross ROI empirical Bayes,863,815.0,266,0.3082271147161066,238,estimable,,,
+Non-US,fixed,Winsorized EB 1/99,863,815.0,266,0.3082271147161066,238,estimable,,,
+Non-US,fixed,Winsorized EB 0.5/99.5,863,815.0,266,0.3082271147161066,238,estimable,,,
+Non-US,fixed,Capital-weighted ROI EB,863,815.0,266,0.3082271147161066,238,estimable,,,
+Non-US,fixed,Entry-price-adjusted EB,863,815.0,266,0.3082271147161066,243,estimable,,,
+Non-US,fixed,Adjusted EB winsorized 1/99,863,815.0,266,0.3082271147161066,243,estimable,,,
+Non-US,fixed,Adjusted EB winsorized 0.5/99.5,863,815.0,266,0.3082271147161066,243,estimable,,,
+Non-US,fixed,Historical mean ROI,863,,266,0.3082271147161066,238,estimable,,,future_predictive_performance
+Non-US,fixed,Historical mean ROI,863,,266,0.3082271147161066,238,estimable,,,future_economic_gross_roi
+Non-US,fixed,Original ROI t-statistic,863,,236,0.2734646581691773,236,estimable,,,future_predictive_performance
+Non-US,fixed,Original ROI t-statistic,863,,236,0.2734646581691773,236,estimable,,,future_economic_gross_roi
+Non-US,fixed,Gross ROI empirical Bayes,863,,266,0.3082271147161066,238,estimable,,,future_predictive_performance
+Non-US,fixed,Gross ROI empirical Bayes,863,,266,0.3082271147161066,238,estimable,,,future_economic_gross_roi
+Non-US,fixed,Opening-exposure predictive EB,863,,266,0.3082271147161066,1,non-estimable: zero prior variance / constant scores,,,future_predictive_performance
+Non-US,fixed,Opening-exposure predictive EB,863,,266,0.3082271147161066,1,non-estimable: zero prior variance / constant scores,,,future_economic_gross_roi
+Non-US,rolling,Historical mean ROI,1057,,1057,1.0,1939,estimable,,,
+Non-US,rolling,Original ROI t-statistic,1057,,994,0.9403973509933775,1769,estimable,,,
+Non-US,rolling,Gross ROI empirical Bayes,1057,,1057,1.0,955,estimable,,,
+GE,fixed,Historical mean ROI,27,672.0,18,0.6666666666666666,16,estimable,,,
+GE,fixed,Original ROI t-statistic,27,654.0,15,0.5555555555555556,15,estimable,672.0,18.0,
+GE,fixed,Gross ROI empirical Bayes,27,672.0,18,0.6666666666666666,16,estimable,,,
+GE,fixed,Winsorized EB 1/99,27,672.0,18,0.6666666666666666,16,estimable,,,
+GE,fixed,Winsorized EB 0.5/99.5,27,672.0,18,0.6666666666666666,16,estimable,,,
+GE,fixed,Capital-weighted ROI EB,27,672.0,18,0.6666666666666666,16,estimable,,,
+GE,fixed,Entry-price-adjusted EB,27,672.0,18,0.6666666666666666,17,estimable,,,
+GE,fixed,Adjusted EB winsorized 1/99,27,672.0,18,0.6666666666666666,17,estimable,,,
+GE,fixed,Adjusted EB winsorized 0.5/99.5,27,672.0,18,0.6666666666666666,17,estimable,,,
+GE,fixed,Historical mean ROI,27,,18,0.6666666666666666,16,estimable,,,future_predictive_performance
+GE,fixed,Historical mean ROI,27,,18,0.6666666666666666,16,estimable,,,future_economic_gross_roi
+GE,fixed,Original ROI t-statistic,27,,15,0.5555555555555556,15,estimable,,,future_predictive_performance
+GE,fixed,Original ROI t-statistic,27,,15,0.5555555555555556,15,estimable,,,future_economic_gross_roi
+GE,fixed,Gross ROI empirical Bayes,27,,18,0.6666666666666666,16,estimable,,,future_predictive_performance
+GE,fixed,Gross ROI empirical Bayes,27,,18,0.6666666666666666,16,estimable,,,future_economic_gross_roi
+GE,fixed,Opening-exposure predictive EB,27,,18,0.6666666666666666,14,estimable,,,future_predictive_performance
+GE,fixed,Opening-exposure predictive EB,27,,18,0.6666666666666666,14,estimable,,,future_economic_gross_roi
+GE,rolling,Historical mean ROI,175,,175,1.0,256,estimable,,,
+GE,rolling,Original ROI t-statistic,175,,51,0.2914285714285714,105,estimable,,,
+GE,rolling,Gross ROI empirical Bayes,175,,175,1.0,97,estimable,,,
