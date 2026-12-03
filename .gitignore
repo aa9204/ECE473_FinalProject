@@ -3,3 +3,18 @@ __pycache__/
 .DS_Store
 .venv/
 sim/output/
+
+# Local research data and caches must never enter git.
+data/raw/
+data/processed/
+.data/
+**/.pages/
+*.done
+*.complete.json
+*.jsonl
+
+# Audit and corrected outputs are separate from the tracked baseline.
+output/corrected/
+output/audit/
+!output/corrected/README.md
+!output/corrected/VERSION.txt

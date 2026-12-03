@@ -1,0 +1,26 @@
+{
+  "a01_sell_before_buy": [
+    {"timestamp": 1000, "signed0": -100.0, "side": "SELL", "size": 100.0, "usdc": 40.0, "outcome_index": 0, "role": "taker", "n_fills": 1},
+    {"timestamp": 2000, "signed0": 100.0, "side": "BUY", "size": 100.0, "usdc": 40.0, "outcome_index": 0, "role": "taker", "n_fills": 1}
+  ],
+  "a02_reversal": [
+    {"timestamp": 1000, "signed0": 100.0, "size": 100.0, "side": "BUY", "role": "taker", "n_fills": 1, "outcome_index": 0, "usdc": 40.0},
+    {"timestamp": 2000, "signed0": -150.0, "size": 150.0, "side": "SELL", "role": "taker", "n_fills": 1, "outcome_index": 0, "usdc": 60.0},
+    {"timestamp": 3000, "signed0": 25.0, "size": 25.0, "side": "BUY", "role": "taker", "n_fills": 1, "outcome_index": 0, "usdc": 10.0}
+  ],
+  "a04_near_zero_variance": [0.10, 0.10000000000000002, 0.09999999999999998],
+  "a05_prices": [
+    {"condition_id": "m1", "t": 1000, "p": 0.20},
+    {"condition_id": "m1", "t": 10000, "p": 0.50}
+  ],
+  "a07_fee": [
+    {"side": "BUY", "size": 100.0, "price": 0.40, "usdc": 40.0, "signed0": 100.0},
+    {"side": "SELL", "size": 100.0, "price": 0.50, "usdc": 50.0, "signed0": -100.0}
+  ],
+  "a09_timestamp_seconds": 1780000000,
+  "a09_timestamp_milliseconds": 1780000000000,
+  "a10_duplicate": [
+    {"tx_hash": "0xabc", "timestamp": 1780000000, "wallet": "0xw", "token_id": "123"},
+    {"tx_hash": "0xabc", "timestamp": 1780000000, "wallet": "0xw", "token_id": "123"}
+  ]
+}
