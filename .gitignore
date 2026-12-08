@@ -42,3 +42,8 @@ output/**/*.zip
 output/**/*.tar
 output/**/*.tar.gz
 output/**/*.tgz
+
+# Extension A2: sensitive linkage intermediates (pair-level real-wallet data, signer/control
+# mappings, raw account metadata, raw RPC/API responses). Never commit.
+data/a2_private/
+output/report_extensions/a2/private/
