@@ -1,0 +1,5 @@
+method,recall,flagged_sources_via_false_link_chains,spurious_flags_nonpositive_sources,test_sources_flagged_total,recall_without_false_owner_chain
+fragmented_no_linkage,0.5925925925925926,0,0,102,0.5925925925925926
+oracle_linkage,1.0,0,0,135,1.0
+s_simple,0.6592592592592592,63,20,126,0.4222222222222222
+s_logit,0.6222222222222222,54,18,120,0.4444444444444444

@@ -279,37 +279,40 @@ def run() -> None:
 
     def recall_under(id_map: pd.Series, label: str) -> tuple[pd.Series, dict]:
         """id_map: identity -> merged id for identities touched; others keep their id."""
+        id_map = dict(id_map.items()) if hasattr(id_map, "items") else {}
         rel_ids = pd.Index(fm.loc[fm["wallet"].isin(test_sources), "identity"].unique())
-        merged = pd.Series(rel_ids, index=rel_ids).map(lambda x: id_map.get(x, x))
-        members = pd.Series(id_map.index, index=id_map.index).groupby(pd.Series(id_map.values, index=id_map.index)).apply(list) if len(id_map) else pd.Series(dtype=object)
-        involved = set(rel_ids) | set(id_map.index)
+        involved = set(rel_ids) | set(id_map)
         e = econ.copy()
         e = e.join(key, on=["wallet", "condition_id"])
         e["identity"] = e["identity"].fillna(e["wallet"])
         e = e[e["identity"].isin(involved)]
         e["mid"] = e["identity"].map(lambda x: id_map.get(x, x))
         paths = score_paths(e.drop(columns="wallet").rename(columns={"mid": "wallet"}), pd.DataFrame(columns=["wallet", "avail_ts", "value", "condition_id"]))
-        # a merged id is evaluated in each member source's window
-        mid_sources = e.groupby("mid")["identity"].apply(lambda s: sorted({id_source.get(x) for x in s if id_source.get(x) in set(test_sources)}))
-        det, spurious, false_link_flags = {}, 0, 0
-        for mid, srcs in mid_sources.items():
-            sub = paths[paths["id"] == mid]
-            if sub.empty:
+        paths_by_id = {k: g for k, g in paths.groupby("id")}
+        test_set, pos_set = set(test_sources), set(pos_sources)
+        members = e.groupby("mid")["identity"].unique()
+        det, det_clean, spurious, false_link_flags = {}, {}, 0, 0
+        for mid, mem in members.items():
+            srcs = sorted({id_source.get(x) for x in mem if id_source.get(x) in test_set})
+            sub = paths_by_id.get(mid)
+            if sub is None or sub.empty or not srcs:
                 continue
-            members_mid = e.loc[e["mid"] == mid, "identity"].unique()
-            owners = {id_source.get(x, x) for x in members_mid}
+            owners = {id_source.get(x, x) for x in mem}
             for s in srcs:
                 el = (sub["t"] - start[s]) / DAY
                 ok = sub[(el >= 0) & (el <= WINDOW) & (sub["econ_score"] >= tau_e)]
                 if len(ok):
                     det[s] = True
+                    if len(owners) == 1:
+                        det_clean[s] = True
                     if len(owners) > 1:
                         false_link_flags += 1
-                        if s not in set(pos_sources):
+                        if s not in pos_set:
                             spurious += 1
         rec = pd.Series({s: bool(det.get(s, False)) for s in pos_sources})
         return rec, {"flagged_sources_via_false_link_chains": false_link_flags, "spurious_flags_nonpositive_sources": spurious,
-                     "test_sources_flagged_total": int(sum(det.values()))}
+                     "test_sources_flagged_total": int(sum(det.values())),
+                     "recall_without_false_owner_chain": float(np.mean([bool(det_clean.get(s, False)) for s in pos_sources])) if len(pos_sources) else np.nan}
 
     oracle_map = {r.identity: f"{r.wallet}#oracle" for r in fm[fm["wallet"].isin(test_sources)].itertuples()}
     results, recs = [], {}

@@ -1,0 +1,17 @@
+{
+ "n_sources_train": 962,
+ "n_sources_test": 954,
+ "n_background_predecessors": 2363,
+ "true_consecutive_pairs": 3450,
+ "within_7d_candidate_window": 1249,
+ "logit_coefficients": {
+  "intercept": -11.374757265739795,
+  "jaccard": -0.5261760468543709,
+  "idf_overlap": -0.09994971078765931,
+  "neg_d_logsize": 1.886151626332439,
+  "neg_d_price": 0.15973711918722003,
+  "hour_cos": 0.4306006919653681,
+  "neg_d_taker": 1.219992614027248,
+  "neg_log_gap": -0.02448279199449183
+ }
+}
