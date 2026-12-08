@@ -222,6 +222,20 @@ def main(mode: str) -> None:
                          "H5_verdict_cf": verdict(s["cf_recovery_ci_low"], s["cf_recovery_ci_high"], s["cf_recovery"]) if rule == "or" else "secondary"})
             print(rows[-1], flush=True)
         pd.DataFrame(rows).to_csv(OUT / "table_a2_track2_calibrated.csv", index=False)
+    if mode in ("ceiling", "all"):
+        # H6 decomposition: perfect evidence on every TRUE candidate pair, none on false pairs.
+        d = B.te[["i", "j", "y"]].copy()
+        d["score"] = d["y"].astype(float)
+        r = B.downstream(merge_chains(d, "score", 0.5))
+        den = Ro.mean() - Rf.mean()
+        n_true_window = int(B.te["y"].sum())
+        pd.DataFrame([{"setting": "perfect evidence within the 7-day candidate window (no false links)",
+                       "true_candidate_links": n_true_window, "R_fragmented": Rf.mean(), "R_oracle": Ro.mean(),
+                       "recall": r["rec"].mean(), "cf_recall": r["cf"].mean(),
+                       "recovery_ceiling": (r["rec"].mean() - Rf.mean()) / den if den > 0 else np.nan,
+                       "cf_recovery_ceiling": (r["cf"].mean() - Rf.mean()) / den if den > 0 else np.nan}]
+                     ).to_csv(OUT / "table_a2_track2_ceiling.csv", index=False)
+        print(pd.read_csv(OUT / "table_a2_track2_ceiling.csv").T, flush=True)
     if mode in ("grid", "all"):
         rows = []
         for rule, pt in [(r, p) for r in ("or", "evidence_only") for p in P_TRUE]:

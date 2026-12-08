@@ -1,0 +1,2 @@
+setting,true_candidate_links,R_fragmented,R_oracle,recall,cf_recall,recovery_ceiling,cf_recovery_ceiling
+perfect evidence within the 7-day candidate window (no false links),605,0.5925925925925926,1.0,0.6962962962962963,0.6962962962962963,0.25454545454545463,0.25454545454545463
