@@ -1,0 +1,51 @@
+{
+ "tag": "pilot",
+ "wallets": 99,
+ "wall_seconds": 18.4,
+ "throughput_wallets_per_min": 323.6,
+ "rpc": {
+  "rpc_calls": 309,
+  "rpc_errors": 0,
+  "rpc_seconds": 58.1,
+  "gamma_calls": 99,
+  "gamma_errors": 0,
+  "gamma_seconds": 13.5
+ },
+ "signature_type_first_tx": {
+  "2": 47,
+  "1": 38,
+  "0": 8,
+  "3": 6
+ },
+ "signature_type_last_tx": {
+  "2": 47,
+  "1": 38,
+  "0": 8,
+  "3": 6
+ },
+ "wallets_with_signer_change_between_first_and_last_tx": 0,
+ "contract_wallets_owner_recovered_at_block": 6,
+ "contract_code_at_latest": {
+  "contract": 96,
+  "eoa_or_undeployed": 3
+ },
+ "profile_status": {
+  "200": 92,
+  "404": 7
+ },
+ "profile_has_createdAt": 92,
+ "profile_users_len": {
+  "1": 92,
+  "0": 7
+ },
+ "profile_proxyWallet_equals_wallet": 87,
+ "projected_universe_wallets": 4279,
+ "projected_calls": 17634,
+ "projected_minutes_at_pilot_rate": 13.2,
+ "retrieved_utc": "2026-12-08T19:54:47.036591+00:00",
+ "endpoints": {
+  "rpc": "https://polygon.drpc.org",
+  "gamma": "https://gamma-api.polymarket.com/public-profile"
+ },
+ "note": "throughput from the first (uncached) pilot run; decoding counts from the rerun after registering the v1 fee-module wrappers"
+}

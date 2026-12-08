@@ -1,0 +1,23 @@
+{
+ "wallets": 4279,
+ "decoded": 4279,
+ "control_verified": 4279,
+ "owner_unrecovered": 0,
+ "inconsistent_controller_across_tx": 0,
+ "distinct_controllers": 4274,
+ "controllers_with_multiple_trading_addresses": 5,
+ "verified_shared_control_pairs": 5,
+ "shared_control_pairs_by_type": {
+  "EOA+POLY_GNOSIS_SAFE": 4,
+  "POLY_GNOSIS_SAFE+POLY_PROXY": 1
+ },
+ "shared_control_pairs_cross_cohort": 2,
+ "wallets_in_shared_control_pairs": 10,
+ "profile_200": 3892,
+ "profile_404": 384,
+ "profiles_with_created_at": 3891,
+ "wallets_with_multiple_account_ids": 0,
+ "shared_account_id_pairs": 4,
+ "pairs_shared_control_and_shared_account": 4,
+ "note": "Shared control != common individual ownership; different controllers are not verified negatives."
+}

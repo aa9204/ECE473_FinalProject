@@ -1,0 +1,27 @@
+{
+ "tag": "pilot",
+ "wallets": 99,
+ "complete": 99,
+ "wall_seconds": 191.0,
+ "wallets_per_min": 31.1,
+ "api": {
+  "calls": 1056,
+  "errors": 1,
+  "rate_limited": 332,
+  "seconds": 125.4,
+  "truncated_wallet_dirs": 36
+ },
+ "transfers_in_median": 979.0,
+ "transfers_in_p90": 10000.0,
+ "transfers_out_median": 1556.0,
+ "transfers_out_p90": 10000.0,
+ "wallets_truncated": 24,
+ "retrieved_utc": "2026-12-08T20:09:00.240099+00:00",
+ "endpoint": "alchemy_getAssetTransfers (polygon-mainnet)",
+ "tokens": {
+  "0x2791bca1f2de4661ed88a30c99a7a9449aa84174": "USDC.e",
+  "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359": "USDC",
+  "0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb": "pUSD"
+ },
+ "page_cap": 10
+}

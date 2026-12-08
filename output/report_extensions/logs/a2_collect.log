@@ -1,0 +1,55 @@
+/Users/anyaanand/Downloads/polymarket-m1/src/ext_a2_collect.py:220: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "retrieved_utc": pd.Timestamp.utcnow().isoformat(),
+{
+ "tag": "full",
+ "wallets": 4279,
+ "wall_seconds": 3188.9,
+ "throughput_wallets_per_min": 80.5,
+ "rpc": {
+  "rpc_calls": 13381,
+  "rpc_errors": 474,
+  "rpc_seconds": 3630.2,
+  "gamma_calls": 4178,
+  "gamma_errors": 3,
+  "gamma_seconds": 650.0
+ },
+ "signature_type_first_tx": {
+  "2": 2076,
+  "1": 1483,
+  "0": 352,
+  "3": 352,
+  "undecoded": 16
+ },
+ "signature_type_last_tx": {
+  "2": 2072,
+  "1": 1481,
+  "0": 352,
+  "3": 352,
+  "undecoded": 22
+ },
+ "wallets_with_signer_change_between_first_and_last_tx": 0,
+ "contract_wallets_owner_recovered_at_block": 352,
+ "contract_code_at_latest": {
+  "contract": 4101,
+  "eoa_or_undeployed": 178
+ },
+ "profile_status": {
+  "200": 3892,
+  "404": 384,
+  "error": 3
+ },
+ "profile_has_createdAt": 3891,
+ "profile_users_len": {
+  "1": 3886,
+  "0": 393
+ },
+ "profile_proxyWallet_equals_wallet": 3703,
+ "projected_universe_wallets": 4279,
+ "projected_calls": 17559,
+ "projected_minutes_at_pilot_rate": 53.1,
+ "retrieved_utc": "2026-12-08T20:49:27.820553+00:00",
+ "endpoints": {
+  "rpc": "https://polygon.drpc.org",
+  "gamma": "https://gamma-api.polymarket.com/public-profile"
+ }
+}
