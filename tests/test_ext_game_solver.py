@@ -86,3 +86,17 @@ def test_random_games_all_outputs_verified_and_pure_agree():
             assert ok
         pure = {(int(np.argmax(e.x)), int(np.argmax(e.y))) for e in eqs if e.x.max() > 1 - 1e-9 and e.y.max() > 1 - 1e-9}
         assert pure == set(pure_equilibria(A, B))
+
+
+@pytest.mark.parametrize("kappa,w", [(0.05, 0.3), (0.2, 0.3), (0.05, 0.05), (0.05, 0.9)])
+def test_extended_game_restricted_to_2x2_reproduces_original(kappa, w):
+    from ext_c_extended_game import payoff_matrices
+    X = np.array([[0.0, 0.70, 0.80, 0.75], [0.0, 0.20, 0.60, 0.40], [0.0, 0.05, 0.10, 0.08]])
+    Kbar = np.array([1.0, 3.0, 6.0])
+    A, B = payoff_matrices(X, Kbar, kappa, w)
+    sub = np.ix_([0, 1], [1, 0])  # rows Reveal, Hide-res ; cols Econ(=Watch), Ignore
+    eqs = solve(A[sub], B[sub])
+    ref = solve_baseline_game(1.0, 1.0, 1.0, kappa * 2.0, w, 0.70, 0.20)
+    assert len(eqs) == 1
+    assert eqs[0].x[1] == pytest.approx(ref.h_star, abs=1e-9)
+    assert eqs[0].y[0] == pytest.approx(ref.m_star, abs=1e-9)

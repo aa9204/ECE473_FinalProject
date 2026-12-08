@@ -206,7 +206,7 @@ def first_flags(wp: pd.DataFrame, policy: str, tau: float, by: str = "source") -
 
 def rmst(flag_days: pd.Series, horizon: float) -> float:
     """Restricted mean time to flag over [0, horizon]; never-flagged units contribute horizon."""
-    x = flag_days.fillna(horizon).clip(upper=horizon)
+    x = pd.to_numeric(flag_days, errors="coerce").astype(float).fillna(horizon).clip(upper=horizon)
     return float(x.mean())
 
 
