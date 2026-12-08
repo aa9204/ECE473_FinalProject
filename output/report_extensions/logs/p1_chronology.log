@@ -1,0 +1,27 @@
+                                                                                                               0                                                1
+subset                                                      pit_after_wallet_training_availability (used by s33)  contrast_all_eval_positions (NOT point-in-time)
+eval_positions                                                                                              3386                                             8206
+wallets                                                                                                      266                                              448
+events                                                                                                        61                                               61
+rho                                                                                                     0.426911                                         0.347583
+rho_ci_low                                                                                              0.331595                                         0.266262
+rho_ci_high                                                                                             0.499522                                         0.414768
+perm_p_upper                                                                                            0.000999                                         0.000999
+eval_positions_scored_wallets                                                                               8206                                             8206
+entered_after_wallet_training_availability                                                                  3386                                             3386
+entered_at_or_before                                                                                        4820                                             4820
+after_but_before_last_training_market_availability_overall                                                   289                                              289
+training_wallets_scored                                                                                      815                                              815
+                                           metric   committed  reproduced  abs_diff
+                                              rho    0.426911    0.426911       0.0
+                                            rho_n  266.000000  266.000000       0.0
+                                       rho_ci_low    0.329864    0.329864       0.0
+                                      rho_ci_high    0.504380    0.504380       0.0
+                                              gap    0.416310    0.416310       0.0
+                                       gap_ci_low    0.298063    0.298063       0.0
+                                      gap_ci_high    0.520254    0.520254       0.0
+                                          wallets  266.000000  266.000000       0.0
+                                           events   61.000000   61.000000       0.0
+                              permutation_upper_p    0.000999    0.000999       0.0
+       eval_positions_after_training_availability 3386.000000 3386.000000       0.0
+eval_positions_before_or_at_training_availability 4820.000000 4820.000000       0.0

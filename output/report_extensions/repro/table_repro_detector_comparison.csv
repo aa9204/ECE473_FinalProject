@@ -1,0 +1,6 @@
+table,committed_shape,reproduced_shape,max_abs_diff_numeric,nan_pattern_equal,nonnumeric_equal
+table_task1_latency_summary.csv,"(5, 13)","(5, 13)",0.0,True,True
+table_task2_policy_tradeoff.csv,"(24, 21)","(24, 21)",0.0,True,True
+table_task3_rotation_summary.csv,"(4, 12)","(4, 12)",0.0,True,True
+table_task1_wallet_latency.csv,"(53136, 22)","(53136, 22)",0.0,True,True
+table_task3_rotation_detail.csv,"(1472, 6)","(1472, 6)",0.0,True,True

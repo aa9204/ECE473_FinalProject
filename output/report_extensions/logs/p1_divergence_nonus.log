@@ -1,0 +1,20 @@
+=== Non-US
+sample                            statistic   estimate  n_events  wallet_ci_low  wallet_ci_high  wallet_boot_mean  event_block_ci_low  event_block_ci_high  event_block_boot_mean
+Non-US                                n_all 504.000000        61            NaN             NaN               NaN                 NaN                  NaN                    NaN
+Non-US                              n_pos_D 223.000000        61            NaN             NaN               NaN                 NaN                  NaN                    NaN
+Non-US                           n_nonpos_D 281.000000        61            NaN             NaN               NaN                 NaN                  NaN                    NaN
+Non-US              neg_share_all__mean_roi   0.527778        61       0.482093        0.571429          0.526903            0.469426             0.563758               0.513175
+Non-US            neg_share_pos_D__mean_roi   0.417040        61       0.352415        0.480221          0.415906            0.343192             0.467849               0.405144
+Non-US         neg_share_nonpos_D__mean_roi   0.615658        61       0.560137        0.667845          0.615054            0.549018             0.683561               0.609356
+Non-US      diff_pos_minus_nonpos__mean_roi  -0.198618        61      -0.278356       -0.118263         -0.199148           -0.300081            -0.114442              -0.204212
+Non-US         diff_pos_minus_all__mean_roi  -0.110737        61      -0.157382       -0.064203         -0.110997           -0.159564            -0.060760              -0.108030
+Non-US         neg_share_all__mean_roi_clip   0.537698        61       0.494048        0.581399          0.536921            0.476921             0.572228               0.521648
+Non-US       neg_share_pos_D__mean_roi_clip   0.434978        61       0.370212        0.497717          0.434079            0.350782             0.476417               0.413118
+Non-US    neg_share_nonpos_D__mean_roi_clip   0.619217        61       0.562718        0.672545          0.618580            0.558619             0.692330               0.618282
+Non-US diff_pos_minus_nonpos__mean_roi_clip  -0.184240        61      -0.262979       -0.105983         -0.184501           -0.304420            -0.110709              -0.205164
+Non-US    diff_pos_minus_all__mean_roi_clip  -0.102721        61      -0.148574       -0.057912         -0.102842           -0.160955            -0.058921              -0.108530
+Non-US            neg_share_all__pooled_roi   0.464286        61       0.420635        0.509921          0.463567            0.407828             0.517061               0.457275
+Non-US          neg_share_pos_D__pooled_roi   0.345291        61       0.281679        0.407407          0.345158            0.285168             0.412135               0.348340
+Non-US       neg_share_nonpos_D__pooled_roi   0.558719        61       0.500000        0.617021          0.557658            0.483521             0.637210               0.554088
+Non-US    diff_pos_minus_nonpos__pooled_roi  -0.213427        61      -0.292622       -0.124068         -0.212500           -0.310138            -0.110081              -0.205749
+Non-US       diff_pos_minus_all__pooled_roi  -0.118994        61      -0.167164       -0.069378         -0.118409           -0.164475            -0.059326              -0.108935

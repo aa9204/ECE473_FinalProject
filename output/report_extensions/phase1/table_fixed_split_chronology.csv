@@ -1,0 +1,3 @@
+subset,eval_positions,wallets,events,rho,rho_ci_low,rho_ci_high,perm_p_upper,eval_positions_scored_wallets,entered_after_wallet_training_availability,entered_at_or_before,after_but_before_last_training_market_availability_overall,training_wallets_scored
+pit_after_wallet_training_availability (used by s33),3386,266,61,0.42691149661847444,0.33159483019941594,0.4995219405753137,0.000999000999000999,8206,3386,4820,289,815
+contrast_all_eval_positions (NOT point-in-time),8206,448,61,0.34758266717646114,0.26626234806151683,0.41476800406524317,0.000999000999000999,8206,3386,4820,289,815
