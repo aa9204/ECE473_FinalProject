@@ -362,6 +362,16 @@ def run() -> None:
     recdf = pd.DataFrame(rec_rows)
     info = {"n_sources_train": int((split == "train").sum()), "n_sources_test": int((split == "test").sum()),
             "n_background_predecessors": len(bg_pred), **blocking, "logit_coefficients": dict(zip(["intercept"] + FEATS, map(float, beta)))}
+    # A2 Track 2 hook: persist the benchmark objects (real wallet ids -> gitignored private folder)
+    import pickle
+    priv = ROOT / "data" / "a2_private"
+    priv.mkdir(parents=True, exist_ok=True)
+    with open(priv / "a_benchmark.pkl", "wb") as fh:
+        pickle.dump({"te": te[["i", "j", "y", "s_logit", "s_simple", "src_i", "src_j"]], "tau_logit": float(pair_tab.query("method == 's_logit' and split == 'test'")["tau"].iloc[0]),
+                     "fm": fm, "econ": econ, "key": key, "id_source": id_source, "test_sources": test_sources,
+                     "pos_sources": pos_sources, "start": start, "tau_e": tau_e,
+                     "published": {"fragmented": recs["fragmented"].mean(), "oracle": recs["oracle"].mean(),
+                                   "s_logit": recs["s_logit"].mean(), "s_simple": recs["s_simple"].mean()}}, fh)
     pair_tab.to_csv(OUT / "table_a_pairwise_linkage.csv", index=False)
     pd.DataFrame(pr_rows).to_csv(OUT / "table_a_pr_curves_test.csv", index=False)
     res.to_csv(OUT / "table_a_downstream_recall.csv", index=False)
