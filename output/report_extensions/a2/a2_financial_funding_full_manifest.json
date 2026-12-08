@@ -1,0 +1,16 @@
+{
+ "tag": "funding_full",
+ "wallets": 4279,
+ "complete": 4276,
+ "with_any_incoming": 4276,
+ "wall_seconds": 778.4,
+ "api": {
+  "calls": 3199,
+  "errors": 0,
+  "rate_limited": 818,
+  "seconds": 906.7,
+  "truncated_wallet_dirs": 0
+ },
+ "retrieved_utc": "2026-12-08T21:05:27.070800+00:00",
+ "endpoint": "alchemy_getAssetTransfers (polygon-mainnet)"
+}

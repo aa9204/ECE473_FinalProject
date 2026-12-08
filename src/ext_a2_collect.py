@@ -60,11 +60,16 @@ STATS = {"rpc_calls": 0, "rpc_errors": 0, "rpc_seconds": 0.0, "gamma_calls": 0, 
 
 def _cached(path: Path, fetch):
     if path.exists():
-        return json.loads(path.read_text())
+        try:
+            return json.loads(path.read_text())
+        except json.JSONDecodeError:  # partial write from an interrupted run: refetch
+            pass
     val = fetch()
     if val is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(val))
+        tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(val))
+        tmp.replace(path)  # atomic: concurrent readers never see a partial file
     return val
 
 

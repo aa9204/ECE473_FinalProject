@@ -173,7 +173,8 @@ def funding_table(U: pd.DataFrame, fills: set) -> pd.DataFrame:
         return fd
     # settlement check via the transaction's target contract (cached RPC lookups)
     with ThreadPoolExecutor(6) as pool:
-        tos = dict(zip(fd["hash"], pool.map(tx_to, fd["hash"])))
+        uniq = list(dict.fromkeys(fd["hash"]))
+        tos = dict(zip(uniq, pool.map(tx_to, uniq)))
     fd["tx_to"] = fd["hash"].map(tos)
     fd = fd[~fd["tx_to"].isin(INFRA)]
     return fd
