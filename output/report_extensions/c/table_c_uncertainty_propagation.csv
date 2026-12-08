@@ -1,0 +1,10 @@
+spec,kappa_over_L,w_over_G,base_trader_support,base_observer_support,base_observability,share_draws_same_observer_support,share_draws_same_trader_support,observability_ci_low,observability_ci_high
+detection_only,0.02,0.05,Reveal+Hide-entered,Ignore+Adaptive,0.009900000000000004,1.0,0.99,0.00572863636363635,0.01984583333333332
+detection_only,0.05,0.2,Reveal+Hide-entered,Ignore+Adaptive,0.09899999999999998,0.975,0.965,0.05397142857142866,0.19339285714285714
+detection_only,0.1,0.1,Reveal+Hide-entered,Ignore+Adaptive,0.09900000000000006,0.48,0.475,0.05728636363636366,0.5454545454545454
+timing_adjusted_detected_identity,0.02,0.05,Reveal+Hide-resolution,Ignore+Adaptive,0.00469937909289075,0.815,1.0,0.0028242417247623815,0.00888226737965418
+timing_adjusted_detected_identity,0.05,0.2,Reveal+Hide-resolution,Ignore+Adaptive,0.04699379092890782,0.77,0.945,0.0,0.07855049636398168
+timing_adjusted_detected_identity,0.1,0.1,Reveal+Hide-resolution,Ignore+Adaptive,0.04699379092890777,0.805,0.985,0.028242417247624288,0.08882267379654203
+timing_adjusted_all_identities,0.02,0.05,Reveal+Hide-entered,Ignore+Adaptive,0.013556228928160018,0.975,0.93,0.007835219432272228,0.02722933041860387
+timing_adjusted_all_identities,0.05,0.2,Reveal+Hide-entered,Ignore+Adaptive,0.1355622892816001,0.805,0.76,0.0,0.27080531246204864
+timing_adjusted_all_identities,0.1,0.1,Reveal,Adaptive,0.3319507234532062,0.835,0.825,0.07835219432272257,0.4398360913566649

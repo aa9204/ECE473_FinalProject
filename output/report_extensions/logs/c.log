@@ -1,0 +1,25 @@
+observer                                          Adaptive       Dir      Econ Ignore
+quantity               trader                                                        
+A_all                  Hide-entered          NaN       0.0       0.0       0.0    0.0
+                       Hide-resolution       NaN  0.321629   0.04912   0.32149    0.0
+                       Reveal                NaN  0.331951   0.04912  0.331951    0.0
+A_det                  Hide-entered          NaN       0.0       0.0       0.0    0.0
+                       Hide-resolution       NaN  0.003087  0.000791  0.002401    0.0
+                       Reveal                NaN  0.331951   0.04912  0.331951    0.0
+Kbar_identities_window Hide-entered          5.5       NaN       NaN       NaN    NaN
+                       Hide-resolution  2.545455       NaN       NaN       NaN    NaN
+                       Reveal                1.0       NaN       NaN       NaN    NaN
+d                      Hide-entered          NaN       0.0       0.0       0.0    0.0
+                       Hide-resolution       NaN       0.5  0.090909       0.5    0.0
+                       Reveal                NaN  0.454545  0.090909  0.454545    0.0
+                             spec  kappa_over_L  w_over_G    base_trader_support base_observer_support  base_observability  share_draws_same_observer_support  share_draws_same_trader_support  observability_ci_low  observability_ci_high
+                   detection_only          0.02      0.05    Reveal+Hide-entered       Ignore+Adaptive            0.009900                              1.000                            0.990              0.005729               0.019846
+                   detection_only          0.05      0.20    Reveal+Hide-entered       Ignore+Adaptive            0.099000                              0.975                            0.965              0.053971               0.193393
+                   detection_only          0.10      0.10    Reveal+Hide-entered       Ignore+Adaptive            0.099000                              0.480                            0.475              0.057286               0.545455
+timing_adjusted_detected_identity          0.02      0.05 Reveal+Hide-resolution       Ignore+Adaptive            0.004699                              0.815                            1.000              0.002824               0.008882
+timing_adjusted_detected_identity          0.05      0.20 Reveal+Hide-resolution       Ignore+Adaptive            0.046994                              0.770                            0.945              0.000000               0.078550
+timing_adjusted_detected_identity          0.10      0.10 Reveal+Hide-resolution       Ignore+Adaptive            0.046994                              0.805                            0.985              0.028242               0.088823
+   timing_adjusted_all_identities          0.02      0.05    Reveal+Hide-entered       Ignore+Adaptive            0.013556                              0.975                            0.930              0.007835               0.027229
+   timing_adjusted_all_identities          0.05      0.20    Reveal+Hide-entered       Ignore+Adaptive            0.135562                              0.805                            0.760              0.000000               0.270805
+   timing_adjusted_all_identities          0.10      0.10                 Reveal              Adaptive            0.331951                              0.835                            0.825              0.078352               0.439836
+EXIT 0

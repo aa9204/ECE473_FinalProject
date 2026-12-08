@@ -1,0 +1,199 @@
+reference_set,n_wallets,quantity,trader,observer,value
+econ_ref_pos,22,d,Reveal,Ignore,0.0
+econ_ref_pos,22,d,Reveal,Econ,0.45454545454545453
+econ_ref_pos,22,d,Reveal,Dir,0.09090909090909091
+econ_ref_pos,22,d,Reveal,Adaptive,0.45454545454545453
+econ_ref_pos,22,d,Hide-resolution,Ignore,0.0
+econ_ref_pos,22,d,Hide-resolution,Econ,0.5
+econ_ref_pos,22,d,Hide-resolution,Dir,0.09090909090909091
+econ_ref_pos,22,d,Hide-resolution,Adaptive,0.5
+econ_ref_pos,22,d,Hide-entered,Ignore,0.0
+econ_ref_pos,22,d,Hide-entered,Econ,0.0
+econ_ref_pos,22,d,Hide-entered,Dir,0.0
+econ_ref_pos,22,d,Hide-entered,Adaptive,0.0
+econ_ref_pos,22,A_det,Reveal,Ignore,0.0
+econ_ref_pos,22,A_det,Reveal,Econ,0.3319507234532062
+econ_ref_pos,22,A_det,Reveal,Dir,0.049120289848796156
+econ_ref_pos,22,A_det,Reveal,Adaptive,0.3319507234532062
+econ_ref_pos,22,A_det,Hide-resolution,Ignore,0.0
+econ_ref_pos,22,A_det,Hide-resolution,Econ,0.0024013006732350015
+econ_ref_pos,22,A_det,Hide-resolution,Dir,0.0007909175861235032
+econ_ref_pos,22,A_det,Hide-resolution,Adaptive,0.0030871619260014263
+econ_ref_pos,22,A_det,Hide-entered,Ignore,0.0
+econ_ref_pos,22,A_det,Hide-entered,Econ,0.0
+econ_ref_pos,22,A_det,Hide-entered,Dir,0.0
+econ_ref_pos,22,A_det,Hide-entered,Adaptive,0.0
+econ_ref_pos,22,A_all,Reveal,Ignore,0.0
+econ_ref_pos,22,A_all,Reveal,Econ,0.3319507234532062
+econ_ref_pos,22,A_all,Reveal,Dir,0.049120289848796156
+econ_ref_pos,22,A_all,Reveal,Adaptive,0.3319507234532062
+econ_ref_pos,22,A_all,Hide-resolution,Ignore,0.0
+econ_ref_pos,22,A_all,Hide-resolution,Econ,0.32149046080438193
+econ_ref_pos,22,A_all,Hide-resolution,Dir,0.049120289848796156
+econ_ref_pos,22,A_all,Hide-resolution,Adaptive,0.321628633333582
+econ_ref_pos,22,A_all,Hide-entered,Ignore,0.0
+econ_ref_pos,22,A_all,Hide-entered,Econ,0.0
+econ_ref_pos,22,A_all,Hide-entered,Dir,0.0
+econ_ref_pos,22,A_all,Hide-entered,Adaptive,0.0
+econ_ref_pos,22,Kbar_identities_window,Reveal,,1.0
+econ_ref_pos,22,Kbar_identities_window,Hide-resolution,,2.5454545454545454
+econ_ref_pos,22,Kbar_identities_window,Hide-entered,,5.5
+econ_ref_pos,22,d_ci95,Reveal,Econ,"[0.273, 0.636]"
+econ_ref_pos,22,d_ci95,Reveal,Dir,"[0.000, 0.227]"
+econ_ref_pos,22,d_ci95,Reveal,Adaptive,"[0.273, 0.636]"
+econ_ref_pos,22,d_ci95,Hide-resolution,Econ,"[0.273, 0.683]"
+econ_ref_pos,22,d_ci95,Hide-resolution,Dir,"[0.000, 0.227]"
+econ_ref_pos,22,d_ci95,Hide-resolution,Adaptive,"[0.273, 0.683]"
+econ_ref_pos,22,d_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+econ_ref_pos,22,d_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+econ_ref_pos,22,d_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+econ_ref_pos,22,A_det_ci95,Reveal,Econ,"[0.182, 0.494]"
+econ_ref_pos,22,A_det_ci95,Reveal,Dir,"[0.000, 0.133]"
+econ_ref_pos,22,A_det_ci95,Reveal,Adaptive,"[0.182, 0.494]"
+econ_ref_pos,22,A_det_ci95,Hide-resolution,Econ,"[0.000, 0.006]"
+econ_ref_pos,22,A_det_ci95,Hide-resolution,Dir,"[0.000, 0.002]"
+econ_ref_pos,22,A_det_ci95,Hide-resolution,Adaptive,"[0.000, 0.007]"
+econ_ref_pos,22,A_det_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+econ_ref_pos,22,A_det_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+econ_ref_pos,22,A_det_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+econ_ref_pos,22,A_all_ci95,Reveal,Econ,"[0.182, 0.494]"
+econ_ref_pos,22,A_all_ci95,Reveal,Dir,"[0.000, 0.133]"
+econ_ref_pos,22,A_all_ci95,Reveal,Adaptive,"[0.182, 0.494]"
+econ_ref_pos,22,A_all_ci95,Hide-resolution,Econ,"[0.168, 0.495]"
+econ_ref_pos,22,A_all_ci95,Hide-resolution,Dir,"[0.000, 0.133]"
+econ_ref_pos,22,A_all_ci95,Hide-resolution,Adaptive,"[0.171, 0.495]"
+econ_ref_pos,22,A_all_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+econ_ref_pos,22,A_all_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+econ_ref_pos,22,A_all_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+dir_ref_pos,13,d,Reveal,Ignore,0.0
+dir_ref_pos,13,d,Reveal,Econ,0.15384615384615385
+dir_ref_pos,13,d,Reveal,Dir,0.3076923076923077
+dir_ref_pos,13,d,Reveal,Adaptive,0.15384615384615385
+dir_ref_pos,13,d,Hide-resolution,Ignore,0.0
+dir_ref_pos,13,d,Hide-resolution,Econ,0.23076923076923078
+dir_ref_pos,13,d,Hide-resolution,Dir,0.3076923076923077
+dir_ref_pos,13,d,Hide-resolution,Adaptive,0.23076923076923078
+dir_ref_pos,13,d,Hide-entered,Ignore,0.0
+dir_ref_pos,13,d,Hide-entered,Econ,0.0
+dir_ref_pos,13,d,Hide-entered,Dir,0.0
+dir_ref_pos,13,d,Hide-entered,Adaptive,0.0
+dir_ref_pos,13,A_det,Reveal,Ignore,0.0
+dir_ref_pos,13,A_det,Reveal,Econ,0.09835203210333664
+dir_ref_pos,13,A_det,Reveal,Dir,0.2692540469269996
+dir_ref_pos,13,A_det,Reveal,Adaptive,0.09835203210333664
+dir_ref_pos,13,A_det,Hide-resolution,Ignore,0.0
+dir_ref_pos,13,A_det,Hide-resolution,Econ,0.0
+dir_ref_pos,13,A_det,Hide-resolution,Dir,0.07564252294405906
+dir_ref_pos,13,A_det,Hide-resolution,Adaptive,0.0013384759149782362
+dir_ref_pos,13,A_det,Hide-entered,Ignore,0.0
+dir_ref_pos,13,A_det,Hide-entered,Econ,0.0
+dir_ref_pos,13,A_det,Hide-entered,Dir,0.0
+dir_ref_pos,13,A_det,Hide-entered,Adaptive,0.0
+dir_ref_pos,13,A_all,Reveal,Ignore,0.0
+dir_ref_pos,13,A_all,Reveal,Econ,0.09835203210333664
+dir_ref_pos,13,A_all,Reveal,Dir,0.2692540469269996
+dir_ref_pos,13,A_all,Reveal,Adaptive,0.09835203210333664
+dir_ref_pos,13,A_all,Hide-resolution,Ignore,0.0
+dir_ref_pos,13,A_all,Hide-resolution,Econ,0.15552109099950773
+dir_ref_pos,13,A_all,Hide-resolution,Dir,0.2691352981511915
+dir_ref_pos,13,A_all,Hide-resolution,Adaptive,0.15685956691448594
+dir_ref_pos,13,A_all,Hide-entered,Ignore,0.0
+dir_ref_pos,13,A_all,Hide-entered,Econ,0.0
+dir_ref_pos,13,A_all,Hide-entered,Dir,0.0
+dir_ref_pos,13,A_all,Hide-entered,Adaptive,0.0
+dir_ref_pos,13,Kbar_identities_window,Reveal,,1.0
+dir_ref_pos,13,Kbar_identities_window,Hide-resolution,,2.6153846153846154
+dir_ref_pos,13,Kbar_identities_window,Hide-entered,,8.307692307692308
+dir_ref_pos,13,d_ci95,Reveal,Econ,"[0.000, 0.385]"
+dir_ref_pos,13,d_ci95,Reveal,Dir,"[0.077, 0.540]"
+dir_ref_pos,13,d_ci95,Reveal,Adaptive,"[0.000, 0.385]"
+dir_ref_pos,13,d_ci95,Hide-resolution,Econ,"[0.077, 0.462]"
+dir_ref_pos,13,d_ci95,Hide-resolution,Dir,"[0.077, 0.538]"
+dir_ref_pos,13,d_ci95,Hide-resolution,Adaptive,"[0.077, 0.462]"
+dir_ref_pos,13,d_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+dir_ref_pos,13,d_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+dir_ref_pos,13,d_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+dir_ref_pos,13,A_det_ci95,Reveal,Econ,"[0.000, 0.290]"
+dir_ref_pos,13,A_det_ci95,Reveal,Dir,"[0.070, 0.485]"
+dir_ref_pos,13,A_det_ci95,Reveal,Adaptive,"[0.000, 0.290]"
+dir_ref_pos,13,A_det_ci95,Hide-resolution,Econ,"[0.000, 0.000]"
+dir_ref_pos,13,A_det_ci95,Hide-resolution,Dir,"[0.000, 0.214]"
+dir_ref_pos,13,A_det_ci95,Hide-resolution,Adaptive,"[0.000, 0.004]"
+dir_ref_pos,13,A_det_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+dir_ref_pos,13,A_det_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+dir_ref_pos,13,A_det_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+dir_ref_pos,13,A_all_ci95,Reveal,Econ,"[0.000, 0.290]"
+dir_ref_pos,13,A_all_ci95,Reveal,Dir,"[0.070, 0.485]"
+dir_ref_pos,13,A_all_ci95,Reveal,Adaptive,"[0.000, 0.290]"
+dir_ref_pos,13,A_all_ci95,Hide-resolution,Econ,"[0.026, 0.332]"
+dir_ref_pos,13,A_all_ci95,Hide-resolution,Dir,"[0.070, 0.468]"
+dir_ref_pos,13,A_all_ci95,Hide-resolution,Adaptive,"[0.026, 0.334]"
+dir_ref_pos,13,A_all_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+dir_ref_pos,13,A_all_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+dir_ref_pos,13,A_all_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+flagged_unfragmented_any,389,d,Reveal,Ignore,0.0
+flagged_unfragmented_any,389,d,Reveal,Econ,0.6503856041131105
+flagged_unfragmented_any,389,d,Reveal,Dir,0.43958868894601544
+flagged_unfragmented_any,389,d,Reveal,Adaptive,0.6349614395886889
+flagged_unfragmented_any,389,d,Hide-resolution,Ignore,0.0
+flagged_unfragmented_any,389,d,Hide-resolution,Econ,0.519280205655527
+flagged_unfragmented_any,389,d,Hide-resolution,Dir,0.37789203084832906
+flagged_unfragmented_any,389,d,Hide-resolution,Adaptive,0.532133676092545
+flagged_unfragmented_any,389,d,Hide-entered,Ignore,0.0
+flagged_unfragmented_any,389,d,Hide-entered,Econ,0.0
+flagged_unfragmented_any,389,d,Hide-entered,Dir,0.0
+flagged_unfragmented_any,389,d,Hide-entered,Adaptive,0.0
+flagged_unfragmented_any,389,A_det,Reveal,Ignore,0.0
+flagged_unfragmented_any,389,A_det,Reveal,Econ,0.11270136403649232
+flagged_unfragmented_any,389,A_det,Reveal,Dir,0.1743526123644412
+flagged_unfragmented_any,389,A_det,Reveal,Adaptive,0.12811339544276298
+flagged_unfragmented_any,389,A_det,Hide-resolution,Ignore,0.0
+flagged_unfragmented_any,389,A_det,Hide-resolution,Econ,0.0053158995364630725
+flagged_unfragmented_any,389,A_det,Hide-resolution,Dir,0.09377500919724972
+flagged_unfragmented_any,389,A_det,Hide-resolution,Adaptive,0.02306624612466209
+flagged_unfragmented_any,389,A_det,Hide-entered,Ignore,0.0
+flagged_unfragmented_any,389,A_det,Hide-entered,Econ,0.0
+flagged_unfragmented_any,389,A_det,Hide-entered,Dir,0.0
+flagged_unfragmented_any,389,A_det,Hide-entered,Adaptive,0.0
+flagged_unfragmented_any,389,A_all,Reveal,Ignore,0.0
+flagged_unfragmented_any,389,A_all,Reveal,Econ,0.11270136403649232
+flagged_unfragmented_any,389,A_all,Reveal,Dir,0.1743526123644412
+flagged_unfragmented_any,389,A_all,Reveal,Adaptive,0.12811339544276298
+flagged_unfragmented_any,389,A_all,Hide-resolution,Ignore,0.0
+flagged_unfragmented_any,389,A_all,Hide-resolution,Econ,0.07582878262243736
+flagged_unfragmented_any,389,A_all,Hide-resolution,Dir,0.15255025061106364
+flagged_unfragmented_any,389,A_all,Hide-resolution,Adaptive,0.09886435082917819
+flagged_unfragmented_any,389,A_all,Hide-entered,Ignore,0.0
+flagged_unfragmented_any,389,A_all,Hide-entered,Econ,0.0
+flagged_unfragmented_any,389,A_all,Hide-entered,Dir,0.0
+flagged_unfragmented_any,389,A_all,Hide-entered,Adaptive,0.0
+flagged_unfragmented_any,389,Kbar_identities_window,Reveal,,1.0
+flagged_unfragmented_any,389,Kbar_identities_window,Hide-resolution,,1.7480719794344473
+flagged_unfragmented_any,389,Kbar_identities_window,Hide-entered,,4.334190231362468
+flagged_unfragmented_any,389,d_ci95,Reveal,Econ,"[0.601, 0.702]"
+flagged_unfragmented_any,389,d_ci95,Reveal,Dir,"[0.393, 0.499]"
+flagged_unfragmented_any,389,d_ci95,Reveal,Adaptive,"[0.586, 0.679]"
+flagged_unfragmented_any,389,d_ci95,Hide-resolution,Econ,"[0.473, 0.566]"
+flagged_unfragmented_any,389,d_ci95,Hide-resolution,Dir,"[0.339, 0.432]"
+flagged_unfragmented_any,389,d_ci95,Hide-resolution,Adaptive,"[0.478, 0.578]"
+flagged_unfragmented_any,389,d_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+flagged_unfragmented_any,389,d_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+flagged_unfragmented_any,389,d_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+flagged_unfragmented_any,389,A_det_ci95,Reveal,Econ,"[0.092, 0.137]"
+flagged_unfragmented_any,389,A_det_ci95,Reveal,Dir,"[0.145, 0.204]"
+flagged_unfragmented_any,389,A_det_ci95,Reveal,Adaptive,"[0.105, 0.155]"
+flagged_unfragmented_any,389,A_det_ci95,Hide-resolution,Econ,"[0.002, 0.010]"
+flagged_unfragmented_any,389,A_det_ci95,Hide-resolution,Dir,"[0.074, 0.117]"
+flagged_unfragmented_any,389,A_det_ci95,Hide-resolution,Adaptive,"[0.013, 0.037]"
+flagged_unfragmented_any,389,A_det_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+flagged_unfragmented_any,389,A_det_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+flagged_unfragmented_any,389,A_det_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
+flagged_unfragmented_any,389,A_all_ci95,Reveal,Econ,"[0.092, 0.137]"
+flagged_unfragmented_any,389,A_all_ci95,Reveal,Dir,"[0.145, 0.204]"
+flagged_unfragmented_any,389,A_all_ci95,Reveal,Adaptive,"[0.105, 0.155]"
+flagged_unfragmented_any,389,A_all_ci95,Hide-resolution,Econ,"[0.059, 0.095]"
+flagged_unfragmented_any,389,A_all_ci95,Hide-resolution,Dir,"[0.126, 0.185]"
+flagged_unfragmented_any,389,A_all_ci95,Hide-resolution,Adaptive,"[0.077, 0.121]"
+flagged_unfragmented_any,389,A_all_ci95,Hide-entered,Econ,"[0.000, 0.000]"
+flagged_unfragmented_any,389,A_all_ci95,Hide-entered,Dir,"[0.000, 0.000]"
+flagged_unfragmented_any,389,A_all_ci95,Hide-entered,Adaptive,"[0.000, 0.000]"
