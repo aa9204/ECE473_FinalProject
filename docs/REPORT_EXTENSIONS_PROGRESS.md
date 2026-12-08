@@ -4,24 +4,23 @@
 **Environment:** `.venv` (Python 3.13 from `/opt/miniconda3`, `pip install -r requirements-lock.txt`).
 Run everything as `.venv/bin/python src/<script>.py` from repo root.
 
-## Status
+## Status (updated 2026-12-08)
 
 | Stage | Status | Outputs | Command |
 |---|---|---|---|
-| Env setup | done | `.venv/` | see above; `pytest tests` → 97 passed, 3 xfailed |
-| Corrected data rebuild | running (Pre done, 79 s) | `data/processed/corrected/phase1b.v1/{us,nonus,pre}` | parallel per sample: `cd src && ../.venv/bin/python ext_rebuild_one.py {US,Non-US,Pre}` (logs `output/report_extensions/logs/rebuild_*.log`). GE not rebuilt (not needed). Sequential `s30 --phase1b` was too slow (~1 h single-threaded). |
-| Evidence cache | queued after rebuild | `output/report_extensions/cache/<sample>_{priced,econ,execs}.csv.gz` | `.venv/bin/python src/ext_evidence.py US Non-US` |
-| Baseline reproduction | pending | `output/report_extensions/repro/` | see Reproduction section |
-| 54.9% baseline check | pending | `output/report_extensions/phase1/table_divergence_baseline.csv` | `src/ext_p1_divergence_baseline.py` |
-| Fixed-split chronology check | pending | `output/report_extensions/phase1/` | |
-| Preregistration | **committed** ccc8bbf | `docs/PREREG_ADDENDUM_3_REPORT_EXTENSIONS.md` | |
-| Tooling + tests | committed a34d1a2, f5d3fa9 | `src/ext_*.py`, `tests/test_ext_*.py` (20 tests pass) | `.venv/bin/python -m pytest tests/test_ext_*.py` |
-| Extension B | script ready | `output/report_extensions/b/` | `src/ext_b_adaptive_detection.py Non-US US` (needs evidence cache) |
-| Extension C | script ready | `output/report_extensions/c/` | `src/ext_c_extended_game.py` (needs B caches) |
-| Extension A | script ready | `output/report_extensions/a/` | `src/ext_a_linkage.py` (needs B caches) |
-| Figures / summary | script ready | `output/report_extensions/figures/` | `src/ext_figures.py` |
-| Repro: Non-US fixed split + chronology | script ready | `output/report_extensions/phase1/` | `src/ext_p1_chronology.py` |
-| Repro: Stage 2 v2 persistence | script ready | `output/report_extensions/repro/` | `src/ext_p1_repro_stage2.py` |
+| Env setup | done | `.venv/` | `pytest tests` → 97 passed, 3 xfailed; ext tests 20 passed |
+| Corrected data rebuild | done (US 911 s, Non-US 1705 s, Pre 79 s; GE not rebuilt) | `data/processed/corrected/phase1b.v1/{us,nonus,pre}` | `cd src && ../.venv/bin/python ext_rebuild_one.py {US,Non-US,Pre}` |
+| Evidence cache | done | `output/report_extensions/cache/` (gitignored) | `.venv/bin/python src/ext_evidence.py US Non-US` |
+| Repro: detector tradeoff tables | done, exact (max diff 0) — commit a9fcf1e | `output/report_extensions/repro/` | `src/ext_p1_repro_detector.py` |
+| 54.9% baseline check | done (US, Non-US) — a9fcf1e | `phase1/table_divergence_baseline.csv` | `src/ext_p1_divergence_baseline.py US Non-US` |
+| Fixed-split chronology | done; 4,820 / 3,386 confirmed; rho 0.427 exact — a9fcf1e | `phase1/table_fixed_split_chronology.csv`, `table_repro_nonus_fixed_split.csv` | `src/ext_p1_chronology.py` |
+| Repro: Stage 2 v2 persistence | done, exact (12 rows; US rho 0.314, Holm 0.017) | `repro/table_repro_stage2_persistence.csv` | `src/ext_p1_repro_stage2.py` |
+| Preregistration | committed ccc8bbf | `docs/PREREG_ADDENDUM_3_REPORT_EXTENSIONS.md` | |
+| Extension B | done — 4609ad0. Non-US primary: **rejected** (latency failed). US: inconclusive (underpowered, 15 < 20 positives) | `output/report_extensions/b/` | `src/ext_b_adaptive_detection.py Non-US US` |
+| Extension C | done (Non-US only; US C replication not run) | `output/report_extensions/c/` | `src/ext_c_extended_game.py` |
+| Extension A | done. Primary logit recovery 0.073 [-0.02, 0.17] → **rejected**; simple 0.164 [0.00, 0.33] inconclusive | `output/report_extensions/a/` | `src/ext_a_linkage.py` |
+| Figures | done, visually checked | `output/report_extensions/figures/` | `src/ext_figures.py` |
+| Technical summary | done | `docs/REPORT_EXTENSIONS_TECHNICAL_SUMMARY.md` | |
 
 ## Methodological decisions (chronological)
 
@@ -46,6 +45,25 @@ Run everything as `.venv/bin/python src/<script>.py` from repo root.
 6. Exploratory timing (B6): reported descriptively with event-level summaries; no Holm-corrected
    hypothesis test was run (deviation; descriptive only).
 
+7. Post-prereg deviations (reporting only, no endpoint/threshold change): `rate_unmatched` flag
+   uses a 1/n tolerance (it was always True from rounding); EXPLORATORY eligibility-timing metrics
+   (ever-eligible share, median days to first eligibility) were added to B after the primary run
+   design and are labeled exploratory.
+8. Detector repro: `table_task1_wallet_latency.csv` (8.8 MB) is byte-identical to the committed
+   original, so it was not re-committed.
+
+9. Extension A: `recall_under` crashed on dict id-maps (fixed before any A result existed). A
+   supplementary "recall without false-owner chains" was added after seeing that most links are
+   false merges (reporting only; preregistered recovery endpoint unchanged).
+10. Extension C run for Non-US only (prereg primary); outputs use fixed filenames, so a US run
+    would need a separate output dir.
+
+## Remaining (needs the user)
+
+- Review results and verdicts; decide whether to run US C replication.
+- McKayla: earlier linkage experiment (A treated as new work).
+- Push/merge only with approval. Intro/findings/conclusion are student-written.
+
 ## Cuts (and why)
 
 - Financial (funding/transfer) linkage: no data in repo; collection out of timebox; unusable in a
@@ -59,6 +77,3 @@ Run everything as `.venv/bin/python src/<script>.py` from repo root.
 - System python 3.9 incompatible with lockfile → solved by `.venv` (3.13).
 - Corrected data missing on this machine → rebuilt from complete raw caches (473/473 markets).
 
-## Remaining tasks
-
-See Status table.
