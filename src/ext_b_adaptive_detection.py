@@ -154,7 +154,7 @@ def run(sample: str) -> None:
             taus[(pol, r)] = tau
             thr_rows.append({"sample": sample, "policy": pol, "target_rate": r, "tau": tau, "val_achieved_rate": ach,
                              "val_ever_eligible_share": elig_share, "n_val_active": len(val_act),
-                             "rate_unmatched": ach < r - 1e-9})
+                             "rate_unmatched": ach < r - 1.0 / len(val_act) - 1e-12})
     thr = pd.DataFrame(thr_rows)
 
     # ---------------- reference labels ----------------
@@ -202,6 +202,17 @@ def run(sample: str) -> None:
                 add(pol, r, popname, "rmst_days_all", rmst(fd, WINDOW), n=len(pop))
                 if popname != "active":
                     continue
+                # EXPLORATORY (added after prereg; mechanism only): when does each policy's score first exist?
+                sc = wp[wp["source"].isin(pop)].copy()
+                from ext_detection import policy_score as _ps
+                sc = sc[np.isfinite(_ps(sc, pol))]
+                fe = sc.groupby("source")["elapsed_days"].min().reindex(pop)
+                add(pol, r, popname, "EXPLORATORY_ever_eligible_share", float(fe.notna().mean()), n=len(pop))
+                add(pol, r, popname, "EXPLORATORY_median_days_to_first_eligibility",
+                    float(fe.dropna().median()) if fe.notna().any() else np.nan, n=int(fe.notna().sum()),
+                    note="conditional on ever eligible")
+                for h in (7, 14, 30):
+                    add(pol, r, popname, f"EXPLORATORY_eligible_by_day_{h}", float((fe <= h).mean()), n=len(pop))
                 add(pol, r, popname, "conditional_median_days_to_flag", float(fd.dropna().median()) if fd.notna().any() else np.nan,
                     n=int(fd.notna().sum()), note="supplementary; conditional on being flagged")
                 for lab in ("econ_ref", "dir_ref"):

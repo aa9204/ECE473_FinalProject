@@ -157,11 +157,13 @@ def bootstrap(d_mkt: pd.DataFrame, eval_pos: pd.DataFrame, kind: str, rng: np.ra
     return pd.DataFrame(draws)
 
 
-def main() -> None:
+def main(only: list[str] | None = None) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
     rows = []
     for sample, dir_name, mkt_file, split_q in SAMPLES:
+        if only and sample not in only:
+            continue
         if sample == "GE":  # GE corrected tables not rebuilt in this session (not needed; see progress log)
             continue
         print(f"=== {sample}", flush=True)
@@ -178,8 +180,13 @@ def main() -> None:
                     row[f"{k}_boot_mean"] = float(b[stat].mean())
             rows.append(row)
         print(pd.DataFrame(rows[-len(point):]).to_string(index=False), flush=True)
-    pd.DataFrame(rows).to_csv(OUT / "table_divergence_baseline.csv", index=False)
+    out = OUT / "table_divergence_baseline.csv"
+    new = pd.DataFrame(rows)
+    if out.exists():
+        old = pd.read_csv(out)
+        new = pd.concat([old[~old["sample"].isin(new["sample"])], new], ignore_index=True)
+    new.to_csv(out, index=False)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:] or None)
