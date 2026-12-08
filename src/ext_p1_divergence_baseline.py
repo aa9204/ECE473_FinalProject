@@ -62,19 +62,24 @@ def build_inputs(dir_name: str, mkt_file: str, split_q: float) -> tuple[pd.DataF
     execs = pd.read_csv(corrected / "executions.csv.gz", dtype={"token_id": str})
     pos = pd.read_csv(corrected / "positions.csv.gz")
 
-    ref_df, wallet_txs = build_market_price_series(execs)
-    exp_inc = filter_exposure_increasing(execs)
-    exp_inc = exp_inc.merge(
-        markets[["condition_id", "resolution_ts", "event_slug", "start_ts"]].drop_duplicates("condition_id"),
-        on="condition_id", how="inner",
-    )
-    exp_inc = exp_inc[pd.to_numeric(exp_inc["timestamp"], errors="coerce") < exp_inc["resolution_ts"]].copy()
-    priced = attach_stage2_prices(
-        exp_inc, ref_df, wallet_txs,
-        pre_tolerance_sec=PRIMARY_PRE_TOLERANCE_SEC,
-        forward_tolerances_sec=PRIMARY_FORWARD_TOLERANCES_SEC,
-        lookback_hours=(1,), exclude_own_tx=True,
-    )
+    label = {"us": "US", "nonus": "Non-US", "ge": "GE"}[dir_name]
+    cache = ROOT / "output" / "report_extensions" / "cache" / f"{label}_priced.csv.gz"
+    if cache.exists():  # identical computation, cached by ext_evidence.py
+        priced = pd.read_csv(cache, dtype={"wallet": str, "condition_id": str})
+    else:
+        ref_df, wallet_txs = build_market_price_series(execs)
+        exp_inc = filter_exposure_increasing(execs)
+        exp_inc = exp_inc.merge(
+            markets[["condition_id", "resolution_ts", "event_slug", "start_ts"]].drop_duplicates("condition_id"),
+            on="condition_id", how="inner",
+        )
+        exp_inc = exp_inc[pd.to_numeric(exp_inc["timestamp"], errors="coerce") < exp_inc["resolution_ts"]].copy()
+        priced = attach_stage2_prices(
+            exp_inc, ref_df, wallet_txs,
+            pre_tolerance_sec=PRIMARY_PRE_TOLERANCE_SEC,
+            forward_tolerances_sec=PRIMARY_FORWARD_TOLERANCES_SEC,
+            lookback_hours=(1,), exclude_own_tx=True,
+        )
     cutoff = float(markets["resolution_ts"].quantile(split_q))
     eval_ids = set(markets.loc[markets["resolution_ts"] > cutoff, "condition_id"])
     d_mkt = aggregate_to_market_level(priced[priced["condition_id"].isin(eval_ids)], "A_24h", markets)
@@ -157,6 +162,8 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     rows = []
     for sample, dir_name, mkt_file, split_q in SAMPLES:
+        if sample == "GE":  # GE corrected tables not rebuilt in this session (not needed; see progress log)
+            continue
         print(f"=== {sample}", flush=True)
         d_mkt, eval_pos = build_inputs(dir_name, mkt_file, split_q)
         point = shares(wallet_table(d_mkt, eval_pos))
