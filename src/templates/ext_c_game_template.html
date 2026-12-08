@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch Me If You Can: Round 2 (3×4 Ghost vs. Hunter)</title>
+<style>
+:root {
+  --bg-deep: #070B14; --bg-panel: #0F172A; --bg-card: #131E33; --bg-elevated: #1A2742;
+  --border: #263552; --border-strong: #374B73;
+  --text: #F1F5F9; --text-soft: #CBD5E1; --text-muted: #94A3B8;
+  --ghost: #8B5CF6; --ghost-soft: rgba(139,92,246,0.16); --ghost-border: rgba(139,92,246,0.45);
+  --hunter: #14B8A6; --hunter-soft: rgba(20,184,166,0.14); --hunter-border: rgba(20,184,166,0.45);
+  --detect: #EF4444; --detect-soft: rgba(239,68,68,0.15);
+  --conceal: #10B981; --conceal-soft: rgba(16,185,129,0.14);
+  --amber: #F59E0B; --amber-soft: rgba(245,158,11,0.14);
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg-deep); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+a { color: #5EEAD4; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 14px 24px; background: var(--bg-panel); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+.brand { font-weight: 800; letter-spacing: .08em; font-size: 1.05rem; }
+.brand span.g { color: var(--ghost); } .brand span.h { color: var(--hunter); }
+.brand-sub { color: var(--text-muted); font-size: .8rem; letter-spacing: 0; font-weight: 500; }
+.seg { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { background: none; border: 0; color: var(--text-soft); padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .85rem; }
+.seg button.active { background: var(--bg-elevated); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.seg button:focus-visible, .btn:focus-visible, .pick:focus-visible { outline: 2px solid #5EEAD4; outline-offset: 2px; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; align-items: end;
+  background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px; }
+.ctl label { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+.ctl .val { color: var(--text); font-weight: 600; }
+input[type=range] { width: 100%; accent-color: var(--amber); }
+.hyp { color: var(--amber); font-size: .72rem; border: 1px solid rgba(245,158,11,.4); border-radius: 6px; padding: 0 5px; margin-left: 4px; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.card p.lead { margin: 0 0 12px; color: var(--text-soft); font-size: .9rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.picks { display: grid; gap: 10px; }
+.picks.three { grid-template-columns: repeat(3, 1fr); } .picks.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 860px) { .picks.three, .picks.four { grid-template-columns: 1fr 1fr; } }
+.pick { text-align: left; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text); cursor: pointer; font: inherit; }
+.pick:hover { border-color: var(--border-strong); }
+.pick .t { font-weight: 700; display: block; margin-bottom: 2px; }
+.pick .s { color: var(--text-muted); font-size: .8rem; display: block; }
+.pick .c { font-size: .78rem; margin-top: 6px; display: block; color: var(--text-soft); }
+.pick.ghost.sel { border-color: var(--ghost); background: var(--ghost-soft); box-shadow: 0 0 0 1px var(--ghost); }
+.pick.hunter.sel { border-color: var(--hunter); background: var(--hunter-soft); box-shadow: 0 0 0 1px var(--hunter); }
+.btn { background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text); border-radius: 9px; padding: 8px 14px; cursor: pointer; font: inherit; font-size: .88rem; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.ghost { border-color: var(--ghost); background: var(--ghost-soft); }
+.btn.hunter { border-color: var(--hunter); background: var(--hunter-soft); }
+.btn.amber { border-color: var(--amber); background: var(--amber-soft); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.steps { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.pill { font-size: .75rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+.pill.on { color: var(--text); border-color: var(--amber); background: var(--amber-soft); }
+.hidden { display: none !important; }
+.locked { text-align: center; padding: 26px; border: 1px dashed var(--ghost-border); border-radius: 10px; color: var(--text-soft); }
+.outcome h3 { font-size: 1.6rem; letter-spacing: .06em; margin: 0 0 4px; }
+.outcome .sub { color: var(--text-soft); margin-bottom: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.tile { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.tile .k { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+.tile .v { font-size: 1.35rem; font-weight: 700; }
+.tile .n { font-size: .75rem; color: var(--text-muted); }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+th { color: var(--text-soft); font-weight: 600; background: var(--bg-elevated); }
+td.lbl, th.lbl { text-align: left; }
+td.insup { background: rgba(245,158,11,.10); box-shadow: inset 0 0 0 1px rgba(245,158,11,.55); }
+.u-g { color: #C4B5FD; } .u-h { color: #5EEAD4; }
+.bar { height: 6px; border-radius: 3px; background: var(--border); margin-top: 4px; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 3px 0 0 3px; }
+.note { font-size: .8rem; color: var(--text-muted); }
+.warn { border-left: 3px solid var(--amber); padding: 8px 12px; background: var(--amber-soft); border-radius: 0 8px 8px 0; font-size: .85rem; color: var(--text-soft); margin: 10px 0; }
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .maps { grid-template-columns: 1fr; } }
+.map { position: relative; }
+.map canvas { width: 100%; aspect-ratio: 1.25; display: block; cursor: crosshair; border-radius: 6px; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--text-muted); margin-top: 6px; }
+.legend .ramp { flex: 1; height: 8px; border-radius: 4px; }
+#tip { position: fixed; pointer-events: none; background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: 8px;
+  padding: 8px 10px; font-size: .78rem; color: var(--text-soft); max-width: 300px; z-index: 20; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+#tip b { color: var(--text); }
+.score { display: flex; gap: 18px; flex-wrap: wrap; font-size: .9rem; }
+.score b { font-size: 1.1rem; }
+footer { color: var(--text-muted); font-size: .78rem; max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">CATCH ME IF YOU CAN · <span class="g">GHOST</span> vs. <span class="h">HUNTER</span> · ROUND 2</div>
+    <div class="brand-sub">Extended 3×4 game · detection rates measured on the Polymarket Non-US test cohort · costs hypothetical</div>
+  </div>
+  <nav class="seg" role="tablist" aria-label="Sections">
+    <button class="active" data-tab="play" role="tab">Play</button>
+    <button data-tab="explore" role="tab">Equilibrium explorer</button>
+    <button data-tab="measured" role="tab">What we measured</button>
+    <button data-tab="about" role="tab">About</button>
+  </nav>
+</header>
+
+<main>
+  <section class="controls" aria-label="Game settings">
+    <div class="ctl">
+      <label>Payoff rule</label>
+      <div class="seg" id="specSeg">
+        <button data-spec="detection_only">Detection only</button>
+        <button data-spec="timing_adjusted_detected_identity" class="active">Caught in time</button>
+        <button data-spec="timing_adjusted_all_identities">Caught in time (optimistic)</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label for="kappa">Cost per extra wallet κ/L <span class="hyp">hypothetical</span> <span class="val mono" id="kappaVal"></span></label>
+      <input id="kappa" type="range" min="0" max="40" step="1" value="8">
+    </div>
+    <div class="ctl">
+      <label for="wcost">Monitoring cost w/G <span class="hyp">hypothetical</span> <span class="val mono" id="wVal"></span></label>
+      <input id="wcost" type="range" min="0" max="40" step="1" value="8">
+    </div>
+    <div class="ctl">
+      <label>Value of a directional catch, G<sub>dir</sub>/G</label>
+      <div class="seg" id="gdirSeg">
+        <button data-g="1" class="active">1.0</button>
+        <button data-g="0.5">0.5</button>
+      </div>
+    </div>
+    <div class="note" id="specNote" style="grid-column: 1 / -1;"></div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="tab-play">
+    <div class="card">
+      <div class="row" style="margin-top:0; justify-content: space-between;">
+        <div class="seg" id="modeSeg">
+          <button data-mode="hotseat" class="active">Two players (pass the laptop)</button>
+          <button data-mode="cpu-hunter">You are the Ghost vs. computer</button>
+          <button data-mode="cpu-ghost">You are the Hunter vs. computer</button>
+        </div>
+        <div class="score" aria-live="polite">
+          <span>Rounds <b class="mono" id="scRounds">0</b></span>
+          <span class="u-g">Ghost total <b class="mono" id="scGhost">0.000</b></span>
+          <span class="u-h">Hunter total <b class="mono" id="scHunter">0.000</b></span>
+          <button class="btn" id="resetScore" style="padding:4px 10px;">Reset</button>
+        </div>
+      </div>
+      <p class="note" id="modeNote" style="margin:10px 0 0;"></p>
+    </div>
+
+    <div class="card">
+      <div class="steps"><span class="pill on" id="p1">1 · Ghost hides</span><span class="pill" id="p2">2 · Hunter watches</span><span class="pill" id="p3">3 · Reveal</span></div>
+
+      <div id="stepGhost">
+        <h2 style="color:#DDD6FE">Ghost: how do you trade?</h2>
+        <p class="lead">You are a historically high-ranked trader. Choose how to spread your trading across wallets. More wallets cost more, and the Hunter can only see wallets, not people.</p>
+        <div class="picks three" id="ghostPicks"></div>
+        <div class="row"><button class="btn ghost" id="lockGhost" disabled>Lock in &amp; pass to the Hunter</button></div>
+      </div>
+
+      <div id="stepHunter" class="hidden">
+        <div class="locked" id="lockedMsg">🔒 The Ghost has locked in a strategy. Hunter, pick your monitor.</div>
+        <h2 style="color:#99F6E4; margin-top:16px;">Hunter: what do you watch?</h2>
+        <p class="lead">Each monitor scores every wallet with point-in-time evidence and flags it once the score crosses a threshold set to flag 10% of wallets.</p>
+        <div class="picks four" id="hunterPicks"></div>
+        <div class="row"><button class="btn hunter" id="lockHunter" disabled>Lock in &amp; reveal</button></div>
+      </div>
+
+      <div id="stepReveal" class="hidden outcome">
+        <h3 id="outHead"></h3>
+        <div class="sub" id="outSub"></div>
+        <div class="tiles" id="outTiles"></div>
+        <div id="outBR"></div>
+        <div class="row"><button class="btn amber" id="again">Play another round</button>
+          <button class="btn" id="toExplorer">See the equilibrium for these settings →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORER -->
+  <section id="tab-explore" class="hidden">
+    <div class="card">
+      <h2>Equilibrium at these settings</h2>
+      <p class="lead">The mixed strategies below are a Nash equilibrium of the 3×4 game, computed offline by the project's validated solver (vertex enumeration). Cells inside both players' supports are outlined in amber. Each cell shows <span class="u-g">Ghost payoff</span> / <span class="u-h">Hunter payoff</span>.</p>
+      <div class="tiles" id="eqTiles"></div>
+      <div id="eqWarn"></div>
+      <div style="overflow-x:auto;"><table id="bimatrix" aria-label="Payoff bimatrix"></table></div>
+    </div>
+    <div class="card">
+      <h2>How the equilibrium changes with costs</h2>
+      <p class="lead">Each square is one cost setting on the 41 × 41 grid. Hover to read it; click to move the sliders there. The white ring marks the current setting; a small dot marks settings with more than one extreme equilibrium.</p>
+      <div class="maps">
+        <div class="map"><div class="note" style="margin-bottom:4px; color:var(--text-soft)">Hunter's equilibrium catch rate (x·X·y)</div><canvas id="mapCatch" aria-label="Map of equilibrium catch rate"></canvas>
+          <div class="legend"><span class="mono">0</span><span class="ramp" id="rampCatch"></span><span class="mono" id="catchMax"></span></div></div>
+        <div class="map"><div class="note" style="margin-bottom:4px; color:var(--text-soft)">Ghost's equilibrium probability of hiding</div><canvas id="mapHide" aria-label="Map of equilibrium hiding probability"></canvas>
+          <div class="legend"><span class="mono">0</span><span class="ramp" id="rampHide"></span><span class="mono">1</span></div></div>
+      </div>
+      <p class="note">x-axis: cost per extra wallet κ/L (0 → 0.3) · y-axis: monitoring cost w/G (0 → 1, bottom to top). Both hypothetical.</p>
+    </div>
+  </section>
+
+  <!-- MEASURED -->
+  <section id="tab-measured" class="hidden">
+    <div class="card">
+      <h2>Measured inputs</h2>
+      <p class="lead" id="measLead"></p>
+      <div class="grid2">
+        <div><h3 style="font-size:.95rem; margin:0 0 6px;">d: share of these wallets flagged within 60 days</h3><table id="tblD"></table></div>
+        <div><h3 style="font-size:.95rem; margin:0 0 6px;">A: share of their future trading still on a flagged wallet</h3><table id="tblA"></table></div>
+      </div>
+      <div class="warn"><b>Caught, but too late.</b> If the Ghost switches wallets only after positions resolve, the monitors still flag the abandoned wallet about as often as an unhidden one (d ≈ 0.50 vs 0.45), but by then almost none of the Ghost's future trading is on it (A ≈ 0.003 vs 0.33). "Detection only" payoffs count that as a catch; "caught in time" payoffs do not.</div>
+      <h3 style="font-size:.95rem; margin:14px 0 6px;">A (optimistic): share of future trading on <i>any</i> wallet the Hunter has ever flagged</h3><table id="tblAall"></table>
+      <p class="note">Brackets: 95% wallet-bootstrap intervals. n is small, so the intervals are wide.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tab-about" class="hidden">
+    <div class="card">
+      <h2>Rules</h2>
+      <p><b>Ghost</b> (trader) chooses one of three ways to trade: <b>Reveal</b> (one wallet), <b>Hide-resolution</b> (open a new wallet once the current one has enough resolved markets to be scored), or <b>Hide-entered</b> (open a new wallet after every few markets entered). Each extra wallet costs κ.</p>
+      <p><b>Hunter</b> (observer) chooses <b>Ignore</b> (free), or a monitor that costs w: <b>Economic</b> (t-statistic of realized ROI over ≥ 3 resolved markets), <b>Directional</b> (t-statistic of 24-hour price markouts, available before resolution), or <b>Adaptive</b> (directional score until economic evidence exists, then economic).</p>
+      <p>Payoffs (normalised E = L = G = 1): Ghost = 1 − κ·(K̄ − 1) − X; Hunter = G<sub>j</sub>·X − w, where X is d (detection only), A for the detected wallet (caught in time), or A across all wallets (optimistic), and K̄ is the average number of wallets each strategy produces.</p>
+      <h2 style="margin-top:14px;">Read this before presenting</h2>
+      <ul class="note" style="font-size:.85rem; color: var(--text-soft);">
+        <li>Costs κ and w are hypothetical. Equilibria are conditional illustrations, not descriptions of how Polymarket traders actually behave.</li>
+        <li>"Historically high-ranked" wallets are the top decile of post-window ROI t-statistics. They are statistical labels, not verified informed traders.</li>
+        <li>Wallet splitting is simulated on real trade histories; it does not show that any real trader rotates wallets.</li>
+        <li>Economic and Adaptive have identical detection rates in the "detection only" game, so equilibria there are not unique between those two monitors. A support shown as "Adaptive" can equally be "Economic".</li>
+        <li>In the separate time-to-flag test (Extension B), the adaptive monitor was not faster than the economic one (preregistered verdict: rejected).</li>
+      </ul>
+      <p class="note">Source: <span class="mono">output/report_extensions/c/</span> (built by <span class="mono">src/ext_c_build_game_page.py</span>). Detection rates: reference set <span class="mono" id="refSet"></span>.</p>
+    </div>
+  </section>
+</main>
+<footer>COS/ECE 473 · Report extension C · Payoff parameters are hypothetical; equilibria are illustrative.</footer>
+<div id="tip" class="hidden"></div>
+
+<script id="game-data" type="application/json">__GAME_DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("game-data").textContent);
+const T = D.traders, O = D.observers;
+const SPEC_X = { detection_only: "d", timing_adjusted_detected_identity: "A_det", timing_adjusted_all_identities: "A_all" };
+const SPEC_NOTE = {
+  detection_only: "Detection only: the Hunter scores whenever a monitor flags any of the Ghost's wallets, however late.",
+  timing_adjusted_detected_identity: "Caught in time (primary): a catch is worth only the share of the Ghost's future trading still on the flagged wallet.",
+  timing_adjusted_all_identities: "Caught in time (optimistic): counts future trading on any wallet the Hunter has flagged so far.",
+};
+const GHOST_INFO = {
+  "Reveal": ["One wallet", "Trade everything from a single wallet."],
+  "Hide-resolution": ["Rotate after resolution", "Switch to a fresh wallet once the current one has enough resolved markets to be scored."],
+  "Hide-entered": ["Rotate after entry", "Switch to a fresh wallet after every few markets entered, before anything resolves."],
+};
+const HUNTER_INFO = {
+  "Ignore": ["Don't watch", "No monitoring, no cost."],
+  "Econ": ["Economic monitor", "ROI t-statistic over ≥ 3 resolved markets."],
+  "Dir": ["Directional monitor", "24-hour price markouts; available before resolution."],
+  "Adaptive": ["Adaptive monitor", "Directional until economic evidence exists, then economic."],
+};
+const NAME = { "Reveal": "Reveal", "Hide-resolution": "Hide-resolution", "Hide-entered": "Hide-entered",
+  "Ignore": "Ignore", "Econ": "Economic", "Dir": "Directional", "Adaptive": "Adaptive" };
+
+const S = { spec: "timing_adjusted_detected_identity", gdir: 1, ik: 8, iw: 8, mode: "hotseat", ghost: null, hunter: null,
+  rounds: 0, sg: 0, sh: 0, cpuNote: "" };
+
+const $ = (id) => document.getElementById(id);
+const f3 = (v) => (Math.abs(v) < 5e-7 ? "0.000" : Math.abs(v) < 0.0005 ? v.toFixed(4) : v.toFixed(3));
+const pct = (v) => (v > 0 && v < 0.01 ? (100 * v).toFixed(1) : Math.round(100 * v)) + "%";
+
+function kappa() { return D.kappa_grid[S.ik]; }
+function wcost() { return D.w_grid[S.iw]; }
+function Xmat() { return D.X[SPEC_X[S.spec]]; }
+function payoffs(a, j) {
+  const X = Xmat()[a][j];
+  const cost = kappa() * (D.kbar[a] - 1);
+  const Gj = [0, 1, S.gdir, 1][j], wj = j === 0 ? 0 : wcost();
+  return { ghost: 1 - cost - X, hunter: Gj * X - wj, X, cost };
+}
+function eq() {
+  const g = D.grids[S.spec + "|" + S.gdir]; const i = S.ik * D.w_grid.length + S.iw;
+  return { x: g.x[i], y: g.y[i], n: g.n[i], ts: D.supports[g.ts[i]], os: D.supports[g.os[i]] };
+}
+function sample(p) { let r = Math.random(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; }
+function supportLabel(s, names) { return s.split("|").map((t) => t.split("+").map((n) => NAME[n] || n).join(" + ")).join("  or  "); }
+
+/* ---------- controls ---------- */
+function bindSeg(id, attr, fn) {
+  $(id).querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    $(id).querySelectorAll("button").forEach((x) => x.classList.remove("active")); b.classList.add("active"); fn(b.dataset[attr]);
+  }));
+}
+bindSeg("specSeg", "spec", (v) => { S.spec = v; refresh(); });
+bindSeg("gdirSeg", "g", (v) => { S.gdir = parseFloat(v); refresh(); });
+bindSeg("modeSeg", "mode", (v) => { S.mode = v; newRound(); });
+$("kappa").addEventListener("input", (e) => { S.ik = +e.target.value; refresh(); });
+$("wcost").addEventListener("input", (e) => { S.iw = +e.target.value; refresh(); });
+document.querySelectorAll("header nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+function showTab(t) {
+  document.querySelectorAll("header nav button").forEach((x) => x.classList.toggle("active", x.dataset.tab === t));
+  ["play", "explore", "measured", "about"].forEach((k) => $("tab-" + k).classList.toggle("hidden", k !== t));
+  if (t === "explore") drawMaps();
+}
+
+/* ---------- play ---------- */
+function buildPicks() {
+  $("ghostPicks").innerHTML = T.map((t, a) => `<button class="pick ghost" data-a="${a}"><span class="t">${GHOST_INFO[t][0]}</span>
+    <span class="s">${GHOST_INFO[t][1]}</span><span class="c mono" id="gc${a}"></span></button>`).join("");
+  $("hunterPicks").innerHTML = O.map((o, j) => `<button class="pick hunter" data-j="${j}"><span class="t">${HUNTER_INFO[o][0]}</span>
+    <span class="s">${HUNTER_INFO[o][1]}</span><span class="c mono" id="hc${j}"></span></button>`).join("");
+  $("ghostPicks").querySelectorAll(".pick").forEach((b) => b.addEventListener("click", () => {
+    S.ghost = +b.dataset.a; $("ghostPicks").querySelectorAll(".pick").forEach((x) => x.classList.toggle("sel", x === b)); $("lockGhost").disabled = false;
+  }));
+  $("hunterPicks").querySelectorAll(".pick").forEach((b) => b.addEventListener("click", () => {
+    S.hunter = +b.dataset.j; $("hunterPicks").querySelectorAll(".pick").forEach((x) => x.classList.toggle("sel", x === b)); $("lockHunter").disabled = false;
+  }));
+}
+function costLabels() {
+  T.forEach((t, a) => { $("gc" + a).textContent = `≈ ${D.kbar[a].toFixed(1)} wallets · wallet cost ${f3(kappa() * (D.kbar[a] - 1))}`; });
+  O.forEach((o, j) => { $("hc" + j).textContent = j === 0 ? "monitoring cost 0" : `monitoring cost ${f3(wcost())}`; });
+}
+function setStep(n) {
+  ["p1", "p2", "p3"].forEach((p, i) => $(p).classList.toggle("on", i === n - 1));
+  $("stepGhost").classList.toggle("hidden", n !== 1);
+  $("stepHunter").classList.toggle("hidden", n !== 2);
+  $("stepReveal").classList.toggle("hidden", n !== 3);
+}
+function newRound() {
+  S.ghost = null; S.hunter = null; S.cpuNote = "";
+  document.querySelectorAll(".pick").forEach((x) => x.classList.remove("sel"));
+  $("lockGhost").disabled = true; $("lockHunter").disabled = true;
+  const notes = {
+    hotseat: "Ghost picks first and locks in, then hands the laptop to the Hunter.",
+    "cpu-hunter": "You are the Ghost. The computer Hunter draws its monitor at random from its equilibrium mix at the current settings.",
+    "cpu-ghost": "You are the Hunter. The computer Ghost draws its strategy at random from its equilibrium mix at the current settings.",
+  };
+  $("modeNote").textContent = notes[S.mode];
+  if (S.mode === "cpu-ghost") {
+    const e = eq(); S.ghost = sample(e.x);
+    S.cpuNote = `Computer Ghost's mix: ${T.map((t, a) => `${NAME[t]} ${pct(e.x[a])}`).join(", ")}.`;
+    $("lockedMsg").textContent = "🔒 The computer Ghost has picked a strategy. Hunter, pick your monitor.";
+    setStep(2);
+  } else {
+    $("lockedMsg").textContent = "🔒 The Ghost has locked in a strategy. Hunter, pick your monitor.";
+    setStep(1);
+  }
+  $("lockGhost").textContent = S.mode === "cpu-hunter" ? "Lock in & reveal" : "Lock in & pass to the Hunter";
+}
+$("lockGhost").addEventListener("click", () => {
+  if (S.mode === "cpu-hunter") {
+    const e = eq(); S.hunter = sample(e.y);
+    S.cpuNote = `Computer Hunter's mix: ${O.map((o, j) => `${NAME[o]} ${pct(e.y[j])}`).join(", ")}.`;
+    reveal();
+  } else setStep(2);
+});
+$("lockHunter").addEventListener("click", reveal);
+$("again").addEventListener("click", newRound);
+$("toExplorer").addEventListener("click", () => showTab("explore"));
+$("resetScore").addEventListener("click", () => { S.rounds = 0; S.sg = 0; S.sh = 0; score(); });
+function score() { $("scRounds").textContent = S.rounds; $("scGhost").textContent = S.sg.toFixed(3); $("scHunter").textContent = S.sh.toFixed(3); }
+
+function reveal() {
+  const a = S.ghost, j = S.hunter, p = payoffs(a, j);
+  const d = D.X.d[a][j], Ad = D.X.A_det[a][j];
+  let head, color, sub;
+  if (j === 0) { head = "NOBODY WAS WATCHING"; color = "var(--text-soft)"; sub = "The Hunter ignored the market. No catch, no monitoring cost."; }
+  else if (d === 0) { head = "GHOST ESCAPED"; color = "var(--conceal)"; sub = `No wallet was flagged within 60 days: each wallet was too short-lived for the ${NAME[O[j]].toLowerCase()} monitor to build evidence.`; }
+  else if (Ad < 0.05 * d) { head = "CAUGHT, BUT TOO LATE"; color = "var(--amber)"; sub = `The monitor flagged ${pct(d)} of these wallets, but only ${pct(Ad)} of their future trading was still on a flagged wallet. The Ghost had already moved on.`; }
+  else { head = "CAUGHT IN TIME"; color = "var(--detect)"; sub = `The monitor flagged ${pct(d)} of these wallets, and ${pct(Ad)} of their future trading happened on a flagged wallet.`; }
+  $("outHead").textContent = head; $("outHead").style.color = color;
+  $("outSub").textContent = `Ghost: ${NAME[T[a]]} · Hunter: ${NAME[O[j]]}. ${sub}`;
+  $("outTiles").innerHTML = [
+    ["Flagged within 60 days (d)", pct(d), "measured"],
+    ["Future trading caught (A)", pct(Ad), "measured, detected wallet"],
+    ["Ghost payoff", `<span class="u-g">${f3(p.ghost)}</span>`, `1 − wallet cost ${f3(p.cost)} − X ${f3(p.X)}`],
+    ["Hunter payoff", `<span class="u-h">${f3(p.hunter)}</span>`, j === 0 ? "ignored" : `G·X − w`],
+  ].map(([k, v, n]) => `<div class="tile"><div class="k">${k}</div><div class="v mono">${v}</div><div class="n">${n}</div></div>`).join("");
+  // best responses under the current payoff rule
+  const gBest = T.map((_, aa) => payoffs(aa, j).ghost), hBest = O.map((_, jj) => payoffs(a, jj).hunter);
+  const gm = Math.max(...gBest), hm = Math.max(...hBest);
+  const gBR = T.filter((_, aa) => gBest[aa] >= gm - 1e-9).map((t) => NAME[t]).join(" / ");
+  const hBR = O.filter((_, jj) => hBest[jj] >= hm - 1e-9).map((o) => NAME[o]).join(" / ");
+  const gOk = gBest[a] >= gm - 1e-9, hOk = hBest[j] >= hm - 1e-9;
+  $("outBR").innerHTML = `<p class="note" style="font-size:.85rem; color:var(--text-soft)">
+    ${gOk ? "✓" : "✗"} <span class="u-g">Ghost</span>: best reply to ${NAME[O[j]]} was <b>${gBR}</b> (${f3(gm)}).<br>
+    ${hOk ? "✓" : "✗"} <span class="u-h">Hunter</span>: best reply to ${NAME[T[a]]} was <b>${hBR}</b> (${f3(hm)}).<br>
+    ${gOk && hOk ? "Neither player would change their choice after seeing the other's: this pair is a pure-strategy equilibrium at these costs." : "At least one player would switch after seeing the other's choice."}
+    ${S.cpuNote ? "<br>" + S.cpuNote : ""}</p>`;
+  S.rounds += 1; S.sg += p.ghost; S.sh += p.hunter; score();
+  setStep(3);
+}
+
+/* ---------- explorer ---------- */
+function renderExplorer() {
+  const e = eq();
+  const X = Xmat();
+  let obs = 0, hide = e.x[1] + e.x[2], ids = 0;
+  for (let a = 0; a < 3; a++) { ids += e.x[a] * D.kbar[a]; for (let j = 0; j < 4; j++) obs += e.x[a] * X[a][j] * e.y[j]; }
+  let ug = 0, uh = 0;
+  for (let a = 0; a < 3; a++) for (let j = 0; j < 4; j++) { const p = payoffs(a, j); ug += e.x[a] * e.y[j] * p.ghost; uh += e.x[a] * e.y[j] * p.hunter; }
+  $("eqTiles").innerHTML = [
+    ["Equilibrium catch rate", pct(obs), "x · X · y"],
+    ["Ghost hides", pct(hide), "probability of either hiding action"],
+    ["Expected wallets", ids.toFixed(2), "per Ghost"],
+    ["Payoffs", `<span class="u-g">${f3(ug)}</span> / <span class="u-h">${f3(uh)}</span>`, "Ghost / Hunter"],
+    ["Extreme equilibria", e.n, e.n > 1 ? "not unique" : "unique"],
+  ].map(([k, v, n]) => `<div class="tile"><div class="k">${k}</div><div class="v mono">${v}</div><div class="n">${n}</div></div>`).join("");
+  $("eqWarn").innerHTML = e.n > 1 ? `<div class="warn">More than one equilibrium at these settings. Ghost supports across all extreme equilibria: <b>${supportLabel(e.ts)}</b>. Hunter supports: <b>${supportLabel(e.os)}</b>. The table shows one of them.</div>` : "";
+  let h = `<tr><th class="lbl">Ghost ↓ / Hunter →</th>` + O.map((o, j) =>
+    `<th>${NAME[o]}<div class="mono" style="font-weight:400">${pct(e.y[j])}</div><div class="bar"><i style="width:${100 * e.y[j]}%; background:var(--hunter)"></i></div></th>`).join("") + "</tr>";
+  T.forEach((t, a) => {
+    h += `<tr><td class="lbl"><b>${NAME[t]}</b> <span class="note">(K̄ ${D.kbar[a].toFixed(2)})</span><div class="mono">${pct(e.x[a])}</div><div class="bar"><i style="width:${100 * e.x[a]}%; background:var(--ghost)"></i></div></td>`;
+    O.forEach((o, j) => {
+      const p = payoffs(a, j), ins = e.x[a] > 1e-9 && e.y[j] > 1e-9;
+      h += `<td class="mono ${ins ? "insup" : ""}"><span class="u-g">${f3(p.ghost)}</span> / <span class="u-h">${f3(p.hunter)}</span><div class="note">X = ${f3(p.X)}</div></td>`;
+    });
+    h += "</tr>";
+  });
+  $("bimatrix").innerHTML = h;
+}
+
+/* sequential ramps on the dark surface: one hue, dark -> light */
+const RAMP_H = ["#10202a", "#0f4f4a", "#0d8076", "#14B8A6", "#5EEAD4", "#CCFBF1"];
+const RAMP_G = ["#171433", "#33236b", "#5b36b0", "#8B5CF6", "#B9A3FB", "#EDE9FE"];
+function hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t)); const s = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(s)), u = s - i;
+  const a = hex(stops[i]), b = hex(stops[i + 1]); return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",")})`;
+}
+$("rampCatch").style.background = `linear-gradient(90deg, ${RAMP_H.join(",")})`;
+$("rampHide").style.background = `linear-gradient(90deg, ${RAMP_G.join(",")})`;
+
+function cellStats(i) {
+  const g = D.grids[S.spec + "|" + S.gdir], x = g.x[i], y = g.y[i], X = Xmat();
+  let obs = 0; for (let a = 0; a < 3; a++) for (let j = 0; j < 4; j++) obs += x[a] * X[a][j] * y[j];
+  return { obs, hide: x[1] + x[2], n: g.n[i], ts: D.supports[g.ts[i]], os: D.supports[g.os[i]], x, y };
+}
+const PAD = { l: 34, r: 16, t: 6, b: 26 };
+function drawMap(cv, key, stops, vmax) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext("2d"); c.scale(dpr, dpr);
+  c.fillStyle = "#131E33"; c.fillRect(0, 0, W, H);
+  const nk = D.kappa_grid.length, nw = D.w_grid.length, pw = (W - PAD.l - PAD.r) / nk, ph = (H - PAD.t - PAD.b) / nw;
+  for (let ik = 0; ik < nk; ik++) for (let iw = 0; iw < nw; iw++) {
+    const st = cellStats(ik * nw + iw), v = key === "obs" ? st.obs / vmax : st.hide;
+    const x0 = PAD.l + ik * pw, y0 = H - PAD.b - (iw + 1) * ph;
+    c.fillStyle = ramp(stops, v); c.fillRect(x0, y0, pw + 0.5, ph + 0.5);
+    if (st.n > 1) { c.fillStyle = "rgba(255,255,255,.55)"; c.beginPath(); c.arc(x0 + pw / 2, y0 + ph / 2, Math.min(pw, ph) * 0.14, 0, 7); c.fill(); }
+  }
+  // current setting
+  const cx = PAD.l + (S.ik + 0.5) * pw, cy = H - PAD.b - (S.iw + 0.5) * ph;
+  c.strokeStyle = "#0F172A"; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, Math.max(pw, ph) * 0.9, 0, 7); c.stroke();
+  c.strokeStyle = "#FFFFFF"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, Math.max(pw, ph) * 0.9, 0, 7); c.stroke();
+  c.fillStyle = "#94A3B8"; c.font = "11px -apple-system, Segoe UI, sans-serif";
+  c.textAlign = "center"; [0, 0.1, 0.2, 0.3].forEach((v) => c.fillText(v.toFixed(1), PAD.l + (v / 0.3) * (W - PAD.l - PAD.r), H - PAD.b + 15));
+  c.textAlign = "right"; [0, 0.5, 1].forEach((v) => c.fillText(v.toFixed(1), PAD.l - 5, H - PAD.b - v * (H - PAD.t - PAD.b) + 4));
+}
+let catchMax = 0.5;
+function drawMaps() {
+  if ($("tab-explore").classList.contains("hidden")) return;
+  const n = D.kappa_grid.length * D.w_grid.length; let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, cellStats(i).obs);
+  catchMax = Math.max(m, 1e-6); $("catchMax").textContent = pct(catchMax);
+  drawMap($("mapCatch"), "obs", RAMP_H, catchMax); drawMap($("mapHide"), "hide", RAMP_G, 1);
+}
+function hitCell(cv, ev) {
+  const r = cv.getBoundingClientRect(), W = r.width, H = r.height, nk = D.kappa_grid.length, nw = D.w_grid.length;
+  const ik = Math.floor((ev.clientX - r.left - PAD.l) / ((W - PAD.l - PAD.r) / nk));
+  const iw = Math.floor((H - PAD.b - (ev.clientY - r.top)) / ((H - PAD.t - PAD.b) / nw));
+  return ik >= 0 && ik < nk && iw >= 0 && iw < nw ? { ik, iw } : null;
+}
+["mapCatch", "mapHide"].forEach((id) => {
+  const cv = $(id), tip = $("tip");
+  cv.addEventListener("mousemove", (ev) => {
+    const h = hitCell(cv, ev); if (!h) { tip.classList.add("hidden"); return; }
+    const st = cellStats(h.ik * D.w_grid.length + h.iw);
+    tip.innerHTML = `<b>κ/L ${D.kappa_grid[h.ik].toFixed(3)} · w/G ${D.w_grid[h.iw].toFixed(3)}</b><br>Catch rate ${pct(st.obs)} · Ghost hides ${pct(st.hide)}<br>
+      Ghost plays: ${supportLabel(st.ts)}<br>Hunter plays: ${supportLabel(st.os)}${st.n > 1 ? "<br><i>" + st.n + " extreme equilibria</i>" : ""}`;
+    tip.classList.remove("hidden");
+    tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 310) + "px"; tip.style.top = ev.clientY + 14 + "px";
+  });
+  cv.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+  cv.addEventListener("click", (ev) => { const h = hitCell(cv, ev); if (h) { S.ik = h.ik; S.iw = h.iw; $("kappa").value = h.ik; $("wcost").value = h.iw; refresh(); } });
+});
+window.addEventListener("resize", drawMaps);
+
+/* ---------- measured ---------- */
+function measTable(q) {
+  let h = `<tr><th class="lbl">Ghost ↓ / Hunter →</th>` + O.slice(1).map((o) => `<th>${NAME[o]}</th>`).join("") + "</tr>";
+  T.forEach((t, a) => {
+    h += `<tr><td class="lbl">${NAME[t]} <span class="note">(K̄ ${D.kbar[a].toFixed(2)})</span></td>` +
+      O.slice(1).map((o, jj) => `<td class="mono">${f3(D.X[q][a][jj + 1])}<div class="note">${D.ci[q][a][jj + 1]}</div></td>`).join("") + "</tr>";
+  });
+  return h;
+}
+$("tblD").innerHTML = measTable("d"); $("tblA").innerHTML = measTable("A_det"); $("tblAall").innerHTML = measTable("A_all");
+$("measLead").textContent = `Measured on the ${D.n_wallets} wallets in the ${D.sample} whose post-window economic performance was in the top decile (statistical reference label, not verified informed traders). Their real trade histories were split into wallets according to each Ghost strategy, and each monitor was run point-in-time at the thresholds calibrated in Extension B (10% flag rate).`;
+$("refSet").textContent = D.reference_set;
+
+/* ---------- refresh ---------- */
+function refresh() {
+  $("kappaVal").textContent = kappa().toFixed(4); $("wVal").textContent = wcost().toFixed(3);
+  $("specNote").textContent = SPEC_NOTE[S.spec];
+  costLabels(); renderExplorer(); drawMaps();
+}
+buildPicks(); refresh(); newRound(); score();
+</script>
+</body>
+</html>
