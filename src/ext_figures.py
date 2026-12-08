@@ -43,10 +43,16 @@ def fig1():
         attr = pd.read_csv(R / "b" / f"table_b_reference_attrition_{suf}.csv").iloc[0]
         # (a) cumulative coverage among econ-ref positives
         ax = axes[row, 0]
-        for pol in ("econ", "dir", "adaptive"):
-            c = cur[(cur["policy"] == pol) & (cur["group"] == "econ_ref_pos")]
-            ax.plot(c["day"], c["coverage"], color=COL[pol], lw=2, label=NAME[pol])
-            ax.text(61, c["coverage"].iloc[-1], NAME[pol].split(" ")[0], color=INK, va="center", fontsize=7.5)
+        curves = {pol: cur[(cur["policy"] == pol) & (cur["group"] == "econ_ref_pos")] for pol in ("econ", "dir", "adaptive")}
+        same = np.allclose(curves["econ"]["coverage"].to_numpy(), curves["adaptive"]["coverage"].to_numpy())
+        for pol, c in curves.items():
+            # econ drawn wide underneath, adaptive dashed on top, so coinciding curves stay visible
+            style = {"econ": dict(lw=3.6), "dir": dict(lw=2), "adaptive": dict(lw=1.8, ls=(0, (4, 2)))}[pol]
+            ax.plot(c["day"], c["coverage"], color=COL[pol], label=NAME[pol], **style)
+            if same and pol == "adaptive":
+                continue
+            lab = "Economic =\nAdaptive" if same and pol == "econ" else NAME[pol].split(" ")[0]
+            ax.text(61, c["coverage"].iloc[-1], lab, color=INK, va="center", fontsize=7.5)
         ax.set_xlim(0, 72)
         ax.set_ylim(0, None)
         ax.set_xlabel("Days since wallet's first trade")
@@ -73,7 +79,7 @@ def fig1():
         ax.invert_yaxis()
         ax.set_xlabel("Days earlier than economic detector\n(Δ restricted mean time to flag, econ-ref positives, 95% CI)")
         v = p.loc["adaptive_vs_econ", "verdict"]
-        ax.set_title(f"{label}: timely detection (primary verdict: {v})", fontsize=8.5, color=INK, loc="left")
+        ax.set_title(f"{label}: timely detection\n(primary verdict: {v})", fontsize=8.5, color=INK, loc="left")
         # (c) post-flag clipped ROI
         ax = axes[row, 2]
         m = met[(met["target_rate"] == 0.10) & (met["population"] == "active")]
@@ -118,7 +124,7 @@ def fig2():
         for i in range(3):
             for j in range(3):
                 v = M.to_numpy()[i, j]
-                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8,
+                ax.text(j, i, (f"{v:.3f}" if 0 < v < 0.01 else f"{v:.2f}"), ha="center", va="center", fontsize=8,
                         color="white" if v > 0.6 * np.nanmax(M.to_numpy()) else INK)
         ax.set_xticks(range(3), M.columns)
         ax.set_yticks(range(3), [f"{t}\n(K̄={K[t]:.2f})" for t in M.index])
@@ -157,7 +163,7 @@ def fig3():
     info = json.loads((R / "a" / "a_design_info.json").read_text())
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.9))
     ax = axes[0]
-    labels = [("Unfragmented", 1.0), ("Fragmented,\nno linkage", down.loc["fragmented_no_linkage", "recall"]),
+    labels = [("Unfragmented\n(1 by construction)", 1.0), ("Fragmented,\nno linkage", down.loc["fragmented_no_linkage", "recall"]),
               ("Simple\nsimilarity", down.loc["s_simple", "recall"]), ("Logistic\nregression", down.loc["s_logit", "recall"]),
               ("Oracle\nlinkage", down.loc["oracle_linkage", "recall"])]
     n = int(rec["n_positive_sources"].iloc[0])
@@ -167,6 +173,12 @@ def fig3():
         ax.bar(k, v, color=c, width=0.6)
         ax.errorbar(k, v, yerr=1.96 * se, color=INK, capsize=0, lw=1.2)
         ax.text(k, v + 1.96 * se + 0.02, f"{v:.2f}", ha="center", fontsize=8, color=INK)
+    clean = [down.loc[m, "recall_without_false_owner_chain"] for m in ("s_simple", "s_logit")]
+    ax.plot([2, 3], clean, ls="none", marker="D", ms=7, mfc="white", mec=INK, mew=1.4,
+            label="recall counting only chains with no other owner's history")
+    for k, v in zip((2, 3), clean):
+        ax.text(k + 0.12, v, f"{v:.2f}", va="center", fontsize=7.5, color=INK)
+    ax.legend(loc="lower left", fontsize=7, bbox_to_anchor=(0, -0.42))
     ax.set_xticks(range(5), [l for l, _ in labels])
     ax.set_ylim(0, 1.15)
     ax.set_ylabel("Recall of econ-detector positives\n(flagged within 60 days)")
@@ -180,7 +192,7 @@ def fig3():
                      ("s_activity_only", "#999999", "Activity-only (leakage check)")):
         s = pr[pr["method"] == m]
         auc = pair.query("method == @m and split == 'test'")["pr_auc"].iloc[0]
-        ax.plot(s["recall"], s["precision"], color=c, lw=2, label=f"{nm} (AP = {auc:.3f})")
+        ax.plot(s["recall"], s["precision"], color=c, lw=2, label=f"{nm} (AP = {auc:.1e})")
     prev = pair.query("split == 'test'")["prevalence"].iloc[0]
     ncand = int(pair.query("split == 'test'")["n_candidates"].iloc[0])
     ax.axhline(prev, color=INK2, lw=1, ls="--")
