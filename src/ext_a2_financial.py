@@ -66,7 +66,7 @@ def call(params: dict) -> dict | None:
                 with _lock:
                     STATS["rate_limited"] += 1
                 time.sleep(delay)
-                delay *= 2
+                delay = min(delay * 2, 8.0)
                 continue
             j = r.json()
             if "result" in j:
@@ -76,7 +76,7 @@ def call(params: dict) -> dict | None:
         with _lock:
             STATS["errors"] += 1
         time.sleep(delay)
-        delay *= 2
+        delay = min(delay * 2, 8.0)
     return None
 
 

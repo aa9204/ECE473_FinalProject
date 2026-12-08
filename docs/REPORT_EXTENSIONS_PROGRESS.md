@@ -22,6 +22,41 @@ Run everything as `.venv/bin/python src/<script>.py` from repo root.
 | Figures | done, visually checked | `output/report_extensions/figures/` | `src/ext_figures.py` |
 | Technical summary | done | `docs/REPORT_EXTENSIONS_TECHNICAL_SUMMARY.md` | |
 
+## Extension A2 — multimodal linkage (started 2026-12-08 ~19:40 UTC)
+
+| Stage | Status | Outputs | Command |
+|---|---|---|---|
+| Interactive 3×4 game page | done — 2e411c0 | `output/report_extensions/game/catch_me_if_you_can_3x4.html` | `src/ext_c_build_game_page.py` |
+| gitignore for private linkage data | done — before collection | `data/a2_private/` | |
+| Phase 0 audit | done — d6951e1 | `docs/REPORT_EXTENSIONS_A2_DATA_AUDIT.md` | |
+| Control + profile collection (4,279 wallets) | done (53 min, drpc + gamma) | `a2_full_manifest.json`, `a2_control_summary.json` | `src/ext_a2_collect.py collect`; `src/ext_a2_control.py full` |
+| Preregistration A2 | committed ccada55 (before any score; discloses 5 control pairs) | `docs/PREREG_ADDENDUM_A2_MULTIMODAL_LINKAGE.md` | |
+| Funding (F1) collection | running (resumable cache) | `data/a2_private/funding/` | `src/ext_a2_financial.py funding` |
+| Pair-directed transfers (F2), 2,105 pairs | running (resumable) | `data/a2_private/pairs/` | `src/ext_a2_track1.py prepare`; `src/ext_a2_financial.py pairs` |
+| Track 1 analysis | pending collection | `table_a2_track1*` | `src/ext_a2_track1.py analyze` |
+| Track 2 grid (both rules, 20 reps) | running | `table_a2_track2_grid.csv` | `src/ext_a2_track2.py grid` |
+| Track 2 calibrated point | pending Track 1 | `table_a2_track2_calibrated.csv` | `src/ext_a2_track2.py calibrated` |
+| Tests | 15 pass (`test_ext_a2_collect.py`, `test_ext_a2_track.py`) | | `.venv/bin/python -m pytest tests/test_ext_a2_*.py` |
+
+A2 decisions / issues:
+1. Polymarket order architecture verified from source; v1 orders also arrive through two fee-module
+   wrappers (verified by OrderFilled emitters) — registered as v1-layout carriers.
+2. Only 5 verified shared-control pairs (4 EOA+own Safe, 1 Safe+Proxy) → Track 1A exploratory
+   (prereg power rule 30). Gamma account id coincides with control (4/4) → agreement check only.
+3. Keyless log/transfer sources are unusable (100/50-block caps, Cloudflare, keys) → Alchemy key
+   from user, read from `data/a2_private/api_keys.env` (gitignored), never printed.
+4. Full transfer histories are dominated by settlement (about 87% exchange/CTF/wrapper; 24% of
+   wallets past 10k) → targeted F1 funding + F2 pair-directed queries (decided before results).
+5. Throughput: drpc throttled late (320 → 8 wallets/min); Alchemy runs stalled in 64 s exponential
+   backoff → capped at 8 s and restarted (cache resumes). Running funding + pairs concurrently
+   triggers 429s again.
+6. Extension A rerun with the Track 2 hook: outputs identical up to 1e-16 float noise; committed A
+   outputs restored with `git checkout` (A untouched). One earlier rerun stalled at 100% CPU for
+   30 min and was killed; it was not reproducible.
+7. Track 2 grid runs for both the primary (evidence OR logistic) and secondary (evidence-only) rules.
+
+Resume: rerun the same commands; all collectors are cached and resumable.
+
 ## Methodological decisions (chronological)
 
 1. Phase 0 audit correction: `s33.fixed_split_q1` **excludes** evaluation positions entered at or
