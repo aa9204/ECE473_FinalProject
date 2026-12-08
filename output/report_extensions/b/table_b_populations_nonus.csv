@@ -1,0 +1,5 @@
+sample,cohort,population,n
+Non-US,val,active,1936
+Non-US,val,all,15466
+Non-US,test,active,2343
+Non-US,test,all,32079

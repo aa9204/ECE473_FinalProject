@@ -1,0 +1,385 @@
+sample,policy,target_rate,population,metric,estimate,ci_low,ci_high,boot_mean,n,note
+US,econ,0.1,active,realized_flag_rate,0.28776978417266186,,,,1529,
+US,econ,0.1,active,coverage_by_day_7,0.1196860693263571,,,,1529,
+US,econ,0.1,active,coverage_by_day_14,0.15173315892740352,,,,1529,
+US,econ,0.1,active,coverage_by_day_30,0.1935905820797907,,,,1529,
+US,econ,0.1,active,coverage_by_day_60,0.28776978417266186,,,,1529,
+US,econ,0.1,active,rmst_days_all,48.127472234333744,,,,1529,
+US,econ,0.1,active,EXPLORATORY_ever_eligible_share,0.9018966644865926,,,,1529,
+US,econ,0.1,active,EXPLORATORY_median_days_to_first_eligibility,18.46960648148148,,,,1379,conditional on ever eligible
+US,econ,0.1,active,EXPLORATORY_eligible_by_day_7,0.2668410725964683,,,,1529,
+US,econ,0.1,active,EXPLORATORY_eligible_by_day_14,0.39568345323741005,,,,1529,
+US,econ,0.1,active,EXPLORATORY_eligible_by_day_30,0.5840418574231524,,,,1529,
+US,econ,0.1,active,conditional_median_days_to_flag,11.227679398148148,,,,440,supplementary; conditional on being flagged
+US,econ,0.1,active,rmst_days_econ_ref_pos,39.080033950617285,,,,15,
+US,econ,0.1,active,recall_econ_ref,0.6666666666666666,,,,15,
+US,econ,0.1,active,precision_econ_ref_among_label_eligible_flagged,0.18867924528301888,,,,53,base rate = 0.10 by construction
+US,econ,0.1,active,rmst_days_dir_ref_pos,37.166201131687245,,,,9,
+US,econ,0.1,active,recall_dir_ref,0.5555555555555556,,,,9,
+US,econ,0.1,active,precision_dir_ref_among_label_eligible_flagged,0.18518518518518517,,,,27,base rate = 0.10 by construction
+US,econ,0.1,active,remaining_buy_capital_share_mean_all,0.11507992475832557,,,,1529,
+US,econ,0.1,active,remaining_buy_capital_share_mean_flagged,0.3999027385351814,,,,440,
+US,econ,0.1,active,postflag_mean_clipped_roi,-0.0870880325045478,-0.25558556323024667,0.041309917503391046,-0.07906178729788808,2259,"wallets=310, events=60"
+US,econ,0.1,active,postflag_pooled_roi,0.05009410239804911,-0.05579355765338479,0.19078522399762232,0.04467115104998699,2259,
+US,econ,0.1,active,postflag_mean_A24h_markout,0.0843804105656505,0.003954474049037084,0.19479195763707144,0.07684926108106917,6495,wallets=263
+US,econ,0.1,active,matched_control_mean_clipped_roi,-0.12132894076063314,-0.17953263988318297,-0.0640696330074482,-0.12204169968138984,8409,
+US,econ,0.1,active,postflag_minus_matched_control_clipped_roi,0.034240908256085334,-0.16921048587560286,0.18596783605702635,0.04297991238350177,2259,
+US,econ,0.1,active,common_calendar_mean_clipped_roi,-0.14088128625430157,-0.3604962397847991,0.038548322713885655,-0.12437874342573496,1369,positions entered >= 2026-07-20 by wallets flagged before it
+US,econ,0.1,all,realized_flag_rate,0.0672063540552925,,,,6547,
+US,econ,0.1,all,coverage_by_day_7,0.0279517336184512,,,,6547,
+US,econ,0.1,all,coverage_by_day_14,0.03543607759279059,,,,6547,
+US,econ,0.1,all,coverage_by_day_30,0.04521154727356041,,,,6547,
+US,econ,0.1,all,coverage_by_day_60,0.0672063540552925,,,,6547,
+US,econ,0.1,all,rmst_days_all,57.227265166686465,,,,6547,
+US,econ,0.05,active,realized_flag_rate,0.2001308044473512,,,,1529,
+US,econ,0.05,active,coverage_by_day_7,0.10464355788096795,,,,1529,
+US,econ,0.05,active,coverage_by_day_14,0.1236102027468934,,,,1529,
+US,econ,0.05,active,coverage_by_day_30,0.144538914323087,,,,1529,
+US,econ,0.05,active,coverage_by_day_60,0.2001308044473512,,,,1529,
+US,econ,0.05,active,rmst_days_all,51.11490670342514,,,,1529,
+US,econ,0.05,active,EXPLORATORY_ever_eligible_share,0.9018966644865926,,,,1529,
+US,econ,0.05,active,EXPLORATORY_median_days_to_first_eligibility,18.46960648148148,,,,1379,conditional on ever eligible
+US,econ,0.05,active,EXPLORATORY_eligible_by_day_7,0.2668410725964683,,,,1529,
+US,econ,0.05,active,EXPLORATORY_eligible_by_day_14,0.39568345323741005,,,,1529,
+US,econ,0.05,active,EXPLORATORY_eligible_by_day_30,0.5840418574231524,,,,1529,
+US,econ,0.05,active,conditional_median_days_to_flag,4.552824074074074,,,,306,supplementary; conditional on being flagged
+US,econ,0.05,active,rmst_days_econ_ref_pos,45.04614814814815,,,,15,
+US,econ,0.05,active,recall_econ_ref,0.4,,,,15,
+US,econ,0.05,active,precision_econ_ref_among_label_eligible_flagged,0.1875,,,,32,base rate = 0.10 by construction
+US,econ,0.05,active,rmst_days_dir_ref_pos,59.21576903292181,,,,9,
+US,econ,0.05,active,recall_dir_ref,0.1111111111111111,,,,9,
+US,econ,0.05,active,precision_dir_ref_among_label_eligible_flagged,0.0625,,,,16,base rate = 0.10 by construction
+US,econ,0.05,active,remaining_buy_capital_share_mean_all,0.09064594700797776,,,,1529,
+US,econ,0.05,active,remaining_buy_capital_share_mean_flagged,0.45293350645489544,,,,306,
+US,econ,0.05,active,postflag_mean_clipped_roi,-0.12201417005601776,-0.36536198746272086,0.041154542795670386,-0.11142996553741545,1606,"wallets=233, events=58"
+US,econ,0.05,active,postflag_pooled_roi,0.006625340212061541,-0.0585766913388591,0.05299512530377747,0.0037561308467549503,1606,
+US,econ,0.05,active,postflag_mean_A24h_markout,-0.01677851891211055,-0.04938213582699944,0.013117776385373568,-0.014401219988238432,2279,wallets=214
+US,econ,0.05,active,matched_control_mean_clipped_roi,-0.0903140362397158,-0.14891807271446583,-0.03201226044981303,-0.09067534234343694,9586,
+US,econ,0.05,active,postflag_minus_matched_control_clipped_roi,-0.03170013381630196,-0.30225455995485706,0.16441132828084515,-0.020754623193978514,1606,
+US,econ,0.05,active,common_calendar_mean_clipped_roi,-0.19475701501720183,-0.4691970608538314,0.014085064011581171,-0.17298062501174621,1044,positions entered >= 2026-07-20 by wallets flagged before it
+US,econ,0.05,all,realized_flag_rate,0.046738964411180695,,,,6547,
+US,econ,0.05,all,coverage_by_day_7,0.024438674201924547,,,,6547,
+US,econ,0.05,all,coverage_by_day_14,0.02886818390102337,,,,6547,
+US,econ,0.05,all,coverage_by_day_30,0.03375591874140828,,,,6547,
+US,econ,0.05,all,coverage_by_day_60,0.046738964411180695,,,,6547,
+US,econ,0.05,all,rmst_days_all,57.92495682748389,,,,6547,
+US,econ,0.2,active,realized_flag_rate,0.40680183126226294,,,,1529,
+US,econ,0.2,active,coverage_by_day_7,0.13734466971877043,,,,1529,
+US,econ,0.2,active,coverage_by_day_14,0.18247220405493786,,,,1529,
+US,econ,0.2,active,coverage_by_day_30,0.2544146500981033,,,,1529,
+US,econ,0.2,active,coverage_by_day_60,0.40680183126226294,,,,1529,
+US,econ,0.2,active,rmst_days_all,44.40659972779352,,,,1529,
+US,econ,0.2,active,EXPLORATORY_ever_eligible_share,0.9018966644865926,,,,1529,
+US,econ,0.2,active,EXPLORATORY_median_days_to_first_eligibility,18.46960648148148,,,,1379,conditional on ever eligible
+US,econ,0.2,active,EXPLORATORY_eligible_by_day_7,0.2668410725964683,,,,1529,
+US,econ,0.2,active,EXPLORATORY_eligible_by_day_14,0.39568345323741005,,,,1529,
+US,econ,0.2,active,EXPLORATORY_eligible_by_day_30,0.5840418574231524,,,,1529,
+US,econ,0.2,active,conditional_median_days_to_flag,18.05611111111111,,,,622,supplementary; conditional on being flagged
+US,econ,0.2,active,rmst_days_econ_ref_pos,39.07916049382716,,,,15,
+US,econ,0.2,active,recall_econ_ref,0.6666666666666666,,,,15,
+US,econ,0.2,active,precision_econ_ref_among_label_eligible_flagged,0.13513513513513514,,,,74,base rate = 0.10 by construction
+US,econ,0.2,active,rmst_days_dir_ref_pos,33.76908564814815,,,,9,
+US,econ,0.2,active,recall_dir_ref,0.6666666666666666,,,,9,
+US,econ,0.2,active,precision_dir_ref_among_label_eligible_flagged,0.16666666666666666,,,,36,base rate = 0.10 by construction
+US,econ,0.2,active,remaining_buy_capital_share_mean_all,0.14643259661147537,,,,1529,
+US,econ,0.2,active,remaining_buy_capital_share_mean_flagged,0.35996051482145636,,,,622,
+US,econ,0.2,active,postflag_mean_clipped_roi,-0.10211531422327488,-0.22366205071456913,0.0003371584124802738,-0.09785726056746695,3093,"wallets=409, events=61"
+US,econ,0.2,active,postflag_pooled_roi,0.03341140373921428,-0.0533691171719925,0.14310584950425023,0.02886028337575405,3093,
+US,econ,0.2,active,postflag_mean_A24h_markout,0.06737521472988174,0.0025415110419140063,0.1614461067453455,0.0619687554886743,7948,wallets=342
+US,econ,0.2,active,matched_control_mean_clipped_roi,-0.1493121279288413,-0.19417583589015633,-0.10276901338237046,-0.14999087441898637,6659,
+US,econ,0.2,active,postflag_minus_matched_control_clipped_roi,0.047196813705566415,-0.08586534654877864,0.1571485222445288,0.05213361385151942,3093,
+US,econ,0.2,active,common_calendar_mean_clipped_roi,-0.1314793505519988,-0.29209040040605727,0.012233308702735103,-0.12048777551649542,1806,positions entered >= 2026-07-20 by wallets flagged before it
+US,econ,0.2,all,realized_flag_rate,0.09500534595998167,,,,6547,
+US,econ,0.2,all,coverage_by_day_7,0.032075759890025965,,,,6547,
+US,econ,0.2,all,coverage_by_day_14,0.04261493813960593,,,,6547,
+US,econ,0.2,all,coverage_by_day_30,0.05941652665342905,,,,6547,
+US,econ,0.2,all,coverage_by_day_60,0.09500534595998167,,,,6547,
+US,econ,0.2,all,rmst_days_all,56.358284860821186,,,,6547,
+US,dir,0.1,active,realized_flag_rate,0.12884238064094178,,,,1529,
+US,dir,0.1,active,coverage_by_day_7,0.030739045127534337,,,,1529,
+US,dir,0.1,active,coverage_by_day_14,0.058862001308044476,,,,1529,
+US,dir,0.1,active,coverage_by_day_30,0.09156311314584696,,,,1529,
+US,dir,0.1,active,coverage_by_day_60,0.12884238064094178,,,,1529,
+US,dir,0.1,active,rmst_days_all,54.92038836355158,,,,1529,
+US,dir,0.1,active,EXPLORATORY_ever_eligible_share,0.5003270111183781,,,,1529,
+US,dir,0.1,active,EXPLORATORY_median_days_to_first_eligibility,9.12945601851852,,,,765,conditional on ever eligible
+US,dir,0.1,active,EXPLORATORY_eligible_by_day_7,0.22825376062786135,,,,1529,
+US,dir,0.1,active,EXPLORATORY_eligible_by_day_14,0.2916939175931982,,,,1529,
+US,dir,0.1,active,EXPLORATORY_eligible_by_day_30,0.38260300850228907,,,,1529,
+US,dir,0.1,active,conditional_median_days_to_flag,17.290648148148147,,,,197,supplementary; conditional on being flagged
+US,dir,0.1,active,rmst_days_econ_ref_pos,58.00037114197531,,,,15,
+US,dir,0.1,active,recall_econ_ref,0.06666666666666667,,,,15,
+US,dir,0.1,active,precision_econ_ref_among_label_eligible_flagged,0.02127659574468085,,,,47,base rate = 0.10 by construction
+US,dir,0.1,active,rmst_days_dir_ref_pos,27.752533436213994,,,,9,
+US,dir,0.1,active,recall_dir_ref,0.7777777777777778,,,,9,
+US,dir,0.1,active,precision_dir_ref_among_label_eligible_flagged,0.18421052631578946,,,,38,base rate = 0.10 by construction
+US,dir,0.1,active,remaining_buy_capital_share_mean_all,0.05840721679695239,,,,1529,
+US,dir,0.1,active,remaining_buy_capital_share_mean_flagged,0.45332301767786903,,,,197,
+US,dir,0.1,active,postflag_mean_clipped_roi,-0.0883688994818784,-0.18203683053228875,0.005643498256087106,-0.08927891137519028,2114,"wallets=159, events=61"
+US,dir,0.1,active,postflag_pooled_roi,0.081207587148288,-0.05884113816349291,0.20865866617361256,0.07084936326537568,2114,
+US,dir,0.1,active,postflag_mean_A24h_markout,0.02232252550811749,0.0023539723581968595,0.048159081944493,0.0213232322168868,8648,wallets=148
+US,dir,0.1,active,matched_control_mean_clipped_roi,-0.09737977701935598,-0.16201375291857875,-0.0334221754378766,-0.09514055579340115,8045,
+US,dir,0.1,active,postflag_minus_matched_control_clipped_roi,0.009010877537477577,-0.10228298920009002,0.13409637941609356,0.005861644418210871,2114,
+US,dir,0.1,active,common_calendar_mean_clipped_roi,-0.12112297308439765,-0.24999365172690619,0.02485918941198287,-0.12163735165961316,1115,positions entered >= 2026-07-20 by wallets flagged before it
+US,dir,0.1,all,realized_flag_rate,0.030090117611119595,,,,6547,
+US,dir,0.1,all,coverage_by_day_7,0.007178860546815336,,,,6547,
+US,dir,0.1,all,coverage_by_day_14,0.013746754238582556,,,,6547,
+US,dir,0.1,all,coverage_by_day_30,0.021383839926683978,,,,6547,
+US,dir,0.1,all,coverage_by_day_60,0.030090117611119595,,,,6547,
+US,dir,0.1,all,rmst_days_all,58.81369693109368,,,,6547,
+US,dir,0.05,active,realized_flag_rate,0.07390451275343361,,,,1529,
+US,dir,0.05,active,coverage_by_day_7,0.01765860039241334,,,,1529,
+US,dir,0.05,active,coverage_by_day_14,0.033355134074558535,,,,1529,
+US,dir,0.05,active,coverage_by_day_30,0.050359712230215826,,,,1529,
+US,dir,0.05,active,coverage_by_day_60,0.07390451275343361,,,,1529,
+US,dir,0.05,active,rmst_days_all,57.179852224281184,,,,1529,
+US,dir,0.05,active,EXPLORATORY_ever_eligible_share,0.5003270111183781,,,,1529,
+US,dir,0.05,active,EXPLORATORY_median_days_to_first_eligibility,9.12945601851852,,,,765,conditional on ever eligible
+US,dir,0.05,active,EXPLORATORY_eligible_by_day_7,0.22825376062786135,,,,1529,
+US,dir,0.05,active,EXPLORATORY_eligible_by_day_14,0.2916939175931982,,,,1529,
+US,dir,0.05,active,EXPLORATORY_eligible_by_day_30,0.38260300850228907,,,,1529,
+US,dir,0.05,active,conditional_median_days_to_flag,18.513715277777777,,,,113,supplementary; conditional on being flagged
+US,dir,0.05,active,rmst_days_econ_ref_pos,60.0,,,,15,
+US,dir,0.05,active,recall_econ_ref,0.0,,,,15,
+US,dir,0.05,active,precision_econ_ref_among_label_eligible_flagged,0.0,,,,31,base rate = 0.10 by construction
+US,dir,0.05,active,rmst_days_dir_ref_pos,33.69772119341564,,,,9,
+US,dir,0.05,active,recall_dir_ref,0.5555555555555556,,,,9,
+US,dir,0.05,active,precision_dir_ref_among_label_eligible_flagged,0.2,,,,25,base rate = 0.10 by construction
+US,dir,0.05,active,remaining_buy_capital_share_mean_all,0.033111991485340504,,,,1529,
+US,dir,0.05,active,remaining_buy_capital_share_mean_flagged,0.4480374777087224,,,,113,
+US,dir,0.05,active,postflag_mean_clipped_roi,-0.08202828274005215,-0.18501946845239758,0.02296427377822616,-0.08278201745325,1266,"wallets=93, events=59"
+US,dir,0.05,active,postflag_pooled_roi,0.08205285059096418,-0.07041815664715508,0.22162871686767827,0.07062266668919198,1266,
+US,dir,0.05,active,postflag_mean_A24h_markout,0.03661860038772994,0.006377837381865404,0.07849828733233613,0.03537894024278864,5599,wallets=87
+US,dir,0.05,active,matched_control_mean_clipped_roi,-0.09637889832792784,-0.14873007165160743,-0.039757808943623005,-0.09480830792356987,9259,
+US,dir,0.05,active,postflag_minus_matched_control_clipped_roi,0.01435061558787569,-0.09702110027823918,0.13138845425900375,0.012026290470319854,1266,
+US,dir,0.05,active,common_calendar_mean_clipped_roi,-0.13336361160101,-0.2692211986578124,0.013463161099895926,-0.13410113715222535,695,positions entered >= 2026-07-20 by wallets flagged before it
+US,dir,0.05,all,realized_flag_rate,0.01725981365510921,,,,6547,
+US,dir,0.05,all,coverage_by_day_7,0.004124026271574767,,,,6547,
+US,dir,0.05,all,coverage_by_day_14,0.007789827401863449,,,,6547,
+US,dir,0.05,all,coverage_by_day_30,0.011761111959676187,,,,6547,
+US,dir,0.05,all,coverage_by_day_60,0.01725981365510921,,,,6547,
+US,dir,0.05,all,rmst_days_all,59.341376821586366,,,,6547,
+US,dir,0.2,active,realized_flag_rate,0.35578809679529105,,,,1529,
+US,dir,0.2,active,coverage_by_day_7,0.16612164813603664,,,,1529,
+US,dir,0.2,active,coverage_by_day_14,0.2132112491824722,,,,1529,
+US,dir,0.2,active,coverage_by_day_30,0.2779594506213211,,,,1529,
+US,dir,0.2,active,coverage_by_day_60,0.35578809679529105,,,,1529,
+US,dir,0.2,active,rmst_days_all,44.10781098605964,,,,1529,
+US,dir,0.2,active,EXPLORATORY_ever_eligible_share,0.5003270111183781,,,,1529,
+US,dir,0.2,active,EXPLORATORY_median_days_to_first_eligibility,9.12945601851852,,,,765,conditional on ever eligible
+US,dir,0.2,active,EXPLORATORY_eligible_by_day_7,0.22825376062786135,,,,1529,
+US,dir,0.2,active,EXPLORATORY_eligible_by_day_14,0.2916939175931982,,,,1529,
+US,dir,0.2,active,EXPLORATORY_eligible_by_day_30,0.38260300850228907,,,,1529,
+US,dir,0.2,active,conditional_median_days_to_flag,8.20789351851852,,,,544,supplementary; conditional on being flagged
+US,dir,0.2,active,rmst_days_econ_ref_pos,51.5260424382716,,,,15,
+US,dir,0.2,active,recall_econ_ref,0.4,,,,15,
+US,dir,0.2,active,precision_econ_ref_among_label_eligible_flagged,0.07692307692307693,,,,78,base rate = 0.10 by construction
+US,dir,0.2,active,rmst_days_dir_ref_pos,22.686860853909465,,,,9,
+US,dir,0.2,active,recall_dir_ref,0.8888888888888888,,,,9,
+US,dir,0.2,active,precision_dir_ref_among_label_eligible_flagged,0.14285714285714285,,,,56,base rate = 0.10 by construction
+US,dir,0.2,active,remaining_buy_capital_share_mean_all,0.17206164175327404,,,,1529,
+US,dir,0.2,active,remaining_buy_capital_share_mean_flagged,0.48360707764844857,,,,544,
+US,dir,0.2,active,postflag_mean_clipped_roi,-0.12201732603865355,-0.19072492684001174,-0.04857434413642764,-0.12103703711030651,4632,"wallets=441, events=61"
+US,dir,0.2,active,postflag_pooled_roi,0.06778480095339057,-0.04037652776021989,0.16492628075692942,0.060428966723925996,4632,
+US,dir,0.2,active,postflag_mean_A24h_markout,0.011052429468546085,-0.0015290600345008636,0.024362992893401453,0.010455348994778223,13302,wallets=418
+US,dir,0.2,active,matched_control_mean_clipped_roi,-0.0649756031275425,-0.10750853208053496,-0.012594929105323192,-0.06439864273576859,4674,
+US,dir,0.2,active,postflag_minus_matched_control_clipped_roi,-0.05704172291111105,-0.13420198093873545,0.017471767437612352,-0.05663839437453794,4632,
+US,dir,0.2,active,common_calendar_mean_clipped_roi,-0.15852324284961067,-0.286638474644279,-0.02810338336672547,-0.15390912349363992,2552,positions entered >= 2026-07-20 by wallets flagged before it
+US,dir,0.2,all,realized_flag_rate,0.08309149228654346,,,,6547,
+US,dir,0.2,all,coverage_by_day_7,0.03879639529555522,,,,6547,
+US,dir,0.2,all,coverage_by_day_14,0.04979379868642126,,,,6547,
+US,dir,0.2,all,coverage_by_day_30,0.06491522834886207,,,,6547,
+US,dir,0.2,all,coverage_by_day_60,0.08309149228654346,,,,6547,
+US,dir,0.2,all,rmst_days_all,56.288505116493845,,,,6547,
+US,adaptive,0.1,active,realized_flag_rate,0.28515369522563766,,,,1529,
+US,adaptive,0.1,active,coverage_by_day_7,0.12949640287769784,,,,1529,
+US,adaptive,0.1,active,coverage_by_day_14,0.16154349247874428,,,,1529,
+US,adaptive,0.1,active,coverage_by_day_30,0.2027468933943754,,,,1529,
+US,adaptive,0.1,active,coverage_by_day_60,0.28515369522563766,,,,1529,
+US,adaptive,0.1,active,rmst_days_all,47.73958122895623,,,,1529,
+US,adaptive,0.1,active,EXPLORATORY_ever_eligible_share,0.9117069980379333,,,,1529,
+US,adaptive,0.1,active,EXPLORATORY_median_days_to_first_eligibility,14.173344907407408,,,,1394,conditional on ever eligible
+US,adaptive,0.1,active,EXPLORATORY_eligible_by_day_7,0.3263570961412688,,,,1529,
+US,adaptive,0.1,active,EXPLORATORY_eligible_by_day_14,0.45062132112491826,,,,1529,
+US,adaptive,0.1,active,EXPLORATORY_eligible_by_day_30,0.6370176586003924,,,,1529,
+US,adaptive,0.1,active,conditional_median_days_to_flag,8.223252314814815,,,,436,supplementary; conditional on being flagged
+US,adaptive,0.1,active,rmst_days_econ_ref_pos,39.08216049382716,,,,15,
+US,adaptive,0.1,active,recall_econ_ref,0.6666666666666666,,,,15,
+US,adaptive,0.1,active,precision_econ_ref_among_label_eligible_flagged,0.17543859649122806,,,,57,base rate = 0.10 by construction
+US,adaptive,0.1,active,rmst_days_dir_ref_pos,28.55391846707819,,,,9,
+US,adaptive,0.1,active,recall_dir_ref,0.6666666666666666,,,,9,
+US,adaptive,0.1,active,precision_dir_ref_among_label_eligible_flagged,0.2,,,,30,base rate = 0.10 by construction
+US,adaptive,0.1,active,remaining_buy_capital_share_mean_all,0.12316658773469344,,,,1529,
+US,adaptive,0.1,active,remaining_buy_capital_share_mean_flagged,0.4319305335925373,,,,436,
+US,adaptive,0.1,active,postflag_mean_clipped_roi,-0.08148296132543946,-0.22673757013244283,0.034980668774759235,-0.07583356757878221,2586,"wallets=326, events=63"
+US,adaptive,0.1,active,postflag_pooled_roi,0.05356277696994689,-0.03983976486633548,0.173154273928752,0.04901766888471849,2586,
+US,adaptive,0.1,active,postflag_mean_A24h_markout,0.06651148318218535,0.0032421656822715127,0.15496803532323292,0.06088848053990876,8072,wallets=286
+US,adaptive,0.1,active,matched_control_mean_clipped_roi,-0.11408705858477336,-0.17095562518919113,-0.06045540930886463,-0.11458977166138877,8077,
+US,adaptive,0.1,active,postflag_minus_matched_control_clipped_roi,0.0326040972593339,-0.13883003043602493,0.15778797138672826,0.038756204082606556,2586,
+US,adaptive,0.1,active,common_calendar_mean_clipped_roi,-0.13062543997817538,-0.3261620496942269,0.040663040507074734,-0.1176312086712701,1521,positions entered >= 2026-07-20 by wallets flagged before it
+US,adaptive,0.1,all,realized_flag_rate,0.06659538720024438,,,,6547,
+US,adaptive,0.1,all,coverage_by_day_7,0.030242859324881625,,,,6547,
+US,adaptive,0.1,all,coverage_by_day_14,0.03772720329922102,,,,6547,
+US,adaptive,0.1,all,coverage_by_day_30,0.04734993126622881,,,,6547,
+US,adaptive,0.1,all,coverage_by_day_60,0.06659538720024438,,,,6547,
+US,adaptive,0.1,all,rmst_days_all,57.136676294344596,,,,6547,
+US,adaptive,0.05,active,realized_flag_rate,0.20732504905166776,,,,1529,
+US,adaptive,0.05,active,coverage_by_day_7,0.1131458469587966,,,,1529,
+US,adaptive,0.05,active,coverage_by_day_14,0.1340745585349902,,,,1529,
+US,adaptive,0.05,active,coverage_by_day_30,0.15565729234793982,,,,1529,
+US,adaptive,0.05,active,coverage_by_day_60,0.20732504905166776,,,,1529,
+US,adaptive,0.05,active,rmst_days_all,50.58585371854032,,,,1529,
+US,adaptive,0.05,active,EXPLORATORY_ever_eligible_share,0.9117069980379333,,,,1529,
+US,adaptive,0.05,active,EXPLORATORY_median_days_to_first_eligibility,14.173344907407408,,,,1394,conditional on ever eligible
+US,adaptive,0.05,active,EXPLORATORY_eligible_by_day_7,0.3263570961412688,,,,1529,
+US,adaptive,0.05,active,EXPLORATORY_eligible_by_day_14,0.45062132112491826,,,,1529,
+US,adaptive,0.05,active,EXPLORATORY_eligible_by_day_30,0.6370176586003924,,,,1529,
+US,adaptive,0.05,active,conditional_median_days_to_flag,3.311215277777778,,,,317,supplementary; conditional on being flagged
+US,adaptive,0.05,active,rmst_days_econ_ref_pos,45.04614814814815,,,,15,
+US,adaptive,0.05,active,recall_econ_ref,0.4,,,,15,
+US,adaptive,0.05,active,precision_econ_ref_among_label_eligible_flagged,0.18181818181818182,,,,33,base rate = 0.10 by construction
+US,adaptive,0.05,active,rmst_days_dir_ref_pos,48.08082690329218,,,,9,
+US,adaptive,0.05,active,recall_dir_ref,0.3333333333333333,,,,9,
+US,adaptive,0.05,active,precision_dir_ref_among_label_eligible_flagged,0.15789473684210525,,,,19,base rate = 0.10 by construction
+US,adaptive,0.05,active,remaining_buy_capital_share_mean_all,0.0952292604271128,,,,1529,
+US,adaptive,0.05,active,remaining_buy_capital_share_mean_flagged,0.4593234674859795,,,,317,
+US,adaptive,0.05,active,postflag_mean_clipped_roi,-0.11599348220888576,-0.3293416474518795,0.03375679283157533,-0.1071911936392266,1746,"wallets=244, events=60"
+US,adaptive,0.05,active,postflag_pooled_roi,0.018637951470688304,-0.03890701454614675,0.06362960336238474,0.015930282522202563,1746,
+US,adaptive,0.05,active,postflag_mean_A24h_markout,-0.006918307961603359,-0.026441137749373313,0.011539893804830148,-0.0058146883749123045,2844,wallets=223
+US,adaptive,0.05,active,matched_control_mean_clipped_roi,-0.08993717417161144,-0.14736847001291828,-0.033478386118344396,-0.09021573630986811,9415,
+US,adaptive,0.05,active,postflag_minus_matched_control_clipped_roi,-0.026056308037274323,-0.26694116530920714,0.15245990973114895,-0.016975457329358512,1746,
+US,adaptive,0.05,active,common_calendar_mean_clipped_roi,-0.19100315896782058,-0.44976761333075255,0.004534576163701067,-0.1716216700414969,1107,positions entered >= 2026-07-20 by wallets flagged before it
+US,adaptive,0.05,all,realized_flag_rate,0.04841912326256301,,,,6547,
+US,adaptive,0.05,all,coverage_by_day_7,0.026424316480830917,,,,6547,
+US,adaptive,0.05,all,coverage_by_day_14,0.031312051321215825,,,,6547,
+US,adaptive,0.05,all,coverage_by_day_30,0.036352527875362764,,,,6547,
+US,adaptive,0.05,all,coverage_by_day_60,0.04841912326256301,,,,6547,
+US,adaptive,0.05,all,rmst_days_all,57.801400692782664,,,,6547,
+US,adaptive,0.2,active,realized_flag_rate,0.3976455199476782,,,,1529,
+US,adaptive,0.2,active,coverage_by_day_7,0.15304120340091562,,,,1529,
+US,adaptive,0.2,active,coverage_by_day_14,0.2053629823413996,,,,1529,
+US,adaptive,0.2,active,coverage_by_day_30,0.27403531720078483,,,,1529,
+US,adaptive,0.2,active,coverage_by_day_60,0.3976455199476782,,,,1529,
+US,adaptive,0.2,active,rmst_days_all,43.619161436002706,,,,1529,
+US,adaptive,0.2,active,EXPLORATORY_ever_eligible_share,0.9117069980379333,,,,1529,
+US,adaptive,0.2,active,EXPLORATORY_median_days_to_first_eligibility,14.173344907407408,,,,1394,conditional on ever eligible
+US,adaptive,0.2,active,EXPLORATORY_eligible_by_day_7,0.3263570961412688,,,,1529,
+US,adaptive,0.2,active,EXPLORATORY_eligible_by_day_14,0.45062132112491826,,,,1529,
+US,adaptive,0.2,active,EXPLORATORY_eligible_by_day_30,0.6370176586003924,,,,1529,
+US,adaptive,0.2,active,conditional_median_days_to_flag,12.670827546296296,,,,608,supplementary; conditional on being flagged
+US,adaptive,0.2,active,rmst_days_econ_ref_pos,39.073128858024695,,,,15,
+US,adaptive,0.2,active,recall_econ_ref,0.6666666666666666,,,,15,
+US,adaptive,0.2,active,precision_econ_ref_among_label_eligible_flagged,0.136986301369863,,,,73,base rate = 0.10 by construction
+US,adaptive,0.2,active,rmst_days_dir_ref_pos,28.07772247942387,,,,9,
+US,adaptive,0.2,active,recall_dir_ref,0.6666666666666666,,,,9,
+US,adaptive,0.2,active,precision_dir_ref_among_label_eligible_flagged,0.13953488372093023,,,,43,base rate = 0.10 by construction
+US,adaptive,0.2,active,remaining_buy_capital_share_mean_all,0.15889914911716052,,,,1529,
+US,adaptive,0.2,active,remaining_buy_capital_share_mean_flagged,0.3995999983554908,,,,608,
+US,adaptive,0.2,active,postflag_mean_clipped_roi,-0.09551267799123869,-0.18717022490645524,-0.009878584636887105,-0.09275293467738759,3716,"wallets=428, events=63"
+US,adaptive,0.2,active,postflag_pooled_roi,0.03805968582147312,-0.04491543682500997,0.14922977378553853,0.034553924826723446,3716,
+US,adaptive,0.2,active,postflag_mean_A24h_markout,0.04566170677733488,-0.0004670212170136453,0.11372034837913383,0.04211579214248924,11189,wallets=363
+US,adaptive,0.2,active,matched_control_mean_clipped_roi,-0.1312404763252614,-0.17754408640718194,-0.08522554886804067,-0.13183440557718284,6289,
+US,adaptive,0.2,active,postflag_minus_matched_control_clipped_roi,0.0357277983340227,-0.0682839494687357,0.12251510396313028,0.03908147089979529,3716,
+US,adaptive,0.2,active,common_calendar_mean_clipped_roi,-0.13531331700657054,-0.28101155354857427,0.011900878743556631,-0.12754613903075346,2090,positions entered >= 2026-07-20 by wallets flagged before it
+US,adaptive,0.2,all,realized_flag_rate,0.09286696196731327,,,,6547,
+US,adaptive,0.2,all,coverage_by_day_7,0.03574156102031465,,,,6547,
+US,adaptive,0.2,all,coverage_by_day_14,0.04796089812127692,,,,6547,
+US,adaptive,0.2,all,coverage_by_day_30,0.06399877806628991,,,,6547,
+US,adaptive,0.2,all,coverage_by_day_60,0.09286696196731327,,,,6547,
+US,adaptive,0.2,all,rmst_days_all,56.1743848840153,,,,6547,
+US,combined,0.1,active,realized_flag_rate,0.26095487246566385,,,,1529,
+US,combined,0.1,active,coverage_by_day_7,0.1249182472204055,,,,1529,
+US,combined,0.1,active,coverage_by_day_14,0.15238718116415959,,,,1529,
+US,combined,0.1,active,coverage_by_day_30,0.19293655984303465,,,,1529,
+US,combined,0.1,active,coverage_by_day_60,0.26095487246566385,,,,1529,
+US,combined,0.1,active,rmst_days_all,48.583425978913844,,,,1529,
+US,combined,0.1,active,EXPLORATORY_ever_eligible_share,0.9117069980379333,,,,1529,
+US,combined,0.1,active,EXPLORATORY_median_days_to_first_eligibility,14.173344907407408,,,,1394,conditional on ever eligible
+US,combined,0.1,active,EXPLORATORY_eligible_by_day_7,0.3263570961412688,,,,1529,
+US,combined,0.1,active,EXPLORATORY_eligible_by_day_14,0.45062132112491826,,,,1529,
+US,combined,0.1,active,EXPLORATORY_eligible_by_day_30,0.6370176586003924,,,,1529,
+US,combined,0.1,active,conditional_median_days_to_flag,7.576736111111111,,,,399,supplementary; conditional on being flagged
+US,combined,0.1,active,rmst_days_econ_ref_pos,39.54292901234568,,,,15,
+US,combined,0.1,active,recall_econ_ref,0.6666666666666666,,,,15,
+US,combined,0.1,active,precision_econ_ref_among_label_eligible_flagged,0.19230769230769232,,,,52,base rate = 0.10 by construction
+US,combined,0.1,active,rmst_days_dir_ref_pos,37.966874999999995,,,,9,
+US,combined,0.1,active,recall_dir_ref,0.5555555555555556,,,,9,
+US,combined,0.1,active,precision_dir_ref_among_label_eligible_flagged,0.18518518518518517,,,,27,base rate = 0.10 by construction
+US,combined,0.1,active,remaining_buy_capital_share_mean_all,0.11534268693216577,,,,1529,
+US,combined,0.1,active,remaining_buy_capital_share_mean_flagged,0.442002426865367,,,,399,
+US,combined,0.1,active,postflag_mean_clipped_roi,-0.08694837052540137,-0.23421178197970216,0.026434258675437024,-0.08142659596098634,2376,"wallets=299, events=63"
+US,combined,0.1,active,postflag_pooled_roi,0.05001111791380305,-0.037514097935494685,0.17589343842605704,0.04816908519861081,2376,
+US,combined,0.1,active,postflag_mean_A24h_markout,0.07230668812139564,-0.0014757283484486895,0.17705984273259873,0.06539476117399959,6506,wallets=265
+US,combined,0.1,active,matched_control_mean_clipped_roi,-0.1102927397641028,-0.1615595761115248,-0.05889665726647603,-0.11079019807010122,8433,
+US,combined,0.1,active,postflag_minus_matched_control_clipped_roi,0.023344369238701423,-0.14301220296339537,0.14634176818807904,0.0293636021091149,2376,
+US,combined,0.1,active,common_calendar_mean_clipped_roi,-0.14150526887122292,-0.34756494493640205,0.028903710231215133,-0.12738717506799188,1428,positions entered >= 2026-07-20 by wallets flagged before it
+US,combined,0.1,all,realized_flag_rate,0.06094394379104934,,,,6547,
+US,combined,0.1,all,coverage_by_day_7,0.029173667328547426,,,,6547,
+US,combined,0.1,all,coverage_by_day_14,0.03558881930655262,,,,6547,
+US,combined,0.1,all,coverage_by_day_30,0.04505880555979838,,,,6547,
+US,combined,0.1,all,coverage_by_day_60,0.06094394379104934,,,,6547,
+US,combined,0.1,all,rmst_days_all,57.33374955273548,,,,6547,
+US,combined,0.05,active,realized_flag_rate,0.19097449313276652,,,,1529,
+US,combined,0.05,active,coverage_by_day_7,0.11249182472204054,,,,1529,
+US,combined,0.05,active,coverage_by_day_14,0.131458469587966,,,,1529,
+US,combined,0.05,active,coverage_by_day_30,0.15238718116415959,,,,1529,
+US,combined,0.05,active,coverage_by_day_60,0.19097449313276652,,,,1529,
+US,combined,0.05,active,rmst_days_all,51.02127079397088,,,,1529,
+US,combined,0.05,active,EXPLORATORY_ever_eligible_share,0.9117069980379333,,,,1529,
+US,combined,0.05,active,EXPLORATORY_median_days_to_first_eligibility,14.173344907407408,,,,1394,conditional on ever eligible
+US,combined,0.05,active,EXPLORATORY_eligible_by_day_7,0.3263570961412688,,,,1529,
+US,combined,0.05,active,EXPLORATORY_eligible_by_day_14,0.45062132112491826,,,,1529,
+US,combined,0.05,active,EXPLORATORY_eligible_by_day_30,0.6370176586003924,,,,1529,
+US,combined,0.05,active,conditional_median_days_to_flag,1.8367708333333335,,,,292,supplementary; conditional on being flagged
+US,combined,0.05,active,rmst_days_econ_ref_pos,45.04614814814815,,,,15,
+US,combined,0.05,active,recall_econ_ref,0.4,,,,15,
+US,combined,0.05,active,precision_econ_ref_among_label_eligible_flagged,0.1875,,,,32,base rate = 0.10 by construction
+US,combined,0.05,active,rmst_days_dir_ref_pos,44.741409465020574,,,,9,
+US,combined,0.05,active,recall_dir_ref,0.4444444444444444,,,,9,
+US,combined,0.05,active,precision_dir_ref_among_label_eligible_flagged,0.2,,,,20,base rate = 0.10 by construction
+US,combined,0.05,active,remaining_buy_capital_share_mean_all,0.09161406626136992,,,,1529,
+US,combined,0.05,active,remaining_buy_capital_share_mean_flagged,0.4797188606631322,,,,292,
+US,combined,0.05,active,postflag_mean_clipped_roi,-0.10925884876206808,-0.3145432094005134,0.03419681642073883,-0.1017228219565879,1702,"wallets=234, events=60"
+US,combined,0.05,active,postflag_pooled_roi,0.02571887010904075,-0.022346318827369184,0.06918698930268355,0.024061821052643248,1702,
+US,combined,0.05,active,postflag_mean_A24h_markout,0.0018116456532808495,-0.00621901654367249,0.012496214625623697,0.00230929395124234,2667,wallets=211
+US,combined,0.05,active,matched_control_mean_clipped_roi,-0.09016304495054421,-0.14350322348873765,-0.03667744898543526,-0.09044139392130472,9526,
+US,combined,0.05,active,postflag_minus_matched_control_clipped_roi,-0.01909580381152387,-0.24958085346472297,0.14754179669792986,-0.011281428035283174,1702,
+US,combined,0.05,active,common_calendar_mean_clipped_roi,-0.19370813993152172,-0.4558042198518094,0.008107308965459512,-0.17390846740718285,1088,positions entered >= 2026-07-20 by wallets flagged before it
+US,combined,0.05,all,realized_flag_rate,0.044600580418512295,,,,6547,
+US,combined,0.05,all,coverage_by_day_7,0.026271574767068887,,,,6547,
+US,combined,0.05,all,coverage_by_day_14,0.030701084466167712,,,,6547,
+US,combined,0.05,all,coverage_by_day_30,0.03558881930655262,,,,6547,
+US,combined,0.05,all,coverage_by_day_60,0.044600580418512295,,,,6547,
+US,combined,0.05,all,rmst_days_all,57.90308890239521,,,,6547,
+US,combined,0.2,active,realized_flag_rate,0.40091563113145845,,,,1529,
+US,combined,0.2,active,coverage_by_day_7,0.1510791366906475,,,,1529,
+US,combined,0.2,active,coverage_by_day_14,0.2040549378678875,,,,1529,
+US,combined,0.2,active,coverage_by_day_30,0.27207325049051667,,,,1529,
+US,combined,0.2,active,coverage_by_day_60,0.40091563113145845,,,,1529,
+US,combined,0.2,active,rmst_days_all,43.65966865901219,,,,1529,
+US,combined,0.2,active,EXPLORATORY_ever_eligible_share,0.9117069980379333,,,,1529,
+US,combined,0.2,active,EXPLORATORY_median_days_to_first_eligibility,14.173344907407408,,,,1394,conditional on ever eligible
+US,combined,0.2,active,EXPLORATORY_eligible_by_day_7,0.3263570961412688,,,,1529,
+US,combined,0.2,active,EXPLORATORY_eligible_by_day_14,0.45062132112491826,,,,1529,
+US,combined,0.2,active,EXPLORATORY_eligible_by_day_30,0.6370176586003924,,,,1529,
+US,combined,0.2,active,conditional_median_days_to_flag,13.378032407407407,,,,613,supplementary; conditional on being flagged
+US,combined,0.2,active,rmst_days_econ_ref_pos,39.07253163580247,,,,15,
+US,combined,0.2,active,recall_econ_ref,0.6666666666666666,,,,15,
+US,combined,0.2,active,precision_econ_ref_among_label_eligible_flagged,0.13333333333333333,,,,75,base rate = 0.10 by construction
+US,combined,0.2,active,rmst_days_dir_ref_pos,25.497253086419754,,,,9,
+US,combined,0.2,active,recall_dir_ref,0.7777777777777778,,,,9,
+US,combined,0.2,active,precision_dir_ref_among_label_eligible_flagged,0.1590909090909091,,,,44,base rate = 0.10 by construction
+US,combined,0.2,active,remaining_buy_capital_share_mean_all,0.15926470791648126,,,,1529,
+US,combined,0.2,active,remaining_buy_capital_share_mean_flagged,0.397252428065742,,,,613,
+US,combined,0.2,active,postflag_mean_clipped_roi,-0.0954870892987397,-0.1858660166221645,-0.00931972858067691,-0.09273976380018017,3712,"wallets=431, events=63"
+US,combined,0.2,active,postflag_pooled_roi,0.06561520254482976,-0.04231631356776829,0.18199223621674632,0.0590236616539104,3712,
+US,combined,0.2,active,postflag_mean_A24h_markout,0.045835194380147964,0.0008605031131507201,0.1131690296570075,0.042462323131171445,11354,wallets=369
+US,combined,0.2,active,matched_control_mean_clipped_roi,-0.1307847449921528,-0.17393147604600845,-0.08878940362727838,-0.13128617928594077,6306,
+US,combined,0.2,active,postflag_minus_matched_control_clipped_roi,0.035297655693413116,-0.0665345120561982,0.11989040974532053,0.0385464154857606,3712,
+US,combined,0.2,active,common_calendar_mean_clipped_roi,-0.1402539920648385,-0.28467613581121554,0.005177154109419687,-0.13245670248887,2084,positions entered >= 2026-07-20 by wallets flagged before it
+US,combined,0.2,all,realized_flag_rate,0.09363067053612341,,,,6547,
+US,combined,0.2,all,coverage_by_day_7,0.035283335879028564,,,,6547,
+US,combined,0.2,all,coverage_by_day_14,0.04765541469375286,,,,6547,
+US,combined,0.2,all,coverage_by_day_30,0.06354055292500382,,,,6547,
+US,combined,0.2,all,coverage_by_day_60,0.09363067053612341,,,,6547,
+US,combined,0.2,all,rmst_days_all,56.183845025145814,,,,6547,
