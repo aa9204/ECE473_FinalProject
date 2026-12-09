@@ -1,5 +1,8 @@
 # Research handoff: ECE473 prediction-market project
 
+> **Historical document (status handoff written before the report extensions (Dec 2026)).** For current results and status see the repository
+> [`README.md`](../README.md) and the index in [`docs/README.md`](README.md).
+
 **Prepared:** 2026-12-03
 **Workspace:** `/Users/mckaylaashley/ECE final/ECE473_FinalProject`
 **Current code commit:** `19d2b14` (`main`)

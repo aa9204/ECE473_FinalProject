@@ -1,5 +1,14 @@
 # Adversarial Detector Trade-Off: Latency, Policy Reliability, Identity Rotation, and Detector Disagreement
 
+> **Partly superseded (submission cleanup, 2026-12-09).** In the §2 table, the `p90` Mean Gross ROI and `p90` Hit Rate
+> columns do not match the committed table they describe (e.g. `roi_t`, k = 3: 0.089 / 0.894 here vs 0.065 / 0.765 in the CSV).
+> Use the canonical CSVs — [`table_task1_latency_summary.csv`](../output/adversarial/detector_tradeoff/table_task1_latency_summary.csv),
+> [`table_task2_policy_tradeoff.csv`](../output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv),
+> [`table_task3_rotation_summary.csv`](../output/adversarial/detector_tradeoff/table_task3_rotation_summary.csv) — and
+> [`FINAL_RESULTS_REFERENCE.md`](FINAL_RESULTS_REFERENCE.md) §3–4, which match them. The tables reproduce exactly
+> ([`table_repro_detector_comparison.csv`](../output/report_extensions/repro/table_repro_detector_comparison.csv)).
+> The `eb_skill` k = 3 row is affected by the empirical-Bayes tie bug (see the README's Known issues).
+
 **Date:** 2026-12-03  
 **Sample:** Non-US cohort (197 Non-US markets, 833,126 executions, 53,136 wallets; Pre-period 22 markets included in rolling history and prior estimation, matching Phase 1C/1E). Existing Stage 1–3 analyses are unmodified.
 

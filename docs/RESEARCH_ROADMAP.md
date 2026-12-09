@@ -1,5 +1,8 @@
 # Research Roadmap
 
+> **Historical document (research plan).** For current results and status see the repository
+> [`README.md`](../README.md) and the index in [`docs/README.md`](README.md).
+
 # Trading Skill, Information Aggregation, and Strategic Equilibria in Prediction Markets
 
 ## 1. Research Motivation
