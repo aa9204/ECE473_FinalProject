@@ -1,7 +1,6 @@
 # Does transaction transparency make trading skill observable in decentralized prediction markets?
 
-COS/ECE 473 final project · Fall 2026 · **Authors:** _[TODO: author names as they appear on the report]_
-**Final report:** _[TODO: link]_
+COS/ECE 473 final project · Fall 2026 · **Authors:** McKayla Ashley and Anya Anand
 
 We use public Polymarket wallet-level transaction data to ask whether trading skill can be measured
 from a public ledger, how quickly a point-in-time observer could detect it, and how a strategic
