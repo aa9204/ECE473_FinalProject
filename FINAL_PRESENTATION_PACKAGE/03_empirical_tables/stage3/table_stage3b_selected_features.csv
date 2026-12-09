@@ -1,4 +1,0 @@
-sample,selected_skill_features,n_features
-US,dir_wt_abs_exposure_before|dir_wt_log_build_speed|dir_wt_log_rel_exec_size|dir_wt_log_usdc,4
-Non-US,dir_wt_log_usdc|dir_wt_prior_red_or_rev,2
-GE,dir_wt_exec_frag_1h|dir_wt_log_hours_to_sched_end|dir_wt_log_time_since_prev_exec|dir_wt_prior_red_or_rev|dir_wt_same_dir_streak,5

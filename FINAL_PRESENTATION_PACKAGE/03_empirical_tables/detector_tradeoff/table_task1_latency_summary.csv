@@ -1,6 +1,0 @@
-status,wallets,median_total_execs,median_total_markets,median_days_to_elig,mean_days_to_elig,median_execs_before_elig,median_markets_before_elig,median_buy_cap_before_elig,median_frac_execs_before_elig,median_frac_cap_before_elig,median_days_elig_to_det,mean_post_det_stability
-never_eligible_lt3_markets_traded,46909,2.0,1.0,,,2.0,1.0,26.88,1.0,1.0,,
-never_eligible_right_censored_lt3_resolved,3776,8.0,3.0,,,8.0,3.0,45.410420501200164,1.0,1.0,,
-eligible_never_detected,1972,36.0,7.0,45.69655671296296,64.38949651017016,19.0,4.0,143.6293115013087,0.6111111111111112,0.6000000300008508,,
-never_eligible_zero_variance,111,16.0,8.0,,,16.0,8.0,7.8574,1.0,1.0,,
-detected_p90,368,19.0,7.0,40.42289930555556,60.84847429800725,8.0,4.0,69.49488300046366,0.5145784081954294,0.5225304614768265,0.0,0.8178455602152439

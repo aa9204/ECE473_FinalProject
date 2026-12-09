@@ -1,4 +1,0 @@
-sample,D_execs,A_clean_execs,R_execs,unclassified_event_participant,unclassified_missing_backward,A_clean_R_exec_overlap,markets_A_clean,markets_R,markets_shared_A_clean_R,share_R_markets_also_in_A_clean,theta_1h_p90,events_1h,train_wallets_D,train_wallets_A_clean,train_wallets_R_24h,train_wallets_both_A_clean_R_24h,train_wallets_R_1h,train_wallets_both_A_clean_R_1h
-US,332968,64199,32141,4016,232612,0,132,99,99,1.0,0.07999999999999996,493,510,172,10,10,45,33
-Non-US,590499,152205,66100,15041,357153,0,197,142,142,1.0,0.03600000000000006,2349,366,163,81,67,107,74
-GE,162704,14679,16074,2292,129659,0,113,66,66,1.0,0.17000000537999999,200,158,17,0,0,42,38
