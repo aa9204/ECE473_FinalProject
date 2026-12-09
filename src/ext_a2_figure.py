@@ -153,7 +153,7 @@ def main() -> None:
     ax.set_title(f"(e) Downstream detection under synthetic fragmentation\nperfect in-window evidence caps recovery at {ceil['cf_recovery_ceiling']:.3f}",
                  loc="left", fontsize=8.5, color=INK, pad=14)
     tag(ax, "SYNTHETIC (simulated evidence)", True)
-    fig.suptitle("Figure 4. Can on-chain and off-chain evidence improve wallet linkage beyond behavioral similarity? (Non-US)\n"
+    fig.suptitle("Can on-chain and off-chain evidence improve wallet linkage beyond behavioral similarity? (Non-US)\n"
                  "Real-wallet panels: shared control is not common ownership; associations are not ownership. Synthetic panels are conditional on simulation assumptions.",
                  fontsize=8.5, color=INK2, y=1.0)
     FIG.mkdir(parents=True, exist_ok=True)

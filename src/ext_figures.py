@@ -97,7 +97,7 @@ def fig1():
         ax.set_ylabel("Post-flag mean gross ROI, clipped [-1, 5]")
         ax.set_title(f"{label}: future economic performance\n(dots: flagged; dashes: matched unflagged; band: 5-pp margin)",
                      fontsize=8.5, color=INK, loc="left")
-    fig.suptitle("Figure 1. Economic vs directional vs adaptive detection at a 10% validation flagging rate (test cohorts; event-block / wallet bootstrap 95% CIs)\n"
+    fig.suptitle("Economic vs directional vs adaptive detection at a 10% validation flagging rate (test cohorts; event-block / wallet bootstrap 95% CIs)\n"
                  "Reference labels use post-window activity and are not verified informed-trader labels; ROI is a predictive measure, not executable copy-trading PnL.",
                  fontsize=8, color=INK2, y=1.02)
     fig.tight_layout()
@@ -148,7 +148,7 @@ def fig2():
             ax.set_xlabel("Per-identity concealment cost κ/L (hypothetical)")
             ax.set_ylabel("Monitoring cost w/G (hypothetical)")
             ax.set_title(f"{title}\n{lab} (× = multiple extreme equilibria)", fontsize=8.2, loc="left", color=INK)
-    fig.suptitle("Figure 2. Extended 3×4 Hide-or-Watch game with empirically measured reference-label detection inputs (Non-US test cohort).\n"
+    fig.suptitle("Extended 3×4 Hide-or-Watch game with empirically measured reference-label detection inputs (Non-US test cohort).\n"
                  "Payoff parameters are hypothetical; equilibria are conditional illustrations, not descriptions of Polymarket behavior.",
                  fontsize=8, color=INK2, y=1.02)
     fig.tight_layout()
@@ -204,7 +204,7 @@ def fig3():
     ax.set_title(f"Pairwise linkage, test candidate pool ({ncand:,} pairs; {int(pair.query('split==\"test\"')['n_pos'].iloc[0])} true links)\n"
                  f"blocking: {info['within_7d_candidate_window']}/{info['true_consecutive_pairs']} true pairs inside the 7-day window",
                  fontsize=7.8, loc="left", color=INK)
-    fig.suptitle("Figure 3. Behavioral linkage against synthetic resolution-aware identity rotation (Non-US; train = validation-cohort sources, test = test-cohort sources).\n"
+    fig.suptitle("Behavioral linkage against synthetic resolution-aware identity rotation (Non-US; train = validation-cohort sources, test = test-cohort sources).\n"
                  "Synthetic source-history recovery only; says nothing about real-world common ownership.", fontsize=8, color=INK2, y=1.04)
     fig.tight_layout()
     _save(fig, "fig3_linkage")
