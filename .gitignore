@@ -47,3 +47,15 @@ output/**/*.tgz
 # mappings, raw account metadata, raw RPC/API responses). Never commit.
 data/a2_private/
 output/report_extensions/a2/private/
+
+# Local run artifacts (regenerable; not part of the submission)
+output/report_extensions/cache/
+output/report_extensions/smoke/
+output/report_extensions/smoke_c/
+output/report_extensions/logs/evidence_*.log
+output/report_extensions/logs/rebuild_*.log
+output/report_extensions/logs/s30_phase1b.log
+# Byte-identical to the committed output/adversarial/detector_tradeoff original
+output/report_extensions/repro/detector_tradeoff/table_task1_wallet_latency.csv
+# GitHub Pages deploy copy (separate repo: catch-me-if-you-can-3x4)
+output/report_extensions/game/index.html
