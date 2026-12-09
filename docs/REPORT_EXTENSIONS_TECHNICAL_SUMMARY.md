@@ -258,4 +258,3 @@ cd src && for s in US Non-US Pre; do ../.venv/bin/python ext_rebuild_one.py $s &
 **Outputs:**
 - Tables: `output/report_extensions/{phase1,repro,b,c,a}/`
 - Figures: `output/report_extensions/figures/fig{1,2,3}_*.{png,pdf}`
-- Logs: `output/report_extensions/logs/`

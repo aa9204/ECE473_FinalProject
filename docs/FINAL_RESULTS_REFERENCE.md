@@ -144,7 +144,7 @@ The following historical findings from `PREREGISTRATION.md` and legacy `output/`
 
 1. **Preregistered Heterogeneity Sub-Hypotheses (`H2: economics markets`, `H3: low-liquidity tercile`):** Reported in [milestone2_results.md](../output/milestone2_results.md), [design2_results.md](../output/design2_results.md), and [extension_nonus.md](../output/extension_nonus.md) (e.g., `H2` economics markets had small cells of 8–21 markets; `H3` low-liquidity tercile had legacy A1/B/C contrasts). Not revalidated.
 2. **Workpackage 2 (`H2.1–H2.4`):** Maker adverse selection (`H2.1`), 1h realized spread (`H2.2`), resolution maker profit (`H2.3`), and taker/maker role persistence (`H2.4a/b`) in `output/wp2_*.md` / `src/s18_wp2_makers.py`. Not revalidated.
-3. **Workpackage 3 (`H3.1`):** Favorite-longshot bias in `output/wp3_*.md` / `src/s19_wp3_calibration.py` (deprecated in `GEMINI.md` and `RESEARCH_HANDOFF.md`). Not revalidated.
+3. **Workpackage 3 (`H3.1`):** Favorite-longshot bias in `output/wp3_*.md` / `src/s19_wp3_calibration.py` (deprecated). Not revalidated.
 
 ---
 

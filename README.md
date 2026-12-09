@@ -74,7 +74,6 @@ output/                      committed result tables and figures
   phase1e/, stage2/, stage3/, adversarial/, report_extensions/   canonical results by stage
   (top-level files)          milestone-era outputs, kept because the milestone reports cite them
 sim/                         simulated-data smoke-test outputs
-archive/                     superseded presentation material (manifest: archive/README.md)
 ```
 
 ## Data availability and privacy

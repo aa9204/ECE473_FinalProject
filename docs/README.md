@@ -47,8 +47,3 @@ summaries and [`REPORT_EXTENSIONS_PROGRESS.md`](REPORT_EXTENSIONS_PROGRESS.md) w
 - Game and detector: [`ADVERSARIAL_GAME_MODEL.md`](ADVERSARIAL_GAME_MODEL.md), [`ADVERSARIAL_PREFLIGHT.md`](ADVERSARIAL_PREFLIGHT.md)
 - A2 data: [`REPORT_EXTENSIONS_A2_DATA_AUDIT.md`](REPORT_EXTENSIONS_A2_DATA_AUDIT.md)
 - Data: [`../DATA_DICTIONARY.md`](../DATA_DICTIONARY.md)
-
-## Historical
-
-[`RESEARCH_HANDOFF.md`](RESEARCH_HANDOFF.md) and [`RESEARCH_ROADMAP.md`](RESEARCH_ROADMAP.md) (pre-extension status and plan).
-Presentation-era documents and the original README are in [`../archive/`](../archive/README.md).
