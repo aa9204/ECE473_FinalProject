@@ -20,9 +20,9 @@ Using strictly point-in-time histories (`outcome_available_ts < decision_ts`, `c
 **Key findings:**
 - **Minimum-history latency dominates across the entire cohort:** Among the 368 `detected_p90` wallets, median time from first trade to eligibility (`n >= 3`) is **40.42 days** (mean **60.85 days**), whereas median time from eligibility to `p90` detection is **0.00 days**. Over half of their observed executions (**51.5%**) and gross BUY capital (**52.3%**) occur *before* eligibility.
 - **Right censoring & pre-sample left truncation:** Exactly **3,776 wallets** (7.11%) trade $\ge 3$ markets but never reach 3 resolved markets before their last observed execution (right-censored / concurrent resolution). In addition, observed histories are left-truncated to the 219 `Pre + Non-US` markets; any trading outside these markets prior to a wallet's first observed trade is unobserved.
-- **Contemporaneous threshold verification:** All `p90` thresholds are computed strictly from wallets with `n_markets_pit >= k` at `outcome_available_ts < t`, verified by synthetic chronological tests in [test_adversarial_detector_tradeoff.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/tests/test_adversarial_detector_tradeoff.py).
+- **Contemporaneous threshold verification:** All `p90` thresholds are computed strictly from wallets with `n_markets_pit >= k` at `outcome_available_ts < t`, verified by synthetic chronological tests in [test_adversarial_detector_tradeoff.py](../tests/test_adversarial_detector_tradeoff.py).
 
-See [table_task1_latency_summary.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task1_latency_summary.csv) and [Figure 1](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/figures/fig1_detection_latency_and_pre_elig_activity.png).
+See [table_task1_latency_summary.csv](../output/adversarial/detector_tradeoff/table_task1_latency_summary.csv) and [Figure 1](../output/adversarial/detector_tradeoff/figures/fig1_detection_latency_and_pre_elig_activity.png).
 
 ---
 
@@ -54,7 +54,7 @@ We compare `ROI_t`, `eb_skill`, and `raw_mean_roi` across `min_markets` $k \in \
 - Raising $k$ from 2 to 10 roughly **doubles detection latency** (37.1 $\to$ 69.6 days for `ROI_t`; 38.2 $\to$ 81.5 days for `raw_mean_roi`) and cuts wallet coverage by **~80%** (3,299 $\to$ 644 for `ROI_t`), while increasing `ROI_t`'s `p90`–ordinary ROI gap from `+0.062` to `+0.194`.
 - `ROI_t` selects wallets with **very high hit rates** (`0.867–0.894`) but **lower future gross ROI** (`0.088–0.168`) than `raw_mean_roi` (`0.295–0.415`, hit rate `0.720–0.744`) because `ROI_t` rewards low-variance near-certainty bets.
 
-Full results are in [table_task2_policy_tradeoff.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv) and [Figure 2](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/figures/fig2_speed_vs_oos_performance.png).
+Full results are in [table_task2_policy_tradeoff.csv](../output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv) and [Figure 2](../output/adversarial/detector_tradeoff/figures/fig2_speed_vs_oos_performance.png).
 
 ---
 
@@ -72,7 +72,7 @@ Across all **368 wallets** detected at $k=3$ (mean `12.56` markets traded), we s
 | 5 | 2.0 / 3.51 / 45 | 2.0 / 2.21 / 9 | 1.0 / 1.55 / 6 |
 | 10 | 1.0 / 1.82 / 20 | 1.0 / 1.40 / 6 | 1.0 / 1.21 / 4 |
 
-**Key distinction:** Avoiding *eligibility* via entered-market rotation is costly for high-frequency wallets (up to 90–179 identities at $k=2,3$), whereas **resolved-market rotation** exploits resolution delays to cut the worst-case burden by ~7× (max 13 at $k=3$). Avoiding *high-skill classification* (score-triggered) requires only **2.08 identities on average** at $k=3$. See [table_task3_rotation_summary.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task3_rotation_summary.csv) and [Figure 3](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/figures/fig3_identity_rotation_vs_min_history.png).
+**Key distinction:** Avoiding *eligibility* via entered-market rotation is costly for high-frequency wallets (up to 90–179 identities at $k=2,3$), whereas **resolved-market rotation** exploits resolution delays to cut the worst-case burden by ~7× (max 13 at $k=3$). Avoiding *high-skill classification* (score-triggered) requires only **2.08 identities on average** at $k=3$. See [table_task3_rotation_summary.csv](../output/adversarial/detector_tradeoff/table_task3_rotation_summary.csv) and [Figure 3](../output/adversarial/detector_tradeoff/figures/fig3_identity_rotation_vs_min_history.png).
 
 ---
 
@@ -93,4 +93,4 @@ Inspecting the **5 high-`ROI_t` wallets not detected by `eb_skill` (even at `p80
 2. **Near-resolution maker spread capture (Pairs 3 & 8, ~1.0% ROI):** `0xc560..adba` and `0xa739..e31a` are **100% makers** (`taker_share = 0.0%`) who **close out 100% of positions** prior to resolution in the final 3–4% of market life (`entry_life = 0.962–0.973`) at prices around `0.96–0.97`.
 3. **Small-sample Pre-period shrinkage (Pair 9, `0xc41a..1ca0`):** Not a 0.1%-ROI strategy (`mean_roi = 0.373`), it traded 5 Pre-period markets as a 100% maker (`entry_life = 0.934`) and ceased Non-US trading before `eb_skill` overcame prior shrinkage.
 
-See [table_task4_detector_disagreement.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task4_detector_disagreement.csv).
+See [table_task4_detector_disagreement.csv](../output/adversarial/detector_tradeoff/table_task4_detector_disagreement.csv).

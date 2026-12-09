@@ -65,13 +65,13 @@ Our reconstruction in `src/adversarial_preflight.py` resolves these gaps using `
   2. Four of the top 10 wallets (`pair_id` 1, 2, 9, 10) have `0` post-cutoff Non-US markets, limiting post-cutoff observation for those four but directly illustrating short-lived/non-recurring wallet lifecycles.
   3. All accounting is **observed-trade-history only** (`accounting_complete = 0` across `phase1b.v1` because external transfers, splits, merges, redemptions, and rewards are not verified; missing fees are not zero).
 
-Full selection details are in [table_wallet_selection.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/table_wallet_selection.csv).
+Full selection details are in [table_wallet_selection.csv](../output/adversarial/preflight/table_wallet_selection.csv).
 
 ---
 
 ## 3. Reconstructed Timelines & Detection Vulnerability
 
-Execution-level timelines (1,281 executions across the 20 wallets) are saved in [table_wallet_case_studies.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/table_wallet_case_studies.csv), and wallet-level detection metrics are in [table_detection_timeline.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/table_detection_timeline.csv).
+Execution-level timelines (1,281 executions across the 20 wallets) are saved in [table_wallet_case_studies.csv](../output/adversarial/preflight/table_wallet_case_studies.csv), and wallet-level detection metrics are in [table_detection_timeline.csv](../output/adversarial/preflight/table_detection_timeline.csv).
 
 ### 3.1 Summary of High-`ROI_t` Wallets (Illustrative 90th Percentile `ROI_t` Threshold)
 
@@ -100,11 +100,11 @@ Execution-level timelines (1,281 executions across the 20 wallets) are saved in 
 
 ## 4. Visualizations
 
-- [Figure 1: Point-in-Time ROI_t Percentile Timelines](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/figures/fig1_skill_score_timelines.png)
-- [Figure 2: Cumulative Gross PnL Timelines](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/figures/fig2_cumulative_gross_pnl.png)
-- [Figure 3: Historical Resolved-Market Counts Over Time](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/figures/fig3_historical_resolved_markets.png)
-- [Figure 4: Position Accumulation Episodes (Reconstructed Exposure & Observed Transaction Prices)](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/figures/fig4_position_accumulation_episodes.png) — *Note: plotted prices are observed fill prices `p0`, not executable bid-ask quotes.*
-- [Figure 5: Detection Latency and Pre-Detection Capital Commitment](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/preflight/figures/fig5_detection_latency_summary.png)
+- [Figure 1: Point-in-Time ROI_t Percentile Timelines](../output/adversarial/preflight/figures/fig1_skill_score_timelines.png)
+- [Figure 2: Cumulative Gross PnL Timelines](../output/adversarial/preflight/figures/fig2_cumulative_gross_pnl.png)
+- [Figure 3: Historical Resolved-Market Counts Over Time](../output/adversarial/preflight/figures/fig3_historical_resolved_markets.png)
+- [Figure 4: Position Accumulation Episodes (Reconstructed Exposure & Observed Transaction Prices)](../output/adversarial/preflight/figures/fig4_position_accumulation_episodes.png) — *Note: plotted prices are observed fill prices `p0`, not executable bid-ask quotes.*
+- [Figure 5: Detection Latency and Pre-Detection Capital Commitment](../output/adversarial/preflight/figures/fig5_detection_latency_summary.png)
 
 ---
 

@@ -36,20 +36,20 @@
 
 ## 3. Finalized Figures (`output/adversarial/game/figures_final/`)
 
-Existing figures in `output/adversarial/game/figures/` were **not** overwritten. Finalized 300-dpi PNG and PDF figures were exported via [finalize_game_figures.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/src/finalize_game_figures.py) and visually inspected:
+Existing figures in `output/adversarial/game/figures/` were **not** overwritten. Finalized 300-dpi PNG and PDF figures were exported via [finalize_game_figures.py](../../src/finalize_game_figures.py) and visually inspected:
 
-- [x] [fig1_empirical_economic_coverage_final.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures_final/fig1_empirical_economic_coverage_final.png) / `.pdf` — Shortened title, fixed clipped right-hand y-axis label, added conditional-latency / varying-sample note.
-- [x] [fig2_theoretical_equilibrium_regions_final.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures_final/fig2_theoretical_equilibrium_regions_final.png) / `.pdf` — Shortened title, fixed overlapping `d_1`, `d_K`, and `d_1 - d_K` axis annotations, labeled hypothetical parameters, noted boundary multiplicity.
-- [x] [fig3_theoretical_detector_design_final.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures_final/fig3_theoretical_detector_design_final.png) / `.pdf` — Shortened title, labeled hypothetical parameters, noted boundary multiplicity.
-- [x] [fig4_theoretical_optimal_k_final.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures_final/fig4_theoretical_optimal_k_final.png) / `.pdf` — Shortened title, labeled hypothetical `(0.80, 0.45, 0.20)` schedule and cost ratios, noted boundary multiplicity.
+- [x] [fig1_empirical_economic_coverage_final.png](../../output/adversarial/game/figures_final/fig1_empirical_economic_coverage_final.png) / `.pdf` — Shortened title, fixed clipped right-hand y-axis label, added conditional-latency / varying-sample note.
+- [x] [fig2_theoretical_equilibrium_regions_final.png](../../output/adversarial/game/figures_final/fig2_theoretical_equilibrium_regions_final.png) / `.pdf` — Shortened title, fixed overlapping `d_1`, `d_K`, and `d_1 - d_K` axis annotations, labeled hypothetical parameters, noted boundary multiplicity.
+- [x] [fig3_theoretical_detector_design_final.png](../../output/adversarial/game/figures_final/fig3_theoretical_detector_design_final.png) / `.pdf` — Shortened title, labeled hypothetical parameters, noted boundary multiplicity.
+- [x] [fig4_theoretical_optimal_k_final.png](../../output/adversarial/game/figures_final/fig4_theoretical_optimal_k_final.png) / `.pdf` — Shortened title, labeled hypothetical `(0.80, 0.45, 0.20)` schedule and cost ratios, noted boundary multiplicity.
 
 ---
 
 ## 4. Deliverables Created
 
-- [FINAL_RESULTS_REFERENCE.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/FINAL_RESULTS_REFERENCE.md)
-- [FINAL_PRESENTATION_OUTLINE.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/FINAL_PRESENTATION_OUTLINE.md)
-- [FINAL_PRESENTATION_DEFENSE.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/FINAL_PRESENTATION_DEFENSE.md)
-- [FINAL_VALIDATION_CHECKLIST.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/FINAL_VALIDATION_CHECKLIST.md)
-- [finalize_game_figures.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/src/finalize_game_figures.py)
+- [FINAL_RESULTS_REFERENCE.md](../../docs/FINAL_RESULTS_REFERENCE.md)
+- [FINAL_PRESENTATION_OUTLINE.md](FINAL_PRESENTATION_OUTLINE.md)
+- [FINAL_PRESENTATION_DEFENSE.md](FINAL_PRESENTATION_DEFENSE.md)
+- [FINAL_VALIDATION_CHECKLIST.md](FINAL_VALIDATION_CHECKLIST.md)
+- [finalize_game_figures.py](../../src/finalize_game_figures.py)
 - `output/adversarial/game/figures_final/*.{png,pdf}` (8 files)

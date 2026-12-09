@@ -76,9 +76,9 @@ Reporting forward price changes in **cents per share / percentage points** (`y *
 - **Non-US `y_1h` (`M2_flow`, `B_broad_all`):** `Q1` is `-0.22 cents`, `Q5` is `+0.67 cents`, `Q5 - Q1` spread is **`+0.89 cents` (95% CI `[+0.22, +1.71]` cents)**, vs `M0` spread `+0.75 cents` (`[+0.27, +1.45]`)—an incremental gain of only `0.14 cents/share`, with `0.00 cents` median move.
 - **US `y_24h` (`M2_skill_beh`):** `Q5 - Q1` spread is `+2.27 cents` (`[+0.46, +4.15]`, `n=204`), but `M2_all_beh` (`+2.09`) does not beat `M2_flow` (`+2.05`) on MAE or paired `rho`.
 
-![Stage 3 Validation Results with 95% CIs](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3/fig_stage3_validation.png)
+![Stage 3 Validation Results with 95% CIs](../output/stage3/fig_stage3_validation.png)
 
-![Stage 3 Validation Diagnostics: Confounding & Signal Quintiles](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3/fig_stage3_validation_diagnostics.png)
+![Stage 3 Validation Diagnostics: Confounding & Signal Quintiles](../output/stage3/fig_stage3_validation_diagnostics.png)
 
 ---
 

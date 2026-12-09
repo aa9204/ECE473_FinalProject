@@ -11,7 +11,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ### 1.1 Primary Corrected Persistence Results (`phase1b.v1` + `Phase 1C/1D/1E`)
 
-- **Source:** [table_1e_stage1_persistence.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/phase1e/table_1e_stage1_persistence.csv), [PHASE_1E_RESULTS.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/PHASE_1E_RESULTS.md)
+- **Source:** [table_1e_stage1_persistence.csv](../output/phase1e/table_1e_stage1_persistence.csv), [PHASE_1E_RESULTS.md](PHASE_1E_RESULTS.md)
 - **Methodology:** Corrected `phase1b.v1` complete positions with positive gross capital; strict point-in-time outcome availability (`closed_ts`, `resolution_ts` fallback, never `end_ts`); gross empirical-Bayes (`EB`) skill scores; 1,000 finite-corrected wallet-label permutations (`(1 + exceedances)/1001`, positive-tail); 500 `event_slug`-cluster bootstrap draws (retaining repeated draws) for 95% percentile CIs; clipped high-minus-low future gross-ROI tercile gaps.
 
 | Cohort / Specification | Eligible Wallets | Eval Events | Spearman $\rho$ | 95% Event-Bootstrap CI | Perm. $p$ (1-sided) | Clipped High–Low ROI Gap (95% CI) | Status / Verdict |
@@ -29,7 +29,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ### 1.2 Historical vs. Corrected Comparison (Do Not Mix Specifications)
 
-- **Source:** [table_1e_historical_comparison.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/phase1e/table_1e_historical_comparison.csv)
+- **Source:** [table_1e_historical_comparison.csv](../output/phase1e/table_1e_historical_comparison.csv)
 - **Methodology:** Side-by-side comparison of legacy `output/` baseline estimates (`8d37564`) against corrected Phase 1E estimates (`phase1b.v1`).
 
 | Test | Original Historical Result | Corrected Phase 1E Result | Conclusion Change |
@@ -43,7 +43,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ## 2. Stage 2 Directional vs. Economic Performance (`v2` Mutually Exclusive Contexts)
 
-- **Source:** [table_coverage_v2.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage2/v2/table_coverage_v2.csv), [table_persistence_v2.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage2/v2/table_persistence_v2.csv), [table_momentum_adjusted_v2.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage2/v2/table_momentum_adjusted_v2.csv), [STAGE_2_VALIDATION_V2.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/STAGE_2_VALIDATION_V2.md)
+- **Source:** [table_coverage_v2.csv](../output/stage2/v2/table_coverage_v2.csv), [table_persistence_v2.csv](../output/stage2/v2/table_persistence_v2.csv), [table_momentum_adjusted_v2.csv](../output/stage2/v2/table_momentum_adjusted_v2.csv), [STAGE_2_VALIDATION_V2.md](STAGE_2_VALIDATION_V2.md)
 - **Methodology:** Exploratory Stage 2 (`src/s36_stage2_v2.py`) partitioning exposure-increasing executions (`build_quantity > 0`, $< \text{resolution\_ts}$) into mutually exclusive contexts with **zero execution overlap**: `D` (all eligible directional), `A_clean` (non-reactive proxy: no 1h price-movement event in $[t-1\text{h}, t]$ and finite backward price coverage), and `R` (reactive: in $(t_{\text{event}}, t_{\text{event}}+1\text{h}]$, excluding event participants). Upper-tail permutation $p$-values are Holm-Bonferroni corrected across 17 estimable tests.
 
 | Sample | Horizon | Dimension | Wallets | Spearman $\rho$ | 95% Event-Block CI | Nominal Perm. $p$ | Holm $p$ | High–Low Gap |
@@ -66,7 +66,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ## 3. Detector Eligibility, Economic Coverage, and Detection Latency (Non-US)
 
-- **Source:** [table_task1_latency_summary.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task1_latency_summary.csv), [table_task2_policy_tradeoff.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv), [table_empirical_coverage_k3.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/table_empirical_coverage_k3.csv)
+- **Source:** [table_task1_latency_summary.csv](../output/adversarial/detector_tradeoff/table_task1_latency_summary.csv), [table_task2_policy_tradeoff.csv](../output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv), [table_empirical_coverage_k3.csv](../output/adversarial/game/table_empirical_coverage_k3.csv)
 - **Methodology:** Strictly causal rolling Non-US detector (`53,136` wallets across `197` Non-US + `22` Pre-period markets; `833,126` executions) using `outcome_available_ts < decision_ts` and contemporaneous `p90` thresholds across 199 market-resolution states.
 
 ### 3.1 Full-Cohort Partition at $k = 3$ (`ROI_t`)
@@ -99,7 +99,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ## 4. Identity-Rotation Counterfactuals (`Task 3`)
 
-- **Source:** [table_task3_rotation_summary.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task3_rotation_summary.csv), [adversarial_detector_tradeoff.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/src/adversarial_detector_tradeoff.py)
+- **Source:** [table_task3_rotation_summary.csv](../output/adversarial/detector_tradeoff/table_task3_rotation_summary.csv), [adversarial_detector_tradeoff.py](../src/adversarial_detector_tradeoff.py)
 - **Methodology:** Mechanical chronological counterfactual across the `368` Non-US wallets detected at $k = 3$ (mean `12.56` markets traded), preserving exact entry timestamps, prices, quantities, and aggregate gross PnL.
 
 | $k$ | Entered-Market Rotation (Median / Mean / Max Total IDs) | Resolved-Market Rotation (Median / Mean / Max Total IDs) | Score-Triggered Rotation (Median / Mean / Max Total IDs) |
@@ -123,7 +123,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ### 5.1 Alternative-Estimator Robustness (Phase 1E Supplementary)
 
-- **Source:** [table_estimator_comparison.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/phase1e/robustness/table_estimator_comparison.csv), [PHASE_1E_ESTIMATOR_ROBUSTNESS.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/PHASE_1E_ESTIMATOR_ROBUSTNESS.md)
+- **Source:** [table_estimator_comparison.csv](../output/phase1e/robustness/table_estimator_comparison.csv), [PHASE_1E_ESTIMATOR_ROBUSTNESS.md](PHASE_1E_ESTIMATOR_ROBUSTNESS.md)
 - **Matched Fixed-Sample Comparison** (same wallet set across estimators: US `472`, Non-US `236`, GE `15`; unclipped future gross-ROI gaps):
   - **Non-US (`236` wallets):** Historical mean ROI $\rho = +0.205$ (gap $+0.119$), Original `ROI_t` $\rho = +0.239$ (gap $+0.146$, perm. $p = 0.001$), Gross-ROI EB $\rho = +0.221$ (gap $+0.131$, perm. $p = 0.001$). Paired EB-minus-t-stat $\rho$ difference: `-0.019 [-0.039, +0.026]`.
   - **US (`472` wallets):** Historical mean $\rho = -0.126$, Original `ROI_t` $\rho = -0.318$, Gross-ROI EB $\rho = -0.119$.
@@ -132,7 +132,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 ### 5.2 Statistical Power / MDE Simulations (Historical Legacy Specifications)
 
-- **Source:** [power.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/power.md)
+- **Source:** [power.md](../output/power.md)
 - **Findings:** Across Designs 1, 2, and the Non-US Extension A (1,000 wild-cluster bootstrap simulations at 80% target power, one-sided $\alpha = 0.05$), simulated detection at the MDE ranged **77%–82%** (Designs 1 & 2) and **76%–81%** (Non-US). For Non-US Q1 Spearman persistence, MDE was $\rho = 0.125$ (observed legacy $\rho = 0.417$, `3.35x` MDE).
 - **Important Caveats:** (1) `power.md` evaluates **historical/legacy** specifications (`s11`, `s14`, `s17`), not revalidated `phase1b.v1` Phase 1E regressions. (2) **No synthetic detection-power curves for $K \in \{1, 2, 4\}$ at matched false-positive rates exist in this repository.**
 
@@ -142,7 +142,7 @@ This document provides the consolidated, source-verified reference of all empiri
 
 The following historical findings from `PREREGISTRATION.md` and legacy `output/` reports used pre-audit `data/processed/` tables and have **not** been revalidated under `phase1b.v1` / Phase 1E:
 
-1. **Preregistered Heterogeneity Sub-Hypotheses (`H2: economics markets`, `H3: low-liquidity tercile`):** Reported in [milestone2_results.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/milestone2_results.md), [design2_results.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/design2_results.md), and [extension_nonus.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/extension_nonus.md) (e.g., `H2` economics markets had small cells of 8–21 markets; `H3` low-liquidity tercile had legacy A1/B/C contrasts). Not revalidated.
+1. **Preregistered Heterogeneity Sub-Hypotheses (`H2: economics markets`, `H3: low-liquidity tercile`):** Reported in [milestone2_results.md](../output/milestone2_results.md), [design2_results.md](../output/design2_results.md), and [extension_nonus.md](../output/extension_nonus.md) (e.g., `H2` economics markets had small cells of 8–21 markets; `H3` low-liquidity tercile had legacy A1/B/C contrasts). Not revalidated.
 2. **Workpackage 2 (`H2.1–H2.4`):** Maker adverse selection (`H2.1`), 1h realized spread (`H2.2`), resolution maker profit (`H2.3`), and taker/maker role persistence (`H2.4a/b`) in `output/wp2_*.md` / `src/s18_wp2_makers.py`. Not revalidated.
 3. **Workpackage 3 (`H3.1`):** Favorite-longshot bias in `output/wp3_*.md` / `src/s19_wp3_calibration.py` (deprecated in `GEMINI.md` and `RESEARCH_HANDOFF.md`). Not revalidated.
 
@@ -150,7 +150,7 @@ The following historical findings from `PREREGISTRATION.md` and legacy `output/`
 
 ## 7. Theoretical Hide-or-Watch Game Results
 
-- **Source:** [adversarial_game_model.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/src/adversarial_game_model.py), [ADVERSARIAL_GAME_MODEL.md](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/docs/ADVERSARIAL_GAME_MODEL.md), [table_detector_design_sweeps.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/table_detector_design_sweeps.csv), [table_endogenous_k_equilibria.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/table_endogenous_k_equilibria.csv)
+- **Source:** [adversarial_game_model.py](../src/adversarial_game_model.py), [ADVERSARIAL_GAME_MODEL.md](ADVERSARIAL_GAME_MODEL.md), [table_detector_design_sweeps.csv](../output/adversarial/game/table_detector_design_sweeps.csv), [table_endogenous_k_equilibria.csv](../output/adversarial/game/table_endogenous_k_equilibria.csv)
 - **Epistemic Status:** **All payoff parameters $(E, L, G, c, w, \kappa)$ and the $K \in \{1, 2, 4\}$ detection schedule $(d_1, d_2, d_4) = (0.80, 0.45, 0.20)$ are hypothetical modeling assumptions**, not empirical estimates.
 
 ### 7.1 Baseline $2 \times 2$ Equilibria ($c, w, L, G > 0$, $1 \ge d_1 > d_K \ge 0$)

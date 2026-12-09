@@ -10,7 +10,7 @@ In transparent decentralized prediction markets, public wallet histories make pe
 
 ### Slide 1: Empirical Motivation — Transparency Has a Coverage and Latency Blind Spot
 - **Headline:** *Transaction Transparency Exposes Top Wallets — Only After Most Capital Is Already Deployed*
-- **Figure:** [fig1_empirical_economic_coverage.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures/fig1_empirical_economic_coverage.png)
+- **Figure:** [fig1_empirical_economic_coverage.png](../../output/adversarial/game/figures/fig1_empirical_economic_coverage.png)
 - **Key Points:**
   - Across `53,136` Non-US wallets, only `4.40%` (`2,340`) ever reach $k = 3$ resolved markets, yet they account for `63.86%` of executions (`44.44%` point-in-time) and `57.96%` of gross BUY capital (`40.74%` point-in-time).
   - Among the `368` `p90` `ROI_t` wallets, median eligibility latency is `40.42` days, with `52.3%` of gross BUY capital committed *before* eligibility.
@@ -22,7 +22,7 @@ In transparent decentralized prediction markets, public wallet histories make pe
 - **Equations:**
   $$h^* = \frac{d_1 - w/G}{d_1 - d_K}, \qquad m^* = \frac{c/L}{d_1 - d_K}, \qquad U_T^* = E - \frac{c d_1}{d_1 - d_K}, \qquad U_O^* = 0$$
   *(Interior MSNE exists iff $0 < c/L < d_1 - d_K$ and $d_K < w/G < d_1$.)*
-- **Figure:** [fig2_theoretical_equilibrium_regions.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures/fig2_theoretical_equilibrium_regions.png)
+- **Figure:** [fig2_theoretical_equilibrium_regions.png](../../output/adversarial/game/figures/fig2_theoretical_equilibrium_regions.png)
 - **Key Points:**
   - High monitoring cost ($w/G > d_1$) yields `(Reveal, Ignore)`; high concealment cost ($c/L > d_1 - d_K$) yields `(Reveal, Watch)`; low costs yield `(Hide, Watch)`.
   - In the interior MSNE, lower monitoring cost $w$ *increases* concealment $h^*$, while higher concealment cost $c$ forces *more* monitoring $m^*$.
@@ -31,7 +31,7 @@ In transparent decentralized prediction markets, public wallet histories make pe
 - **Headline:** *Better Detectors Can Unintentionally Increase Identity Concealment*
 - **Equations:**
   $$\frac{\partial h^*}{\partial d_1} = \frac{w/G - d_K}{(d_1 - d_K)^2} > 0, \qquad \frac{\partial h^*}{\partial d_K} = \frac{d_1 - w/G}{(d_1 - d_K)^2} > 0, \qquad \frac{\partial h^*}{\partial \delta_{\text{uniform}}} = \frac{1}{d_1 - d_K} > 0$$
-- **Figure:** [fig3_theoretical_detector_design.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures/fig3_theoretical_detector_design.png)
+- **Figure:** [fig3_theoretical_detector_design.png](../../output/adversarial/game/figures/fig3_theoretical_detector_design.png)
 - **Key Points:**
   - Improving $d_1$ alone strictly increases $h^*$ and expands the concealment-viable region.
   - Even improving $d_K$ (fragmented detection) *raises* $h^*$ inside the interior MSNE—to keep the observer indifferent, the trader must hide more often—until $d_K$ either hits $w/G$ (`Hide, Watch`) or closes the gap to $d_1 - d_K \le c/L$, where concealment collapses to `0`.
@@ -40,7 +40,7 @@ In transparent decentralized prediction markets, public wallet histories make pe
 - **Headline:** *Diminishing Detection Gains Bound Optimal Fragmentation*
 - **Equations:**
   $$U_T(K, m) = E - \kappa(K - 1) - m L d_K \implies \text{add } K+1 \text{ iff } d_K - d_{K+1} > \frac{\kappa}{m L}$$
-- **Figure:** [fig4_theoretical_optimal_k.png](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/game/figures/fig4_theoretical_optimal_k.png)
+- **Figure:** [fig4_theoretical_optimal_k.png](../../output/adversarial/game/figures/fig4_theoretical_optimal_k.png)
 - **Key Points:**
   - Optimal $K^*(m)$ is non-decreasing in monitoring $m$ and finite whenever $\kappa > 0$ (since $d_K \in [0, 1]$ implies $d_K - d_{K+1} \to 0$).
   - *Policy takeaway:* Raising $k$ hurts real-time coverage without solving concealment; effective monitoring must reduce the detection gap $d_1 - d_K$ below $c/L$ (e.g., via cross-wallet behavioral linkage) rather than relying solely on longer single-wallet histories.

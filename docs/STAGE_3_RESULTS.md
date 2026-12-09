@@ -44,7 +44,7 @@ On non-overlapping market-time grids `(condition_id, t_grid)` with strict target
 
 - **Skill-linked behaviors vs. aggregate order flow:** Across all regimes and horizons, `M2_skill_beh` does **not** reduce MAE or improve $R^2$ over `M0` or `M2_flow`. In `US y_1h`, `M2_flow` outperforms `M2_skill_beh` on rank correlation (`+0.052` vs `-0.015` matched; `+0.037` vs `-0.048` broad). Neither `M2_flow` nor `M2_skill_beh` beats the `y_hat = 0` benchmark on MAE.
 
-![Stage 3A and 3B Summary](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3/fig_stage3_results.png)
+![Stage 3A and 3B Summary](../output/stage3/fig_stage3_results.png)
 
 ---
 

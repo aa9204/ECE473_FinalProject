@@ -2,7 +2,7 @@
 
 **Research Question:** *Does transaction transparency make trading skill observable in decentralized prediction markets?*
 
-This document specifies the formal game-theoretic model, analytical derivations, comparative statics, and endogenous identity-count extension implemented in [adversarial_game_model.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/src/adversarial_game_model.py).
+This document specifies the formal game-theoretic model, analytical derivations, comparative statics, and endogenous identity-count extension implemented in [adversarial_game_model.py](../src/adversarial_game_model.py).
 
 ---
 
@@ -12,7 +12,7 @@ This document specifies the formal game-theoretic model, analytical derivations,
 
 Completed Non-US rolling detector results (`53,136` observed wallets across `197` Non-US + `22` Pre-period markets) motivate the strategic tension:
 
-- **Sparse eligibility vs. concentrated volume:** At minimum history $k = 3$, only **4.40%** (`2,340 / 53,136`) of wallets ever become eligible, yet those wallets account for **63.86%** of executions and **57.96%** of gross BUY capital. Point-in-time eligibility covers **44.44%** of executions and **40.74%** of gross BUY capital (with `4.40%` wallet coverage and `44.44%` PIT execution coverage recorded directly in [table_task2_policy_tradeoff.csv](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv), and ever-eligible / BUY-capital coverage from the completed Non-US rolling coverage summary).
+- **Sparse eligibility vs. concentrated volume:** At minimum history $k = 3$, only **4.40%** (`2,340 / 53,136`) of wallets ever become eligible, yet those wallets account for **63.86%** of executions and **57.96%** of gross BUY capital. Point-in-time eligibility covers **44.44%** of executions and **40.74%** of gross BUY capital (with `4.40%` wallet coverage and `44.44%` PIT execution coverage recorded directly in [table_task2_policy_tradeoff.csv](../output/adversarial/detector_tradeoff/table_task2_policy_tradeoff.csv), and ever-eligible / BUY-capital coverage from the completed Non-US rolling coverage summary).
 - **Detection latency:** Among the **368** wallets eventually classified above contemporaneous `p90` `ROI_t` at $k = 3$, median eligibility latency is **40.42 days** (`table_task1_latency_summary.csv`), with **51.5%** of executions and **52.3%** of gross BUY capital committed *before* eligibility.
 - **Speed–reliability trade-off:** Raising $k$ from `2` to `10` cuts wallet coverage from `6.21%` to `1.21%` and point-in-time execution coverage from `48.74%` to `25.24%`, roughly doubling median detection latency (`37.11` to `69.63` days for `ROI_t`) without an established corresponding improvement in out-of-sample predictive reliability (`OOS Spearman rho`: `0.140` at $k=2$ vs. `0.136` at $k=10$ for `ROI_t`).
 
@@ -26,7 +26,7 @@ Three distinct mechanisms produce ineligibility or delayed detection in transpar
 
 ### 1.3 Audit of Mechanical Identity-Rotation Results (`Task 3`)
 
-In [adversarial_detector_tradeoff.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/src/adversarial_detector_tradeoff.py) (`task3_rotation_benchmark`, lines `463–579`), the `368` wallets detected at $k = 3$ require mean identity counts of **6.51** (entered-market rotation), **3.34** (resolved-market rotation), and **2.08** (score-triggered rotation). Verification against the implementation reveals four critical caveats:
+In [adversarial_detector_tradeoff.py](../src/adversarial_detector_tradeoff.py) (`task3_rotation_benchmark`, lines `463–579`), the `368` wallets detected at $k = 3$ require mean identity counts of **6.51** (entered-market rotation), **3.34** (resolved-market rotation), and **2.08** (score-triggered rotation). Verification against the implementation reveals four critical caveats:
 
 1. **Score-triggered rotation does NOT prevent initial detection:** `_simulate_score_triggered_rotation` rotates *only after* the current identity reaches `len(elig_rois) >= k` and crosses `ROI_t >= p90`. Thus, the trader is **detected first** and only resets reputation to prevent *subsequent* trades from being linked to the flagged address. By contrast, entered-market and resolved-market rotation prevent eligibility ($n < k$) and therefore prevent initial detection altogether.
 2. **Counts represent total identities, not additional identities:** All three functions initialize `identities = 1` (or `ceil(n_mkts / (k - 1)) >= 1`). Thus `6.51`, `3.34`, and `2.08` are **total** identities $K$; additional identities created are $K - 1$ (`5.51`, `2.34`, `1.08`).
@@ -142,4 +142,4 @@ $$U_T(K, m) = E - \kappa(K - 1) - m L d_K, \qquad U_O(K, \text{Watch}) = G d_K -
 
 ### Finite-Action Game ($K \in \{1, 2, 4\}$)
 
-Because no pre-existing synthetic detection-power table for $K \in \{1, 2, 4\}$ exists in this repository, we solve the $3 \times 2$ simultaneous game numerically under an **explicitly illustrative** diminishing-reduction schedule $(d_1, d_2, d_4) = (0.80, 0.45, 0.20)$ (modeling assumption, not an empirical or synthetic estimate). All computed equilibria are verified against exact best-response conditions in [test_adversarial_game_model.py](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/tests/test_adversarial_game_model.py).
+Because no pre-existing synthetic detection-power table for $K \in \{1, 2, 4\}$ exists in this repository, we solve the $3 \times 2$ simultaneous game numerically under an **explicitly illustrative** diminishing-reduction schedule $(d_1, d_2, d_4) = (0.80, 0.45, 0.20)$ (modeling assumption, not an empirical or synthetic estimate). All computed equilibria are verified against exact best-response conditions in [test_adversarial_game_model.py](../tests/test_adversarial_game_model.py).

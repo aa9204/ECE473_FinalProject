@@ -67,7 +67,7 @@ For **Stage 3** (and any future non-preregistered skill evaluation):
 1. **Do not** rely on fixed-split `min_eval >= 3` for concurrent-market regimes like GE, and **do not** relax PIT chronology.
 2. **Use a Rolling PIT + Pooled Market-Time / Position Design** (with `min_hist = 3` resolved markets for identity-based features, alongside **behavior-only features** that require **zero** wallet history) with two-way clustering (`event_slug` and `wallet` or chronological market-time blocks). This preserves strict leakage safeguards while raising volume coverage to `61.7%` (US), `46.3%` (Non-US), and `23.6%` (GE) for scored wallets, and `100%` for behavior-only features.
 
-![Wallet Coverage vs. Trading-Volume Coverage](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig1_stage1_attrition_and_coverage.png)
+![Wallet Coverage vs. Trading-Volume Coverage](../output/stage3_preflight/fig1_stage1_attrition_and_coverage.png)
 
 ---
 
@@ -84,7 +84,7 @@ For **Stage 3** (and any future non-preregistered skill evaluation):
     - **GE (`714` wallets, `80.3%` of volume):** Diversify broadly across states (median state HHI `0.157`) and events (median event HHI `0.113`).
 - **Within-primary vs. outside-primary performance:** Assigning each wallet's primary `topic` strictly from training volume, out-of-sample `ROI_t` persistence in **Non-US** is actually **higher outside** the primary topic (`rho = +0.325`, `n = 208`) than within it (`rho = +0.186`, `n = 309`); in **US**, `rho = -0.203` within primary (`n = 570`) vs `+0.166` outside (`n = 188`). Coarse topic heterogeneity does not explain away the US/Non-US divergence.
 
-![Wallet Specialization by Activity Tier](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig2_wallet_specialization.png)
+![Wallet Specialization by Activity Tier](../output/stage3_preflight/fig2_wallet_specialization.png)
 
 ### 2. Sample Selection & Eligibility (`table_sample_selection.csv`)
 
@@ -103,7 +103,7 @@ Comparing all 6 Stage 1/2 populations (`All`, `ROI_t hist`, `ROI_t eval`, `D_24h
   - `A_24h` correlates **positively with `entry_price`** (`rho = +0.115` to `+0.122`), and near-zero with `gross_capital` (`-0.027` to `+0.041`), observed `holding_hours` (`-0.029` to `+0.021`), and `closed_out_flag` (`-0.037` to `+0.023`).
 - **Interpretation:** Directional scores (`D`, `A_clean`) are equal-weighted across markets and measure **24h price moves**, whereas `gross_roi` reflects **terminal resolution or exit payoffs**, **entry-price convexity** (high-probability entries cap upside ROI while retaining `-100%` downside), and **execution-vs-reference slippage**. Observed `holding_hours` only reflects closed-out trades and cannot establish actual holding periods for held-to-resolution positions.
 
-![Economic vs. Directional Performance](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig3_economic_vs_directional.png)
+![Economic vs. Directional Performance](../output/stage3_preflight/fig3_economic_vs_directional.png)
 
 ### 4 & 6. Observable Behavior Features & Pseudonymous Identity Coverage (`table_behavior_feature_coverage.csv`)
 
@@ -113,7 +113,7 @@ Comparing all 6 Stage 1/2 populations (`All`, `ROI_t hist`, `ROI_t eval`, `D_24h
   - **High coverage (`70%–93%`):** `rel_exec_size_vs_24h_mkt` (`88%–93%`), `volatility_24h` (`78%–86%`), `mkt_dir_imbalance_1h` (`70%–81%`), `time_since_prev_exec_sec` (`53%–70%` among unscored).
   - **Sparse coverage (`19%–38%`):** `prior_move_1h` (limited by 1h transaction-price matching).
 
-![Historically Observable Behavioral Feature Coverage](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig4_behavior_feature_coverage.png)
+![Historically Observable Behavioral Feature Coverage](../output/stage3_preflight/fig4_behavior_feature_coverage.png)
 
 ---
 
@@ -156,7 +156,7 @@ Comparing all 6 Stage 1/2 populations (`All`, `ROI_t hist`, `ROI_t eval`, `D_24h
 - **Standardized `M3` coefficients:** For `y_1h`, `mkt_signed_build_vol_1h` is consistently positive across all three regimes (`+0.0061` US, `+0.0051` Non-US, `+0.0067` GE) while `mkt_dir_imbalance_1h` is negative (`-0.0040` US, `-0.0024` Non-US, `-0.0074` GE). For `outcome0`, `p_cur` dominates (`+1.64` US, `+2.07` Non-US, `+1.12` GE), while `eb_skill_dir_wt` is small/inconsistent (`+0.011` US, `-0.129` Non-US, `-0.098` GE).
 - **Limitations:** Transaction-price proxies introduce noise and missingness; linear OLS predicts non-zero moves on zero-change intervals (hurting MAE relative to `y_hat = 0`); GE's simultaneous election-night resolution leaves almost no post-cutoff trading window; and `end_ts` is a metadata proxy for scheduled resolution.
 
-![Preliminary Predictive Comparison](file:///Users/mckaylaashley/ECE%20final/ECE473_FinalProject/output/stage3_preflight/fig5_preliminary_predictive.png)
+![Preliminary Predictive Comparison](../output/stage3_preflight/fig5_preliminary_predictive.png)
 
 ### 4. Answers to Section 5 Evaluation Questions (1–7)
 
