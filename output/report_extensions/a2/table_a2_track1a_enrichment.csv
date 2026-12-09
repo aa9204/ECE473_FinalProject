@@ -1,0 +1,5 @@
+indicator,coverage_pos,coverage_comp,rate_pos,rate_pos_ci_low,rate_pos_ci_high,rate_comp,rate_comp_ci_low,rate_comp_ci_high,enrichment_ratio,retrospective
+fin_rule,1.0,1.0,0.8,0.4,1.0,0.0,0.0,0.0,,False
+direct_transfer,1.0,1.0,0.8,0.4,1.0,0.0,0.0,0.0,,False
+shared_funder,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,,False
+shared_account_id,1.0,1.0,0.8,0.4,1.0,0.0,0.0,0.0,,True

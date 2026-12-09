@@ -1,0 +1,5 @@
+infra_degree_threshold,rule_rate_pos,rule_rate_comp,shared_funder_rate_pos,shared_funder_rate_comp
+5,0.8,0.0,0.0,0.0
+20,0.8,0.0,0.0,0.0
+100,0.8,0.0,0.0,0.0
+20 (retrospective: all collected transfers),0.8,0.0,0.0,0.0

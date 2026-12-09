@@ -1,0 +1,9 @@
+method,n_pos,n_comp,pos_recall,pos_recall_ci_low,pos_recall_ci_high,comparison_flag_rate,n_pos_flagged,n_comp_flagged,ap_pos_vs_comparison_PU
+A1_behavioral_simple,5,100,0.2,0.0,0.6,0.01,1,1,0.23137855755172346
+A1_behavioral_logit,5,100,0.0,0.0,0.0,0.01,0,1,0.07728058897511211
+A2_financial_logit,5,100,0.8,0.4,1.0,0.01,4,1,0.8099999999999999
+A3_offchain_logit_retrospective,5,100,0.8,0.4,1.0,0.04,4,4,0.8114942528735632
+A4_behav_fin_logit,5,100,0.8,0.4,1.0,0.01,4,1,0.8121951219512195
+A5_all_logit_retrospective,5,100,0.8,0.4,1.0,0.02,4,2,0.8125
+A2_rule_direct_or_shared_funder,5,100,0.8,0.4,1.0,0.0,4,0,
+A3_rule_shared_account_id_retrospective,5,100,0.8,0.4,1.0,0.0,4,0,

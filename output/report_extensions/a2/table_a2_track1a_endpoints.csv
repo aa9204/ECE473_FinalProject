@@ -1,0 +1,5 @@
+endpoint,hypothesis,comparison,estimate,ci_low,ci_high,verdict
+E1,H2,A4_behav_fin_logit - A1_behavioral_logit,0.8,0.4,1.0,underpowered (exploratory)
+E3,H3 (retrospective),A5_all_logit_retrospective - A4_behav_fin_logit,0.0,0.0,0.0,underpowered (exploratory)
+E4,H4 (retrospective),A5_all_logit_retrospective - A1_behavioral_logit,0.8,0.4,1.0,underpowered (exploratory)
+E2,H2 (rule enrichment),fin_rule rate: positives vs comparisons,0.8,,,descriptive

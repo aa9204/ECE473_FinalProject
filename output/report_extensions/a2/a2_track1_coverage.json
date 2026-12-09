@@ -1,0 +1,17 @@
+{
+ "universe_wallets": 4279,
+ "wallets_with_F1": 4276,
+ "wallets_with_noninfra_funder": 4133,
+ "funders_noninfra": 1767,
+ "funders_high_degree_ge20": 39,
+ "track1a_positive_pairs": 5,
+ "track1a_controller_groups": 5,
+ "track1a_comparison_pairs": 100,
+ "track1a_base_rate": 0.047619047619047616,
+ "all_pairs_in_universe": 9152781,
+ "calibration": {
+  "p_true_fin_rule_among_positives": 0.8,
+  "p_bg_fin_rule_among_comparisons": 0.0,
+  "missingness_no_F1_noninfra_funder": 0.03412012152372046
+ }
+}

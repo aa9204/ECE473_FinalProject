@@ -47,8 +47,8 @@ def main() -> None:
     calp = A2 / "table_a2_track2_calibrated.csv"
     cal = pd.read_csv(calp) if calp.exists() else None
 
-    fig = plt.figure(figsize=(12, 7.6))
-    gs = fig.add_gridspec(2, 6, hspace=0.62, wspace=1.1)
+    fig = plt.figure(figsize=(13.5, 8.4))
+    gs = fig.add_gridspec(2, 6, hspace=0.75, wspace=1.35)
     # (a) coverage
     ax = fig.add_subplot(gs[0, 0:2])
     U = cov["universe_wallets"]
@@ -68,8 +68,8 @@ def main() -> None:
     # (b) Track 1A
     ax = fig.add_subplot(gs[0, 2:4])
     order = [("A1_behavioral_logit", "Behavioral", "behavioral"), ("A2_financial_logit", "Financial", "financial"),
-             ("A2_rule_direct_or_shared_funder", "Financial rule", "financial"), ("A4_behav_fin_logit", "Behav.+fin.", "combined"),
-             ("A3_rule_shared_account_id_retrospective", "Account id*", "offchain")]
+             ("A2_rule_direct_or_shared_funder", "Fin.\nrule", "financial"), ("A4_behav_fin_logit", "Behav.\n+fin.", "combined"),
+             ("A3_rule_shared_account_id_retrospective", "Account\nid*", "offchain")]
     m = meth.set_index("method")
     for k, (key, lab, c) in enumerate(order):
         if key not in m.index:
@@ -78,16 +78,16 @@ def main() -> None:
         ax.bar(k, r["pos_recall"], color=COL[c], width=0.6)
         lo, hi = r["pos_recall_ci_low"], r["pos_recall_ci_high"]
         ax.errorbar(k, r["pos_recall"], yerr=[[r["pos_recall"] - lo], [hi - r["pos_recall"]]], color=INK, lw=1.1, capsize=0)
-        ax.text(k, min(hi, 1.0) + 0.04, f"{int(r['n_pos_flagged'])}/{int(r['n_pos'])}\ncomp {100 * r['comparison_flag_rate']:.0f}%",
+        ax.text(k, min(hi, 1.0) + 0.04, f"{int(r['n_pos_flagged'])}/{int(r['n_pos'])}\n{100 * r['comparison_flag_rate']:.0f}%",
                 ha="center", fontsize=6.5, color=INK2)
-    ax.set_xticks(range(len(order)), [o[1] for o in order], fontsize=7.2, rotation=15)
+    ax.set_xticks(range(len(order)), [o[1] for o in order], fontsize=7.2)
     ax.set_ylim(0, 1.35)
     ax.set_ylabel("Verified-control pairs recovered")
     ax.set_title(f"(b) Recovering verified shared control\n{ctrl['verified_shared_control_pairs']} positive pairs; exploratory (prereg min. 30)",
                  loc="left", fontsize=8.5, color=INK, pad=14)
     tag(ax, "REAL WALLETS", False)
-    ax.text(0.99, 0.97, "*account id coincides with the\ncontrol relation (agreement, not\nindependent evidence); retrospective",
-            transform=ax.transAxes, ha="right", va="top", fontsize=6.2, color=INK2)
+    ax.text(0.0, -0.30, "Labels: pairs recovered / comparison-pair flag rate at the 0.1% calibration.\n*Account id coincides with the control relation (agreement, not independent evidence); retrospective.",
+            transform=ax.transAxes, ha="left", va="top", fontsize=6.2, color=INK2)
     # (c) Track 1B
     ax = fig.add_subplot(gs[0, 4:6])
     cols = [("direct_transfer_rate", "Direct non-settlement\ntransfer"), ("shared_funder_rate", "Shared first\nlow-degree funder"),
@@ -96,11 +96,13 @@ def main() -> None:
     for off, (ps, lab, c) in zip((-0.18, 0.18), (("1B_high", "High behavioral similarity", "behavioral"), ("1B_random", "Matched random", "none"))):
         if ps in t1b.index:
             vals = [t1b.loc[ps, k] for k, _ in cols]
+            vals = [100 * v for v in vals]
             ax.bar(x + off, vals, width=0.34, color=COL[c], label=f"{lab} (n={int(t1b.loc[ps, 'pairs'])})")
             for xi, v in zip(x + off, vals):
-                ax.text(xi, v, f"{100 * v:.2f}%", ha="center", va="bottom", fontsize=6.3, color=INK)
+                ax.text(xi, v, f"{v:.1f}%", ha="center", va="bottom", fontsize=6.3, color=INK)
     ax.set_xticks(x, [c[1] for c in cols], fontsize=7)
-    ax.set_ylabel("Share of pairs with evidence")
+    ax.set_ylabel("Pairs with evidence (%)")
+    ax.set_ylim(0, 0.45)
     ax.legend(fontsize=6.8, loc="upper right")
     ax.set_title("(c) Association among real wallets\n(evidence of association, not ownership)", loc="left", fontsize=8.5, color=INK, pad=14)
     tag(ax, "REAL WALLETS", False)
@@ -123,33 +125,33 @@ def main() -> None:
     ax.set_ylabel("p_bg: false-pair evidence rate")
     ax.grid(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
-    cb.set_label("Contamination-free recovery\n(clipped at ±0.3)", fontsize=7)
-    ax.set_title("(d) Contamination-free recovery, evidence-only linking, no missingness\n"
-                 f"* = meets prereg target (≥ 0.25, CI > 0). Blocking ceiling with perfect evidence: {ceil['cf_recovery_ceiling']:.3f}",
+    cb.set_label("clipped at ±0.3", fontsize=6.5)
+    ax.set_title("(d) Contamination-free recovery\n(evidence-only linking, no missingness; * = meets target ≥ 0.25, CI > 0)",
                  loc="left", fontsize=8.3, color=INK, pad=14)
     tag(ax, "SYNTHETIC (simulated evidence; Extension A fragmentation benchmark)", True)
     # (e) synthetic downstream recall
     ax = fig.add_subplot(gs[1, 3:6])
-    bars = [("No linkage", ceil["R_fragmented"], ceil["R_fragmented"], "none"),
-            ("Behavioral logistic\n(Extension A)", 0.622222, 0.444444, "behavioral")]
+    bars = [("No\nlinkage", ceil["R_fragmented"], ceil["R_fragmented"], "none"),
+            ("Behavioral\n(Ext. A)", 0.622222, 0.444444, "behavioral")]
     if cal is not None:
-        for rule, lab in (("or", "Calibrated evidence\nOR behavioral"), ("evidence_only", "Calibrated evidence\nonly")):
+        for rule, lab in (("or", "Calib. evid.\nOR behav."), ("evidence_only", "Calib.\nevidence\nonly")):
             r = cal[cal["rule"] == rule]
             if len(r):
                 bars.append((lab, r["recall"].iloc[0], r["cf_recall"].iloc[0], "financial"))
-    bars += [("Perfect in-window\nevidence (ceiling)", ceil["recall"], ceil["cf_recall"], "combined"), ("Oracle", ceil["R_oracle"], ceil["R_oracle"], "none")]
+    bars += [("Perfect\nevidence\n(ceiling)", ceil["recall"], ceil["cf_recall"], "combined"), ("Oracle", ceil["R_oracle"], ceil["R_oracle"], "none")]
     for k, (lab, rec, cf, c) in enumerate(bars):
         ax.bar(k, rec, color=COL[c], width=0.6)
         ax.plot(k, cf, marker="D", ms=6.5, mfc="white", mec=INK, mew=1.3, ls="none", label="contamination-free recall" if k == 0 else None)
         ax.text(k, rec + 0.02, f"{rec:.2f}", ha="center", fontsize=7, color=INK)
     ax.axhline(ceil["R_fragmented"] + 0.25 * (ceil["R_oracle"] - ceil["R_fragmented"]), color=INK2, ls="--", lw=1)
-    ax.text(len(bars) - 0.5, ceil["R_fragmented"] + 0.25 * (ceil["R_oracle"] - ceil["R_fragmented"]) + 0.01, "25% recovery target",
-            ha="right", fontsize=6.8, color=INK2)
-    ax.set_xticks(range(len(bars)), [b[0] for b in bars], fontsize=6.8)
+    ax.text(-0.45, ceil["R_fragmented"] + 0.25 * (ceil["R_oracle"] - ceil["R_fragmented"]) + 0.015, "25% recovery target",
+            ha="left", fontsize=6.8, color=INK2)
+    ax.set_xticks(range(len(bars)), [b[0] for b in bars], fontsize=6.6)
     ax.set_ylim(0, 1.12)
-    ax.set_ylabel("Recall of econ-detector positives (135 sources)")
-    ax.legend(fontsize=7, loc="upper left")
-    ax.set_title("(e) Downstream detection under synthetic fragmentation", loc="left", fontsize=8.5, color=INK, pad=14)
+    ax.set_ylabel("Recall of econ-detector positives\n(135 test sources)")
+    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(0.0, 0.93))
+    ax.set_title(f"(e) Downstream detection under synthetic fragmentation\nperfect in-window evidence caps recovery at {ceil['cf_recovery_ceiling']:.3f}",
+                 loc="left", fontsize=8.5, color=INK, pad=14)
     tag(ax, "SYNTHETIC (simulated evidence)", True)
     fig.suptitle("Figure 4. Can on-chain and off-chain evidence improve wallet linkage beyond behavioral similarity? (Non-US)\n"
                  "Real-wallet panels: shared control is not common ownership; associations are not ownership. Synthetic panels are conditional on simulation assumptions.",

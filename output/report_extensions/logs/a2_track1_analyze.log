@@ -1,0 +1,44 @@
+{
+ "universe_wallets": 4279,
+ "wallets_with_F1": 4276,
+ "wallets_with_noninfra_funder": 4133,
+ "funders_noninfra": 1767,
+ "funders_high_degree_ge20": 39,
+ "track1a_positive_pairs": 5,
+ "track1a_controller_groups": 5,
+ "track1a_comparison_pairs": 100,
+ "track1a_base_rate": 0.047619047619047616,
+ "all_pairs_in_universe": 9152781,
+ "calibration": {
+  "p_true_fin_rule_among_positives": 0.8,
+  "p_bg_fin_rule_among_comparisons": 0.0,
+  "missingness_no_F1_noninfra_funder": 0.03412012152372046
+ }
+}
+                                 method  n_pos  n_comp  pos_recall  pos_recall_ci_low  pos_recall_ci_high  comparison_flag_rate  n_pos_flagged  n_comp_flagged  ap_pos_vs_comparison_PU
+                   A1_behavioral_simple      5     100         0.2                0.0                 0.6                  0.01              1               1                 0.231379
+                    A1_behavioral_logit      5     100         0.0                0.0                 0.0                  0.01              0               1                 0.077281
+                     A2_financial_logit      5     100         0.8                0.4                 1.0                  0.01              4               1                 0.810000
+        A3_offchain_logit_retrospective      5     100         0.8                0.4                 1.0                  0.04              4               4                 0.811494
+                     A4_behav_fin_logit      5     100         0.8                0.4                 1.0                  0.01              4               1                 0.812195
+             A5_all_logit_retrospective      5     100         0.8                0.4                 1.0                  0.02              4               2                 0.812500
+        A2_rule_direct_or_shared_funder      5     100         0.8                0.4                 1.0                  0.00              4               0                      NaN
+A3_rule_shared_account_id_retrospective      5     100         0.8                0.4                 1.0                  0.00              4               0                      NaN
+endpoint           hypothesis                                       comparison  estimate  ci_low  ci_high                    verdict
+      E1                   H2         A4_behav_fin_logit - A1_behavioral_logit       0.8     0.4      1.0 underpowered (exploratory)
+      E3   H3 (retrospective)  A5_all_logit_retrospective - A4_behav_fin_logit       0.0     0.0      0.0 underpowered (exploratory)
+      E4   H4 (retrospective) A5_all_logit_retrospective - A1_behavioral_logit       0.8     0.4      1.0 underpowered (exploratory)
+      E2 H2 (rule enrichment)          fin_rule rate: positives vs comparisons       0.8     NaN      NaN                descriptive
+        indicator  coverage_pos  coverage_comp  rate_pos  rate_pos_ci_low  rate_pos_ci_high  rate_comp  rate_comp_ci_low  rate_comp_ci_high  enrichment_ratio  retrospective
+         fin_rule           1.0            1.0       0.8              0.4               1.0        0.0               0.0                0.0               NaN          False
+  direct_transfer           1.0            1.0       0.8              0.4               1.0        0.0               0.0                0.0               NaN          False
+    shared_funder           1.0            1.0       0.0              0.0               0.0        0.0               0.0                0.0               NaN          False
+shared_account_id           1.0            1.0       0.8              0.4               1.0        0.0               0.0                0.0               NaN           True
+                     infra_degree_threshold  rule_rate_pos  rule_rate_comp  shared_funder_rate_pos  shared_funder_rate_comp
+                                          5            0.8             0.0                     0.0                      0.0
+                                         20            0.8             0.0                     0.0                      0.0
+                                        100            0.8             0.0                     0.0                      0.0
+20 (retrospective: all collected transfers)            0.8             0.0                     0.0                      0.0
+ pair_set  pairs  direct_queried  direct_transfer_rate  shared_funder_rate  fin_rule_rate  shared_account_id_rate_retrospective  fin_missing_rate  off_missing_rate  agreement_fin_and_account
+  1B_high   1000            1000                 0.002               0.001          0.003                                   0.0             0.002             0.221                        0.0
+1B_random   1000            1000                 0.000               0.000          0.000                                   0.0             0.002             0.172                        0.0
