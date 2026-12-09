@@ -31,11 +31,11 @@ Run everything as `.venv/bin/python src/<script>.py` from repo root.
 | Phase 0 audit | done — d6951e1 | `docs/REPORT_EXTENSIONS_A2_DATA_AUDIT.md` | |
 | Control + profile collection (4,279 wallets) | done (53 min, drpc + gamma) | `a2_full_manifest.json`, `a2_control_summary.json` | `src/ext_a2_collect.py collect`; `src/ext_a2_control.py full` |
 | Preregistration A2 | committed ccada55 (before any score; discloses 5 control pairs) | `docs/PREREG_ADDENDUM_A2_MULTIMODAL_LINKAGE.md` | |
-| Funding (F1) collection | running (resumable cache) | `data/a2_private/funding/` | `src/ext_a2_financial.py funding` |
-| Pair-directed transfers (F2), 2,105 pairs | running (resumable) | `data/a2_private/pairs/` | `src/ext_a2_track1.py prepare`; `src/ext_a2_financial.py pairs` |
-| Track 1 analysis | pending collection | `table_a2_track1*` | `src/ext_a2_track1.py analyze` |
-| Track 2 grid (both rules, 20 reps) | running | `table_a2_track2_grid.csv` | `src/ext_a2_track2.py grid` |
-| Track 2 calibrated point | pending Track 1 | `table_a2_track2_calibrated.csv` | `src/ext_a2_track2.py calibrated` |
+| Funding (F1) collection | done: 4,276/4,279 | `data/a2_private/funding/` | `src/ext_a2_financial.py funding` |
+| Pair-directed transfers (F2), 2,105 pairs | done: 0 errors | `data/a2_private/pairs/` | `src/ext_a2_track1.py prepare`; `src/ext_a2_financial.py pairs` |
+| Track 1 analysis | done — 1c6c4ab (about 19 h wall time: RPC throttling) | `table_a2_track1*` | `src/ext_a2_track1.py analyze` |
+| Track 2 grid (both rules, 20 reps) + blocking ceiling | done — 96686d4, b08e1f3 | `table_a2_track2_grid.csv` | `src/ext_a2_track2.py grid` |
+| Track 2 calibrated point | done — H5 rejected | `table_a2_track2_calibrated.csv` | `src/ext_a2_track2.py calibrated` |
 | Tests | 15 pass (`test_ext_a2_collect.py`, `test_ext_a2_track.py`) | | `.venv/bin/python -m pytest tests/test_ext_a2_*.py` |
 
 A2 decisions / issues:
@@ -54,6 +54,12 @@ A2 decisions / issues:
    outputs restored with `git checkout` (A untouched). One earlier rerun stalled at 100% CPU for
    30 min and was killed; it was not reproducible.
 7. Track 2 grid runs for both the primary (evidence OR logistic) and secondary (evidence-only) rules.
+
+| Figure 4 + A2 technical summary | done | `figures/fig4_a2_multimodal_linkage.*`, `docs/REPORT_EXTENSIONS_A2_TECHNICAL_SUMMARY.md` | `src/ext_a2_figure.py` |
+
+8. Track 1 analysis crashed once on a cache-write race (two threads, same tx hash) → atomic writes plus
+   deduplicated lookups; rerun before any result was seen.
+9. Optional game extension not run: no valid real-wallet linkage estimate to feed it.
 
 Resume: rerun the same commands; all collectors are cached and resumable.
 
